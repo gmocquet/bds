@@ -114,6 +114,20 @@
               ],
               "pause": 0.4
             }
+          ],
+          "objets": [
+            [
+              100,
+              540,
+              151,
+              572
+            ],
+            [
+              110,
+              580,
+              139,
+              590
+            ]
           ]
         },
         {
@@ -151,6 +165,18 @@
               "type": "silence",
               "pause": 1
             }
+          ],
+          "signes": [
+            [
+              498,
+              1098,
+              "sueur"
+            ],
+            [
+              521,
+              1012,
+              "?"
+            ]
           ]
         }
       ]
@@ -161,7 +187,12 @@
       "titre": "Le seuil",
       "texte": "Pourquoi s’arrêter devant la sonnette après avoir fait tout ce chemin ?",
       "page": 2,
-      "source": "La Veillée, scène de la fenêtre. Exemple original."
+      "source": "La Veillée, scène de la fenêtre. Exemple original.",
+      "rubrique": "À retenir"
     }
-  ]
+  ],
+  "edition": "adulte",
+  "auteur": "Exemple de l’atelier",
+  "resume": "Sur le seuil, Mina hésite à sonner.",
+  "extrait": 1
 }
