@@ -4,7 +4,7 @@ Le lecteur visé aime la BD, écoute volontiers un livre et peut perdre le fil. 
 
 ## Ce que montrent les albums du dépôt
 
-La base de comparaison est `bds/le-meilleur-des-mondes/` et son sous-dossier `enfant/`. Les chiffres ci-dessous viennent des deux `album.js`. Pour comparer une nouvelle livraison, lancer depuis la racine du dépôt
+La base de comparaison est `bds/livres/le-meilleur-des-mondes/` et son sous-dossier `enfant/`. Les chiffres ci-dessous viennent des deux `album.js`. Pour comparer une nouvelle livraison, lancer depuis la racine du dépôt
 
 ```sh
 python3 .agents/skills/livre-en-bd/scripts/bilan.py "$T/collection-01/album/album.js" --rapport "$T/rythme-01.json"

@@ -2,7 +2,7 @@
 const $ = selector => document.querySelector(selector)
 const shelf = $('#shelf'), dialog = $('dialog'), view = $('#view'), query = $('#query')
 const editions = window.CATALOGUE.flatMap(book => book.editions.map(ed => ({
-  ...ed, book, key: book.slug + '/' + ed.id, root: 'bds/' + book.slug + '/'
+  ...ed, book, key: book.slug + '/' + ed.id, root: 'bds/livres/' + book.slug + '/'
 })))
 const node = (tag, text, cls) => {
   const el = document.createElement(tag)

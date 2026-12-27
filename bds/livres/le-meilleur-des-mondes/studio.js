@@ -2,18 +2,18 @@
 const hub=$('hub'),studio=$('studio'),sample=$('sample')
 const levels=['Sans traits','Discrets','Marqués','Très vifs']
 const expr=['Retenues','Naturelles','Expressives','Intenses']
-const themes=[7,11,3,12,20,13,14,15,16,5,4,10,1,18,6,9,2,17,19,8]
-const feature={7:'Ligne claire',11:'Aventure franco-belge',12:'Comics américains',13:'Cyberpunk analogique',14:'Cyberpunk futuriste',15:'Londres',16:'La Réserve'}
-const short=[null,'Gouache','Gravure','Aquarelle','Art déco','Manga','Peinture à l’huile','Ligne claire','Fusain','Photomontage','Pop art','Aventure franco-belge','Comics américains','Cyberpunk analogique','Cyberpunk futuriste','Londres','La Réserve','Art nouveau','Cinéma des années 70','Estampe','Vitrail']
+const themes=[13,14,7,11,12,15,16,5,4,10,1,18,3,6,9,2,17,19,8,20]
+const feature={7:'Ligne claire',11:'Aventure franco-belge',12:'Comics américains',13:'Cyberpunk analogique',14:'Cyberpunk futuriste',15:'Londres · V2',16:'La Réserve · V2'}
+const short=[null,'Gouache','Gravure','Aquarelle','Art déco','Manga','Peinture à l’huile','Ligne claire','Fusain','Photomontage','Pop art','Aventure franco-belge','Comics américains','Cyberpunk analogique','Cyberpunk futuriste','Londres · V2','La Réserve · V2','Art nouveau','Cinéma des années 70','Estampe','Vitrail']
 const labels=['Thèmes','Dessin','Découpage','Mouvement','Voix et sons','Lecture']
 const sublabels=['20 associations conseillées','20 styles graphiques','20 mises en page','Gestes et expressions','Distribution et ambiance','Affichage et lecture']
 const artAt=(s,k)=>'apercus/'+s+'-'+k+'.jpg'
 const voices={Z:['Claire · posée','Gilles · profonde','Pierre · chaleureuse','Jessica · douce'],L:['Jessica · lumineuse','Claire · vive'],B:['Tom · réservé','Pierre · clair','Gilles · grave'],J:['Pierre · sensible','Tom · tendu','Gilles · franc'],N:['Jessica · voilée','Claire · grave'],W:['Tom · assuré','Pierre · calme'],M:['Pierre · profonde','Gilles · lente'],D:['Gilles · sèche','Pierre · grave'],F:['Claire · légère','Jessica · vive'],H:['Pierre · brillante','Tom · claire']}
-const principals='ZLBJNWMDF'.split('')
+const principals='ZLBJNWMDFH'.split('')
 const speaking=principals.concat(Object.keys(roles).filter(r=>!principals.includes(r)))
-const demo={}
+const demo={Z:[70,1],L:[69,2],J:[90,0],B:[67,1],N:[95,0],M:[183,0]}
 const here=()=>read('place4',{n:1,t:0})
-let tab=0,peekPage=23,openedSettings=false,previewId=0,drawId=0,playingSample=null,sid=0,volumeTimer
+let tab=0,peekPage=69,openedSettings=false,previewId=0,drawId=0,playingSample=null,sid=0,volumeTimer
 let resumeInfo=null,settingsEntry=null
 const printParams=()=>({s:cfg.s,l:cfg.l,m:cfg.m,e:cfg.e,o:cfg.o})
 const favLabel=()=>{const v=read('favori4',null);return v?'<button class="textLink" data-fav>Retrouver mon signet · p. '+v.n+' →</button>':''}
@@ -25,7 +25,7 @@ function stopSample(){
 }
 sample.onended=stopSample
 function castList(key){
- const row=voices[key]||['Première voix','Seconde interprétation']
+ const row=voices[key]||['Voix de la V3','Seconde interprétation']
  return row.map((name,i)=>'<option value="'+i+'" '+(i===(cfg.voices[key]||0)?'selected':'')+'>'+name+'</option>').join('')
 }
 async function previewSound(b){
@@ -85,7 +85,7 @@ function route(which,reset=true){
   resumeInfo=snapshot();if(wanted)pause()
   if(!loaded||turning){++token;turning=false;canvas.hidden=true}
   $('veil').hidden=true
-  peekPage=current<=4?23:Math.min(N-1,base(current)-(base(current)-1)%2)
+  peekPage=current<=5?69:Math.min(215,base(current)-(base(current)-1)%2)
  }
  stopSample();mode=which;studio.hidden=false;document.body.classList.add('inStudio')
  document.body.classList.remove('sleep')
@@ -106,12 +106,12 @@ function tileMarkup(s,kind){
  return '<button class="option '+kind+'" data-'+kind+'="'+s+'" aria-pressed="'+active+'" title="'+(lay?t.pace:t.art)+'"><span class="picture">'+(lay?'<img loading="lazy" src="apercus/plan-'+s+'.jpg" alt="">':'<img loading="lazy" src="'+artAt(s,11)+'" alt="">')+'<b>'+pad(s)+'</b><i>✓</i></span><strong>'+(lay?t.layout:t.name)+'</strong><span class="sub">'+(lay?t.pace:pres?t.layout:short[s])+'</span>'+(lay?'':circles(t))+'</button>'
 }
 function home(){
- const t=EDITIONS[cfg.s-1],p=here(),label=p.n>1&&!p.finished?'Reprendre · page '+p.n:'Lire et écouter'
- hub.innerHTML='<div class="wrap homeView">' + (isZip ? '' : '<a class="online" href="../../../index.html" style="display:inline-block;margin:18px 2% 0;color:var(--gold);font-size:16px;text-decoration:none">← Bibliothèque</a>') + '<div class="hero"><div class="synopsis"><p class="eyebrow">D’APRÈS ALDOUS HUXLEY &nbsp; / &nbsp; DÈS 7 ANS</p><h1>Le cerf-volant<br>rouge<span>.</span></h1><p class="pitch">À Londres, tout le monde marche au même pas. Sauf Bernard, qui vient de trouver un cerf-volant cassé…</p><div class="cta"><button class="prime" data-read>'+icon('play')+label+'</button><button class="outline" data-route="settings">Choisir mon style</button></div><div class="meta">76 pages &nbsp; · &nbsp; 18 chapitres &nbsp; · &nbsp; '+Math.round(duration/60/speed)+' min &nbsp; · &nbsp; Audio français</div></div><button class="bookHero" data-read aria-label="Ouvrir mon livre"><img src="'+artAt(cfg.s,116)+'" alt=""><img src="'+artAt(cfg.s,130)+'" alt=""><img class="front" id="coverView" src="'+artAt(cfg.s,11)+'" alt="Couverture de mon édition"><i>Feuilleter →</i></button></div><div class="between"><div><p class="eyebrow">MA SÉLECTION &nbsp; / &nbsp; '+pad(cfg.s)+'</p><h2>'+t.name+' <em>·</em> '+EDITIONS[cfg.l-1].layout+'</h2></div><div class="cta">'+favLabel()+'<button class="outline" data-go="1">Couverture</button><button class="outline" data-chaps>Sommaire</button></div></div><div class="heading"><h2>Les 20 thèmes conseillés</h2><p>Choisis un point de départ. Tu pourras ensuite changer chaque réglage séparément.</p></div><div class="gridCards">'+themes.map(s=>tileMarkup(s,'theme')).join('')+'</div><div class="endLinks"><button data-route="analysis">Jeux de lecture →</button><button data-dl>Télécharger</button>'+'<a href="credits.txt" target="_blank">Crédits</a></div><small>Une adaptation libre du Meilleur des mondes pour les enfants. Le cerf-volant et la fin heureuse ont été inventés pour cette BD.</small></div>'
+ const t=EDITIONS[cfg.s-1],p=here(),label=p.n>1&&!p.finished?'Reprendre · page '+p.n:'Commencer la lecture'
+ hub.innerHTML='<div class="wrap homeView">' + (isZip ? '' : '<a class="online" href="../../../index.html" style="display:inline-block;margin:18px 2% 0;color:var(--gold);font-size:16px;text-decoration:none">← Bibliothèque</a>') + '<div class="hero"><div class="synopsis"><p class="eyebrow">ALDOUS HUXLEY &nbsp; / &nbsp; ROMAN GRAPHIQUE SONORE</p><h1>Le Meilleur<br>des mondes<span>.</span></h1><p class="pitch">À Londres, le bonheur est obligatoire. Que reste-t-il à choisir quand même nos désirs sont fabriqués ?</p><div class="cta"><button class="prime" data-read>'+icon('play')+label+'</button><button class="outline" data-route="settings">Composer ma version</button></div><div class="meta">216 pages &nbsp; · &nbsp; 18 chapitres &nbsp; · &nbsp; '+Math.ceil(duration/60/speed)+' min &nbsp; · &nbsp; Audio français</div></div><button class="bookHero" data-read aria-label="Ouvrir mon livre"><img src="'+artAt(cfg.s,43)+'" alt=""><img src="'+artAt(cfg.s,31)+'" alt=""><img class="front" id="coverView" src="'+artAt(cfg.s,11)+'" alt="Couverture de mon édition"><i>Feuilleter →</i></button></div><div class="between"><div><p class="eyebrow">MA SÉLECTION &nbsp; / &nbsp; '+pad(cfg.s)+'</p><h2>'+t.name+' <em>·</em> '+EDITIONS[cfg.l-1].layout+'</h2></div><div class="cta">'+favLabel()+'<button class="outline" data-go="1">Couverture</button><button class="outline" data-chaps>Sommaire</button></div></div><div class="heading"><h2>Les 20 thèmes conseillés</h2><p>Choisis un point de départ. Tu pourras ensuite changer chaque réglage séparément.</p></div><div class="gridCards">'+themes.map(s=>tileMarkup(s,'theme')).join('')+'</div><div class="endLinks"><button data-route="analysis">Analyse de l’œuvre →</button><button data-dl>Télécharger</button>'+'<a href="credits.txt" target="_blank">Crédits</a></div><small>Édition pour adultes · Intimité, violence et suicide. Adaptation libre en français du roman de 1932.</small></div>'
  const el=$('coverView');PRESS.page(1,printParams(),1.45).then(d=>el.src=d.src).catch(()=>{})
 }
 function settings(){
- hub.innerHTML='<div class="wrap edit"><div class="settingHead"><div><p class="eyebrow">RÉGLAGES &nbsp; / &nbsp; ENFANT</p><h1>Choisir mon style</h1></div><div class="cta"><span id="saveFlag" aria-live="polite">Sauvegarde locale automatique</span><button class="prime" data-read>'+icon('play')+(resumeInfo?'Retour au livre':'Lire ma version')+'</button></div></div><div class="tabs" id="tabs">'+labels.map((t,i)=>'<button data-tab="'+i+'">'+t+'</button>').join('')+'</div><div class="desk"><div id="options"></div><div class="monitor"><div class="previewTitle"><span>APERÇU DU LIVRE</span><button data-peek="-2" aria-label="Aperçu précédent">←</button><span id="range"></span><button data-peek="2" aria-label="Aperçu suivant">→</button></div><button id="live" aria-label="Lire à partir des pages de l’aperçu"><img alt=""><img alt=""></button><div id="summary"></div><div class="cta"><button class="outline" data-readpeek>Lire ces pages</button><button class="textLink" data-reset>Réinitialiser</button></div></div></div></div>'
+ hub.innerHTML='<div class="wrap edit"><div class="settingHead"><div><p class="eyebrow">RÉGLAGES</p><h1>Composer ma version</h1></div><div class="cta"><span id="saveFlag" aria-live="polite">Sauvegarde locale automatique</span><button class="prime" data-read>'+icon('play')+(resumeInfo?'Retour au livre':'Lire ma version')+'</button></div></div><div class="tabs" id="tabs">'+labels.map((t,i)=>'<button data-tab="'+i+'">'+t+'</button>').join('')+'</div><div class="desk"><div id="options"></div><div class="monitor"><div class="previewTitle"><span>APERÇU DU LIVRE</span><button data-peek="-2" aria-label="Aperçu précédent">←</button><span id="range"></span><button data-peek="2" aria-label="Aperçu suivant">→</button></div><button id="live" aria-label="Lire à partir des pages de l’aperçu"><img alt=""><img alt=""></button><div id="summary"></div><div class="cta"><button class="outline" data-readpeek>Lire ces pages</button><button class="textLink" data-reset>Réinitialiser</button></div></div></div></div>'
  showTab()
 }
 function heading(t,desc=''){return '<h2>'+t+'</h2>'+(desc?'<p>'+desc+'</p>':'')}
@@ -132,12 +132,12 @@ function showTab(){
   body+='<div class="gridCards">'+(tab===2?EDITIONS.map(i=>i.id):themes).map(s=>tileMarkup(s,['theme','style','cut'][tab])).join('')+'</div>'
  }else if(tab===3){
   body=heading('Mouvement et émotions','Les trois effets se règlent séparément. Clique sur une intensité pour comparer.')
-  for(const [key,caption,hint] of [['m','Gestes des personnages','Course, foulard, mains, mouvements de tête'],['o','Déplacement des objets','Appareils en vol, cerf-volant, réveils'],['e','Expressions et émotions','Regards, tension du visage, sueur et signes de surprise']]){
+  for(const [key,caption,hint] of [['m','Gestes des personnages','Course, foulard, mains, mouvements de tête'],['o','Déplacement des objets','Appareils en vol, véhicules, flacons et mécanismes'],['e','Expressions et émotions','Regards, tension du visage, sueur et signes de surprise']]){
    body+='<div class="mood"><img alt="'+caption+'" src="'+artAt(s,key+cfg[key])+'"><div><h3>'+caption+'</h3><p>'+hint+'</p>'+segmented(key,key==='e'?expr:levels,cfg[key])+'</div></div>'
   }
  }else if(tab===4){
-  body=heading('Voix et sons','Écoute une réplique avant de choisir. Les 11 rôles sont enregistrés avec Piper en français.')
-  body+='<div class="stack">'+switcher('effects',effects,'Bruitages')+slider('fx',fxLevel,'Volume des effets')+'<div class="fxlist">'+[['paper','Page'],['wave','Mer'],['heart','Cœur'],['glass','Verre'],['boom','Choc']].map(([k,v])=>'<span><button class="listen" data-fx="'+k+'" aria-label="Écouter '+v+'">'+icon('play')+'</button>'+v+'</span>').join('')+'</div>'+slider('voice',voiceLevel,'Volume des voix')+'</div><h3 class="castTitle">Voix principales</h3>'+voiceRows(principals)+'<details><summary>Les deux autres rôles</summary>'+voiceRows(speaking.slice(principals.length))+'</details><button class="textLink" data-original>Rétablir les voix de départ</button>'
+  body=heading('Voix et sons','Écoute une réplique avant de choisir. Les 26 rôles sont enregistrés avec Piper en français.')
+  body+='<div class="stack">'+switcher('effects',effects,'Bruitages')+slider('fx',fxLevel,'Volume des effets')+'<div class="fxlist">'+[['paper','Page'],['wave','Mer'],['heart','Cœur'],['glass','Verre'],['boom','Choc']].map(([k,v])=>'<span><button class="listen" data-fx="'+k+'" aria-label="Écouter '+v+'">'+icon('play')+'</button>'+v+'</span>').join('')+'</div>'+slider('voice',voiceLevel,'Volume des voix')+'</div><h3 class="castTitle">Voix principales</h3>'+voiceRows(principals)+'<details><summary>Les 16 autres rôles</summary>'+voiceRows(speaking.slice(10))+'</details><button class="textLink" data-original>Rétablir les voix de la V3</button>'
  }else{
   body=heading('Lecture et affichage','En plein écran, déplace la souris ou touche la page pour retrouver les commandes.')
   body+='<div class="stack">'+switcher('auto',autoplay,'Tourner les pages automatiquement')+switcher('subtitles',subtitles,'Transcrire la bulle en cours')+'<h3>Affichage</h3>'+segmented('display',['Deux pages','Une page'],Number(single))+'<h3>Vitesse de lecture</h3><div class="speeds"><button data-rate="-1">−</button><strong>'+String(speed).replace('.',',')+'×</strong><button data-rate="1">+</button><button data-rate="0">Vitesse normale</button></div><button data-expand class="outline">'+(isFull()?'Quitter le plein écran':'Plein écran')+' · F</button></div><div class="stack"><h3>Raccourcis</h3><p>Espace pour lire ou faire une pause, flèches pour feuilleter, M pour les gestes, F pour le plein écran, + et − pour la vitesse. Clique sur une bulle pour la réécouter.</p>'+favLabel()+'<button data-dl class="outline">Télécharger le livre</button></div>'
@@ -150,7 +150,7 @@ async function preview(){
  const el=$('live')
  $('summary').innerHTML='<h3>'+a.name+' <em>/</em> '+l.layout+'</h3><p>'+a.art+'</p><p>'+l.pace+'</p><small>Narration · '+voices.Z[cfg.voices.Z||0]+' &nbsp; / &nbsp; '+(effects?'Avec bruitages':'Sans bruitages')+'</small>'
  $('range').textContent=n+' – '+(n+1)
- document.querySelectorAll('[data-peek]').forEach(x=>x.disabled=n+(+x.dataset.peek)<1||n+(+x.dataset.peek)>N-1)
+ document.querySelectorAll('[data-peek]').forEach(x=>x.disabled=n+(+x.dataset.peek)<1||n+(+x.dataset.peek)>215)
  el.classList.add('loading')
  const cc=printParams()
  try{
@@ -172,7 +172,7 @@ studio.addEventListener('click',ev=>{
  if('read'in d){backToBook();return}
  if('theme'in d){
   setTheme(+d.theme)
-  if(mode==='home'){tab=0;peekPage=23;route('settings')}
+  if(mode==='home'){tab=0;peekPage=69;route('settings')}
   else{showTab();statusMsg('Thème appliqué · réglages enregistrés')}
   return
  }
@@ -186,8 +186,8 @@ studio.addEventListener('click',ev=>{
  if('expand'in d){fullSetting();return}
  if('tab'in d){
   tab=+d.tab
-  if(tab===3)peekPage=23
-  if(tab===2&&peekPage<5)peekPage=23
+  if(tab===3)peekPage=69
+  if(tab===2&&peekPage<5)peekPage=69
   showTab();b.scrollIntoView({block:'nearest',inline:'nearest'});return
  }
  if('style'in d||'cut'in d){
@@ -199,7 +199,7 @@ studio.addEventListener('click',ev=>{
  if(b.id==='live'||'readpeek'in d){backToBook(peekPage,true);return}
  if('param'in d){
   if(d.param==='display'){single=!!+d.val;write('single',single)}
-  else{cfg[d.param]=+d.val;peekPage=({m:75,o:29,e:15})[d.param];changed()}
+  else{cfg[d.param]=+d.val;peekPage=({m:51,o:67,e:69})[d.param];changed()}
   statusMsg();showTab();return
  }
  if('toggle'in d){
@@ -252,9 +252,10 @@ if(isZip){
 const from=params.get('vue')
 const routeName=location.pathname.split('/').pop()
 if(from)route(({analyse:'analysis',settings:'settings',accueil:'home'})[from]||'home')
-else if((!isZip&&routeName==='lire.html')||params.has('page')){
+else if((!isZip&&routeName==='lire.html')||params.has('lecture')||params.has('page')){
  const pageParam=num('page',saved.n,1,N)
- const n=pageParam
+ const old=params.has('style')&&!params.has('livre')&&!params.has('emotion')&&pageParam<11
+ const n=old?[67,67,68,69,70,71,72,72,73,73,74][pageParam]:pageParam
  present(n,params.has('page')?0:saved.t,true)
 }else route(({ 'settings.html':'settings','analyse.html':'analysis'})[routeName]||'home')
 

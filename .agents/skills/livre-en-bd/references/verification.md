@@ -25,7 +25,7 @@ npm install --prefix "$T/qa" --no-audit --no-fund --ignore-scripts playwright-co
 export NODE_PATH="$T/qa/node_modules"
 # Sur macOS
 export CHROME="/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"
-url=http://127.0.0.1:8765/bds/le-meilleur-des-mondes/
+url=http://127.0.0.1:8765/bds/livres/le-meilleur-des-mondes/
 node "$S/scripts/epreuves.cjs" "$url" "$T/adulte-01" 6 audio,integrale,decoder
 node "$S/scripts/epreuves.cjs" "${url}enfant/" "$T/jeunesse-01" 6 audio,integrale,decoder,jeunesse
 ```

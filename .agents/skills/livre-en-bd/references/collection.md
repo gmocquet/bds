@@ -1,6 +1,6 @@
 # Créer une BD de la collection
 
-Utiliser cette sortie pour une demande du type « refaire la même expérience avec un autre roman ». Les deux anciens livres restent dans `bds/le-meilleur-des-mondes/`. Le générateur utilise leurs contrôles de lecture, la courbure de la feuille, les styles CSS, le décor de fond, trois polices, le bruit de page et l’export PDF. Le scénario, les autres illustrations, les effets de scène, les timbres et l’analyse viennent de la nouvelle production.
+Utiliser cette sortie pour une demande du type « refaire la même expérience avec un autre roman ». Les deux anciens livres restent dans `bds/livres/le-meilleur-des-mondes/`. Le générateur utilise leurs contrôles de lecture, la courbure de la feuille, les styles CSS, le décor de fond, trois polices, le bruit de page et l’export PDF. Le scénario, les autres illustrations, les effets de scène, les timbres et l’analyse viennent de la nouvelle production.
 
 ## Avec quoi commencer
 
@@ -39,6 +39,6 @@ Le résultat de chaque construction contient `album/`, le ZIP complet et les rap
 
 ## Mettre en ligne et contrôler
 
-Utiliser les dossiers de la sortie famille pour avoir le sélecteur entre éditions sur le site. Placer les dossiers publics `adulte/` et `jeunesse/` sous `bds/<slug>/`. Les liens de retour à la bibliothèque supposent cette profondeur. Déclarer pour chaque édition les chemins vers `index.html` dans `accueil` et `lecture`, `apercu.html` dans `apercu` et la même clé de progression que dans le scénario. Renseigner `fiche.json` à partir des [consignes du catalogue](catalogue.md). Mesurer le poids avant toute copie. Éviter de dupliquer sur Pages les médias présents dans un ZIP autonome.
+Utiliser les dossiers de la sortie famille pour avoir le sélecteur entre éditions sur le site. Placer les dossiers publics `adulte/` et `jeunesse/` sous `bds/livres/<slug>/`. Les liens de retour à la bibliothèque supposent cette profondeur. Déclarer pour chaque édition les chemins vers `index.html` dans `accueil` et `lecture`, `apercu.html` dans `apercu` et la même clé de progression que dans le scénario. Renseigner `fiche.json` à partir des [consignes du catalogue](catalogue.md). Mesurer le poids avant toute copie. Éviter de dupliquer sur Pages les médias présents dans un ZIP autonome.
 
 Effectuer la [recette complète](verification.md) avant publication. Contrôler chaque édition sur le serveur local et dans le ZIP entièrement décompressé. Vérifier les combinaisons atypiques, l’ordre des bulles, le PDF, les retours du sommaire et de l’analyse et la reprise avec le stockage désactivé. Dans ce dernier cas, la navigation et la lecture doivent fonctionner, même quand les préférences ne persistent pas. Pour une nouvelle œuvre, adapter les tests au livre cible. Les scénarios synthétiques et les tests sur Huxley ne suffisent pas à certifier une adaptation littéraire.

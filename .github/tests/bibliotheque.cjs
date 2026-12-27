@@ -7,6 +7,21 @@ const entries = books.flatMap(b => b.editions)
 const reference = books.find(b => b.slug==='le-meilleur-des-mondes').editions
 const adult = reference.find(ed=>ed.id==='adulte')
 const child = reference.find(ed=>ed.id==='jeunesse')
+// GitHub Pages fournit 404.html pour les anciennes URL après le déplacement.
+const redirect = fs.readFileSync('404.html','utf8').match(/<script>([\s\S]*?)<\/script>/)[1]
+for (const [old, target] of [
+ ['bds/le-meilleur-des-mondes/', 'index.html'],
+ ['bds/le-meilleur-des-mondes/enfant/lire.html', 'enfant/lire.html'],
+ ['bds/le-meilleur-des-mondes/pack-famille/', 'pack-famille/'],
+ ['analyse.html', 'analyse.html'],
+ ['bds/sports/snowboard/', null],
+ ['bds/livres/le-meilleur-des-mondes/absent.html', null]
+]){
+ let dest = null
+ const location = {pathname:'/bds/'+old,search:'?page=42',hash:'#lecture',replace:url=>{dest=url}}
+ require('node:vm').runInNewContext(redirect,{location})
+ assert.equal(dest,target?'/bds/bds/livres/le-meilleur-des-mondes/'+target+'?page=42#lecture':null)
+}
 async function run(){
  const browser = await chromium.launch({executablePath: '/usr/bin/google-chrome',args:['--no-sandbox','--autoplay-policy=no-user-gesture-required']})
  const errors = []
@@ -23,6 +38,7 @@ async function run(){
  try{
   await page.goto(base)
   assert.equal(await page.locator('article').count(),entries.length)
+  assert((await page.locator('article .detail').first().getAttribute('href')).startsWith('bds/livres/'))
   for(const [w,h,file] of [[1440,940,'ordinateur'],[390,844,'mobile'],[320,700],[920,900],[1024,840],[1280,800]]){
    await page.setViewportSize({width:w,height:h})
    if(file)await capture(file)

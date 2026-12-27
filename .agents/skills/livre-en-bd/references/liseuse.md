@@ -1,6 +1,6 @@
 # Repères pour intégrer un autre livre
 
-Consulter l’édition de référence dans `bds/le-meilleur-des-mondes/`. Pour produire un album avec le moteur du dépôt, commencer par [collection.md](collection.md). Les détails qui suivent servent à contrôler la compatibilité des données et à maintenir le moteur. Travailler dans le nouveau dossier, sans modifier les données du livre de départ.
+Consulter l’édition de référence dans `bds/livres/le-meilleur-des-mondes/`. Pour produire un album avec le moteur du dépôt, commencer par [collection.md](collection.md). Les détails qui suivent servent à contrôler la compatibilité des données et à maintenir le moteur. Travailler dans le nouveau dossier, sans modifier les données du livre de départ.
 
 ## Du découpage à la lecture
 

@@ -6,7 +6,7 @@ import shutil
 
 from catalogue import ROOT, require
 
-BASE = ROOT / "bds/le-meilleur-des-mondes/enfant"
+BASE = ROOT / "bds/livres/le-meilleur-des-mondes/enfant"
 ASSETS = Path(__file__).resolve().parents[1] / "assets"
 UI = ASSETS / "collection"
 

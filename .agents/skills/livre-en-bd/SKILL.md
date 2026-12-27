@@ -50,7 +50,7 @@ Exécuter les commandes depuis la racine du dépôt avec Python 3.10 ou plus ré
 ```sh
 outil=.agents/skills/livre-en-bd/scripts/catalogue.py
 python3 "$outil" init "Titre du livre"
-# Compléter bds/<slug>/fiche.json et placer les fichiers de l’album dans ce dossier.
+# Compléter bds/livres/<slug>/fiche.json et placer les fichiers de l’album dans ce dossier.
 python3 "$outil" build
 python3 "$outil" check
 ```

@@ -64,7 +64,7 @@ def main():
     parser.add_argument("album",type=Path,nargs="?",help="album.js à comparer aux deux éditions produites")
     parser.add_argument("--rapport",type=Path,help="fichier local neuf hors dépôt")
     args=parser.parse_args()
-    base=ROOT/"bds/le-meilleur-des-mondes"
+    base=ROOT/"bds/livres/le-meilleur-des-mondes"
     result={"adulte":inspect(base/"album.js"),"jeunesse":inspect(base/"enfant/album.js")}
     if args.album:
         result["candidat"]=inspect(args.album)

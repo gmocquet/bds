@@ -7,8 +7,10 @@
 <h1>Cette page a changé d’adresse.</h1>
 <p><a href="/bds/">Retrouver les albums dans la bibliothèque</a></p>
 <script>
-const old=location.pathname.replace(/^\/bds\//,'')
-const valid=/^(?:(?:enfant\/)?(?:index|settings|lire|analyse|Adulte|Parents)\.html|(?:enfant|pack-famille|mise-a-jour)(?:\/(?:index\.html)?)?|enfant\/Enfant\.zip|(?:Acces-direct|Correctif-famille|Parents)\.zip|(?:enfant\/)?credits\.txt)$/
-if(valid.test(old))location.replace('/bds/bds/le-meilleur-des-mondes/'+old+location.search+location.hash)
+const path=location.pathname.replace(/^\/bds\//,'')
+const legacy='bds/le-meilleur-des-mondes'
+const old=path===legacy||path===legacy+'/'?'index.html':path.startsWith(legacy+'/')?path.slice(legacy.length+1):path
+const valid=/^(?:(?:enfant\/)?(?:index|settings|lire|analyse|apercu|Adulte|Parents)\.html|(?:enfant|pack-famille|mise-a-jour)(?:\/(?:index\.html)?)?|enfant\/Enfant\.zip|(?:Acces-direct|Correctif-famille|Parents)\.zip|(?:enfant\/)?credits\.txt)$/
+if(valid.test(old))location.replace('/bds/bds/livres/le-meilleur-des-mondes/'+old+location.search+location.hash)
 </script>
 </html>

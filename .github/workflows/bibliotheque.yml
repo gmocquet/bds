@@ -1,5 +1,16 @@
 name: Vérifier la bibliothèque
 on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'bds/**'
+      - 'bibliotheque.*'
+      - 'catalogue.js'
+      - 'index.html'
+      - '404.html'
+      - '.agents/skills/livre-en-bd/scripts/catalogue.py'
+      - '.github/tests/bibliotheque.cjs'
+      - '.github/workflows/bibliotheque.yml'
   push:
     branches: [apercu-bibliotheque, main]
 permissions:
@@ -22,12 +33,12 @@ jobs:
           cd "$work"
           outil=.agents/skills/livre-en-bd/scripts/catalogue.py
           python3 "$outil" init "L’Île mystérieuse"
-          test -s bds/l-ile-mysterieuse/fiche.json
+          test -s bds/livres/l-ile-mysterieuse/fiche.json
           if python3 "$outil" init "L’Île mystérieuse"; then exit 1; fi
           if python3 "$outil" check; then exit 1; fi
           python3 - <<'PY'
           import json, pathlib
-          p = pathlib.Path('bds/l-ile-mysterieuse/fiche.json')
+          p = pathlib.Path('bds/livres/l-ile-mysterieuse/fiche.json')
           d = json.loads(p.read_text())
           d.update(auteur="Jules Verne", annee=1875)
           e = d["editions"][0]
@@ -37,6 +48,7 @@ jobs:
               (p.parent / e[field]).write_text("exemple")
           p.write_text(json.dumps(d))
           PY
+          mkdir -p bds/sports/snowboard
           python3 "$outil" build
           python3 "$outil" check
           node --check catalogue.js
