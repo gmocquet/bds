@@ -30,13 +30,13 @@ L'export reste manuel.
 
 Le `GITHUB_TOKEN` intégré ne peut pas recevoir la permission Administration, donc il ne peut ni lire ni écrire les rulesets. Il faut un secret Actions `REPO_SETTINGS_TOKEN` : un jeton fine-grained limité à ce dépôt, avec Administration en lecture (diff) ou en lecture/écriture (apply). Tant que le secret est absent, le job échoue avec un message explicite.
 
-1. Crée le jeton sur <https://github.com/settings/personal-access-tokens/new> (Repository access : Only select repositories, puis `bds` ; Administration : Read and write).
+1. Crée le jeton sur <https://github.com/settings/personal-access-tokens/new> (Repository access : Only select repositories, puis `bds` ; Administration : Read and write ; ajoute Secrets : Read and write dès qu'une clé de déploiement est déclarée).
 2. Enregistre-le : `gh secret set REPO_SETTINGS_TOKEN --repo gmocquet/bds` (la valeur est demandée, jamais passée en argument).
 3. Relance le job `repo-settings` en échec, ou pousse à nouveau.
 
 ## Clés de déploiement
 
-Aucune n'est déclarée pour `bds`. Pour en ajouter une, il suffit de la nommer dans `deploy_keys` (`title`, `read_only`, `secret`) : `apply` génère la paire de clés, enregistre la moitié publique sur le dépôt et envoie la moitié privée dans le secret Actions, sans jamais l'afficher. Le jeton doit alors aussi avoir la permission Secrets (lecture et écriture).
+Aucune n'est déclarée pour `bds`, et aucun workflow du dépôt n'utilise de secret pour l'instant. Seules les clés SSH peuvent être générées automatiquement : GitHub ne permet pas de créer un PAT par API, donc `REPO_SETTINGS_TOKEN` reste à poser à la main une fois. Pour en ajouter une, il suffit de la nommer dans `deploy_keys` (`title`, `read_only`, `secret`) : `apply` génère la paire de clés, enregistre la moitié publique sur le dépôt et envoie la moitié privée dans le secret Actions, sans jamais l'afficher. Le jeton doit alors aussi avoir la permission Secrets (lecture et écriture).
 
 ## Différences avec neo
 
