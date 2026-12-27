@@ -1,6 +1,6 @@
 # Contrat du catalogue
 
-Le skill est installé pour ce dépôt dans `.agents/skills/livre-en-bd/`. Ouvrir le dépôt dans Codex, puis appeler `$livre-en-bd` en indiquant le livre, le public, la source et le résultat souhaité. En cas d’installation manuelle ailleurs, copier le dossier entier au même emplacement dans le dépôt cible. Les commandes déterminent la racine à partir de ce chemin.
+Le skill est installé pour ce dépôt dans `.agents/skills/livre-en-bd/`. Ouvrir le dépôt dans Codex, puis appeler `$livre-en-bd` en indiquant le livre, le public, la source et le résultat souhaité. En cas d’installation manuelle ailleurs, copier les dossiers `livre-en-bd` et `bd` côte à côte dans `.agents/skills/` du dépôt cible. Les commandes déterminent la racine à partir de ce chemin.
 
 Le générateur lit `bds/livres/*/fiche.json` dans l’ordre des dossiers et conserve l’ordre des éditions de chaque fiche. `init` crée une ébauche vide sans écraser un dossier existant. `build` valide toutes les fiches avant d’écrire `catalogue.js`. `check` vérifie la même chose et compare le résultat au fichier versionné sans le modifier. Il refuse un dossier incomplet. Garder les travaux inachevés sur une branche de travail. S’il n’y a pas encore de dossier `bds/livres/`, commencer par `init`. Pour une première migration, déplacer le livre existant et fournir sa fiche avant de remplacer l’accueil. Le script ne modifie ni la liseuse ni la page d’accueil.
 

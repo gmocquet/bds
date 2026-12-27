@@ -8,29 +8,8 @@ import sys
 import unicodedata
 from urllib.parse import urlsplit
 
-ROOT = Path(__file__).resolve().parents[4]
-ID = re.compile(r"[a-z0-9]+(?:-[a-z0-9]+)*")
-
-
-def write_json(obj):
-    return json.dumps(obj, indent=2, ensure_ascii=False) + "\n"
-
-
-def require(ok, message):
-    if not ok:
-        raise ValueError(message)
-
-
-def string(obj, field):
-    val = obj.get(field)
-    require(isinstance(val, str) and val.strip(), f"{field} doit être renseigné")
-    return val
-
-
-def list_of(obj, field):
-    items = obj.get(field)
-    require(isinstance(items, list) and items, f"{field} doit être une liste non vide")
-    return items
+sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "bd" / "scripts"))
+from bd_core import ROOT, ID, list_of, require, string, write_json
 
 
 def path_check(folder, name):

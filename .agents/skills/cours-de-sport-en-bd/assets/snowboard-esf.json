@@ -1,0 +1,71 @@
+{
+  "discipline": "snowboard",
+  "referentiel": {
+    "type": "officiel",
+    "nom": "ESF Méribel",
+    "version": "",
+    "source": "https://www.esf-meribel.com/evaluez-mon-niveau/"
+  },
+  "parcours": {
+    "enfants": [
+      {
+        "id": "goomie-rider",
+        "nom": "Goomie Rider"
+      },
+      {
+        "id": "rookie-rider",
+        "nom": "Rookie Rider"
+      },
+      {
+        "id": "izzy-rider",
+        "nom": "Izzy Rider"
+      },
+      {
+        "id": "piou-piou",
+        "nom": "Piou Piou"
+      },
+      {
+        "id": "ourson",
+        "nom": "Ourson"
+      },
+      {
+        "id": "flocon",
+        "nom": "Flocon"
+      },
+      {
+        "id": "1re-etoile",
+        "nom": "1re Etoile"
+      },
+      {
+        "id": "2e-etoile",
+        "nom": "2e Etoile"
+      },
+      {
+        "id": "2e-snowboard",
+        "nom": "2e Snowboard"
+      }
+    ],
+    "adultes": [
+      {
+        "id": "decouverte-snowboard",
+        "nom": "Découverte Snowboard"
+      },
+      {
+        "id": "1er-snowboard",
+        "nom": "1er Snowboard"
+      },
+      {
+        "id": "2e-snowboard",
+        "nom": "2e Snowboard"
+      },
+      {
+        "id": "3e-snowboard",
+        "nom": "3e Snowboard"
+      },
+      {
+        "id": "snowboard-expert",
+        "nom": "Snowboard Expert"
+      }
+    ]
+  }
+}

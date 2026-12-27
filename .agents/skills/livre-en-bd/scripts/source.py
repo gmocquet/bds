@@ -2,8 +2,6 @@
 """Indexer localement un EPUB, un PDF texte ou un TXT sans copier le livre dans Git."""
 import argparse
 from hashlib import sha256
-import json
-from pathlib import Path
 import posixpath
 import re
 import subprocess
@@ -11,21 +9,11 @@ from urllib.parse import unquote, urlsplit
 from xml.etree import ElementTree as ET
 from zipfile import ZipFile, BadZipFile
 
-from catalogue import ROOT, require
+import sys
+from pathlib import Path
 
-
-def private(path):
-    path = Path(path).expanduser().resolve()
-    require(not path.is_relative_to(ROOT), "conserver les sources et brouillons hors du dépôt")
-    return path
-
-
-def write_new(path, obj):
-    path = private(path)
-    path.parent.mkdir(parents=True, exist_ok=True)
-    with path.open("x", encoding="utf-8") as f:
-        json.dump(obj, f, ensure_ascii=False, indent=2)
-        f.write("\n")
+sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "bd" / "scripts"))
+from bd_core import private, require, write_new
 
 
 def epub(path):

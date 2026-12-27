@@ -34,9 +34,19 @@ Les voix françaises ont été préparées avec Piper. Les préférences et la p
 | + et − | Vitesse de la narration |
 | Clic sur une case | Réécouter une réplique ou une pensée |
 
+## Trois skills pour créer une BD
+
+Dans Codex, choisir le point d’entrée adapté au projet.
+
+- [`$bd`](.agents/skills/bd/SKILL.md) réalise les planches, les bulles, le studio graphique, les voix Piper, la liseuse et les exports à partir d’un scénario.
+- [`$livre-en-bd`](.agents/skills/livre-en-bd/SKILL.md) prépare l’adaptation, ses repères littéraires et sa fiche de bibliothèque.
+- [`$cours-de-sport-en-bd`](.agents/skills/cours-de-sport-en-bd/SKILL.md) structure les attentes de chaque niveau, les gestes observables et les corrections. Le modèle snowboard demande l’âge avant de proposer les intitulés du parcours enfants ou adultes. Aucun cours n’est publié.
+
+Les deux spécialités utilisent [le même scénario](.agents/skills/bd/assets/scenario.json), [le même atelier](.agents/skills/bd/references/fabrication.md) et [la même liseuse configurable](.agents/skills/bd/references/collection.md). Pour une installation ailleurs, copier le moteur `bd` et la spécialité souhaitée côte à côte dans `.agents/skills/`. Les albums de référence restent utiles pour comparer le rythme des adaptations.
+
 ## Ajouter une œuvre
 
-Ouvre le dépôt dans Codex et appelle `$livre-en-bd`. La [V2.1 du skill](.agents/skills/livre-en-bd/SKILL.md) inclut le [générateur de BD configurables et de packs famille](.agents/skills/livre-en-bd/references/collection.md), les [repères tirés des albums produits](.agents/skills/livre-en-bd/references/albums-produits.md), un [atelier de fabrication](.agents/skills/livre-en-bd/references/fabrication.md), un [scénario exemple](.agents/skills/livre-en-bd/assets/scenario.json) et des [contrôles de lecture](.agents/skills/livre-en-bd/references/verification.md).
+Consulter [les repères tirés des albums produits](.agents/skills/livre-en-bd/references/albums-produits.md) et [les contrôles de lecture](.agents/skills/bd/references/verification.md).
 
 Exemple de demande
 

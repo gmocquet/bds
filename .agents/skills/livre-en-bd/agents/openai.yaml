@@ -1,4 +1,4 @@
 interface:
-  display_name: "Livre en BD · V2.1"
-  short_description: "Créer une BD sonore, contrôler ses planches et la publier"
-  default_prompt: "Utilise $livre-en-bd pour adapter ce livre en BD sonore. Vérifie la source et les scènes, prépare les épreuves graphiques et vocales, puis intègre les éditions validées à la bibliothèque."
+  display_name: "Livre en BD"
+  short_description: "Adapter un livre et préparer sa fiche de bibliothèque"
+  default_prompt: "Utilise $livre-en-bd pour adapter ce livre en BD sonore avec $bd. Vérifie la source et les scènes, prépare les épreuves et montre-moi la fiche de chaque édition."

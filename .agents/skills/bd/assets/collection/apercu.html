@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Extrait de la BD</title>
+<style>
+html,body{height:100%;margin:0}body{display:grid;place-items:center;background:#f6f0e2;color:#292321;font:16px system-ui;text-align:center}img{width:100%;height:100%;position:absolute;inset:0;object-fit:contain}img[hidden]{display:none}
+</style>
+<script defer src="album.js"></script>
+<script defer src="catalog.js"></script>
+
+<script defer src="compose.js?ref=livre"></script>
+</head>
+<body>
+<p role="status">Composition de la planche…</p>
+<img id="sheet" hidden alt="">
+<script>
+addEventListener('DOMContentLoaded',async()=>{
+ const status=document.querySelector('p'), img=document.getElementById('sheet')
+ const n=Number(new URLSearchParams(location.search).get('page'))
+ try{
+  if(!Number.isInteger(n)||n<1||n>BOOK.pages.length)throw Error('Page inconnue')
+  img.alt=BOOK.pages[n-1].cues.map(c=>c.t).join(' ')
+  img.src=(await PRESS.page(n,PRESS.defaults,1.7)).src
+  await img.decode()
+  status.hidden=true
+  img.hidden=false
+ }catch(err){
+  status.textContent='Extrait indisponible. Essaie une autre page.'
+  console.error(err)
+ }
+})
+</script>
+</body>
+</html>

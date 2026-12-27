@@ -1,0 +1,65 @@
+{
+  "discipline": "",
+  "slug": "",
+  "titre": "",
+  "auteur": "",
+  "edition": "adulte",
+  "public": "",
+  "objectif": "",
+  "materiel": "",
+  "securite": "",
+  "arret": "",
+  "credits": "",
+  "style": "",
+  "decoupage": "",
+  "roles": {
+    "Z": {
+      "nom": "Narration",
+      "modele": "fr_FR-siwis-medium.onnx",
+      "portrait": "Voix hors champ",
+      "voix": "Calme et précise"
+    },
+    "G": {
+      "nom": "Guide",
+      "modele": "",
+      "portrait": "",
+      "voix": ""
+    }
+  },
+  "referentiel": {
+    "type": "",
+    "nom": "",
+    "version": "",
+    "source": ""
+  },
+  "niveaux": [
+    {
+      "id": "",
+      "nom": "",
+      "entree": "",
+      "objectif": "",
+      "terrain": "",
+      "limites": "",
+      "repere": "",
+      "attendus": [
+        {
+          "nature": "",
+          "competence": "",
+          "conditions": "",
+          "depart": "",
+          "geste": "",
+          "arrivee": "",
+          "observables": [
+            ""
+          ],
+          "erreur": "",
+          "correction": "",
+          "critere": "",
+          "exercice": "",
+          "repere": ""
+        }
+      ],
+      "suite": ""
+    }
+  ]
+}

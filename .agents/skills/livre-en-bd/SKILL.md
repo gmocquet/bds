@@ -2,30 +2,31 @@
 name: livre-en-bd
 description: Adapter un livre en BD interactive et sonore en français, créer ses éditions adulte ou jeunesse, préparer les voix Piper, les planches et l’analyse, ou intégrer une BD existante et sa lecture contemporaine à la bibliothèque gmocquet/bds.
 metadata:
-  version: "2.1.0"
+  version: "3.0.0"
 ---
 
-# Du livre à la BD · V2.1
+# Du livre à la BD
 
-Utiliser le français par défaut. Pour un ajout au catalogue, aller directement à « Bibliothèque ». Pour un livre, produire les éléments demandés et vérifier le résultat. Préserver les œuvres précédentes, leurs liens et leurs réglages. Ne pas traiter une épreuve comme un livre fini.
+Utiliser le français par défaut. Pour un ajout au catalogue, aller directement à « Bibliothèque ». Ce skill utilise le moteur [$bd](../bd/SKILL.md) situé à côté de lui. Pour un livre, produire les éléments demandés et vérifier le résultat. Préserver les œuvres précédentes, leurs liens et leurs réglages. Ne pas traiter une épreuve comme un livre fini.
 
 Exemple d’appel
 
 > $livre-en-bd Adapte Le Tour du monde en quatre-vingts jours à partir de mon EPUB. Prépare une édition adulte et une autre dès 7 ans, une analyse et la fiche pour 2027. Montre-moi la bibliothèque avant publication.
 
-## Partir des BD déjà produites
+## De la source au scénario
 
-Pour « fais la même chose avec ce livre », prendre comme référence l’expérience complète des deux albums de la bibliothèque. Lire [les observations et les choix du lecteur](references/albums-produits.md) avant le découpage. Retrouver la voix propre du nouveau livre et ses situations. Les nombres de pages, de chapitres et de répliques observés servent de points de comparaison. Préserver les préférences explicites de la demande courante.
+1. Lire [les observations sur les albums](references/albums-produits.md) et [la direction littéraire](references/direction.md). S’appuyer sur ces références pour le niveau de finition et respecter les choix spécifiques au nouveau livre.
+2. Préparer un dossier privé par édition. Avec Python 3.11 depuis la racine, créer un index de travail et le scénario du moteur commun.
 
-Le livrable de référence est la [collection configurable](references/collection.md). Pour une commande famille, réunir les deux récits complets et conserver deux éditions autonomes. Vérifier la sélection du public dans les deux sens sans calcul, y compris si le stockage est bloqué. Pour une modification purement visuelle, ne pas réécrire les textes ou la distribution vocale déjà approuvés. Pour la validation artistique, présenter les mêmes dix pages à travers vingt propositions, avec un aperçu indépendant du dessin, de la disposition, des gestes, des objets et des émotions.
+```sh
+T="$HOME/Atelier-BD/mon-livre/adulte"
+L=.agents/skills/livre-en-bd/scripts
+A=.agents/skills/bd/scripts
+python3 "$L/source.py" "$HOME/Livres/mon-livre.epub" "$T/source.json"
+python3 "$A/atelier.py" init "$T/scenario.json"
+```
 
-## Choisir les outils
-
-1. **Découper le livre.** Lire [la direction éditoriale et artistique](references/direction.md). Utiliser [l’indexeur](scripts/source.py) sur une copie privée et établir une correspondance chapitre par chapitre. Prévoir des repères fins pour les passages difficiles. Séparer omissions, inventions, citations et réécritures.
-2. **Préparer les planches.** Suivre [le guide de fabrication](references/fabrication.md) et créer un scénario avec `atelier.py init` pour chaque public. Faire `audit` avant de produire les dessins. Relire le tableau de correspondance et les indications de jeu. Produire des illustrations originales à partir des plans validés, avec les outils de dessin disponibles et les références de continuité. Composer les épreuves avec `planches`.
-3. **Construire le lecteur.** Employer [collection.py](scripts/collection.py) pour les 20 dessins et 20 découpages combinables, les réglages, les variantes Piper, le pli de page, les commandes, les jeux ou l’analyse et l’export PDF. Générer les dessins à partir du carnet de réalisation avant assemblage. Contrôler les licences des ressources utilisées. Utiliser [famille.py](scripts/famille.py) pour réunir les éditions. Réserver `atelier.py edition` aux épreuves sonores ou à une demande de tirage fixe. La [documentation du moteur](references/liseuse.md) détaille les contrats à préserver.
-4. **Réutiliser les préférences et contrôler le livre.** Suivre [le guide de vérification](references/verification.md) pour le profil de collection, les 20 séries de 10 planches, les sorties mobiles, le décodage audio, les tests hors ligne et le budget. Le [scénario exemple](assets/scenario.json) et les images géométriques des tests sont des exemples techniques. Les remplacer avant livraison.
-5. **Intégrer.** Pour les éditions prêtes uniquement, compléter les fiches publiques, régénérer le catalogue et vérifier l’accueil. Garder hors du dépôt le livre source, le scénario de travail, les modèles vocaux et les caches.
+L’indexeur suit l’ordre de lecture des fichiers XHTML dans l’EPUB, les pages PDF avec `pdftotext`, ou les sections du TXT UTF-8. Comparer les titres, le sommaire, les préfaces et les annexes. Corriger les repères privés en conservant les identifiants. Chaque section relie les pages de la BD à la source ou justifie une omission.
 
 ## Établir le récit
 
@@ -35,13 +36,11 @@ Le livrable de référence est la [collection configurable](references/collectio
 4. Écrire des répliques brèves et jouables. Montrer les règles du monde par leurs conséquences sur les personnages. Pour la collection actuelle, viser environ 200 pages pour l’édition adulte si la matière le justifie. Prévoir couverture, préface, portraits des principaux personnages sur deux pages maximum, chapitres, crédits et analyse interactive reliée aux scènes.
 5. Pour les enfants dès 7 ans, écrire une histoire compréhensible seule avec des enjeux concrets. Expliquer les mots difficiles, préserver les choix et les émotions, adapter les passages sensibles et signaler les inventions ou la fin modifiée. Séparer dessins, répliques, audio, analyse et téléchargements. Tester le pack enfant isolé. Le sélecteur familial change directement d’édition, sans opération de calcul. Il ne constitue pas un contrôle parental.
 
-## Dessiner, mettre en scène et sonoriser
+## Confier le scénario à $bd
 
-- Fixer les silhouettes, proportions, costumes, palettes, décors et gestes de chaque rôle. Éprouver le style sur dix planches contrastées, entre scène calme, foule, action et silence. Varier les surfaces, la direction du regard et le rythme des doubles pages. Composer les bulles d’après leur contenu, avec queues lisibles, pensées en nuage, signes d’émotion, ombres et traits de mouvement. Contrôler chaque débordement à la taille de lecture.
-- Pour une édition de la collection, proposer 20 directions de dessin et 20 découpages réellement distincts, combinables et prévisualisés. Préparer les illustrations et les sons à l’avance. Assembler la combinaison choisie à la demande. Prévoir des réglages séparés pour gestes, objets en mouvement, émotions, voix par rôle, volume et bruitages. Conserver les préférences et la page par livre et par édition.
-- Distribuer des voix françaises locales Piper identifiables. Vérifier les licences de chaque modèle. Générer chaque réplique, narration et pensée avec un identifiant stable. Contrôler la prononciation des noms, normaliser les niveaux, mesurer les durées et aligner la surbrillance, les ambiances et le changement de page sur l’audio réel. Ne pas superposer deux voix lors d’un saut de page. Garder la lecture silencieuse utilisable.
-- Lire [les conventions de la liseuse](references/liseuse.md) avant de reprendre du code existant. Remplacer toutes les références propres à l’œuvre précédente. Vérifier les deux pages côte à côte sur ordinateur, la page unique sur téléphone, le pli au changement, le plein écran, la lecture continue, les flèches, Espace, la vitesse, le retour au catalogue et la reprise.
-- Dans l’analyse, proposer des parcours par personnage, lieu, idée et dilemme. Relier chaque interprétation à une scène précise, protéger les révélations et indiquer les sources consultées. Ajouter des questions à discuter ainsi qu’une synthèse accessible.
+Lire et suivre [le moteur partagé](../bd/SKILL.md) pour chaque `scenario.json` et son `source.json`. Utiliser ses [commandes de fabrication](../bd/references/fabrication.md), sa [collection configurable](../bd/references/collection.md) et ses [vérifications](../bd/references/verification.md). Conserver le texte et les voix approuvés pour une révision purement visuelle. Pour une commande famille, fabriquer les éditions autonomes puis les réunir avec `famille.py`.
+
+Dans l’analyse, proposer des parcours par personnage, lieu, idée et dilemme. Relier chaque interprétation à une scène précise, protéger les révélations et indiquer les sources littéraires et pédagogiques consultées. Ajouter des questions à discuter ainsi qu’une synthèse accessible.
 
 ## Bibliothèque
 

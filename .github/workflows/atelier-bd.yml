@@ -3,13 +3,13 @@ on:
   pull_request:
     branches: [main]
     paths:
-      - '.agents/skills/livre-en-bd/**'
+      - '.agents/skills/**'
       - 'bds/livres/**'
       - '.github/workflows/atelier-bd.yml'
   push:
-    branches: [atelier-livre-en-bd-v2, main]
+    branches: [atelier-livre-en-bd-v2, refonte-skills-bd, main]
     paths:
-      - '.agents/skills/livre-en-bd/**'
+      - '.agents/skills/**'
       - 'bds/livres/**'
       - '.github/workflows/atelier-bd.yml'
 permissions:
@@ -19,7 +19,9 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 12
     env:
-      SKILL: .agents/skills/livre-en-bd
+      SKILL: .agents/skills/bd
+      LIVRE: .agents/skills/livre-en-bd
+      SPORT: .agents/skills/cours-de-sport-en-bd
       PYTHONDONTWRITEBYTECODE: "1"
     steps:
       - uses: actions/checkout@v6
@@ -39,6 +41,11 @@ jobs:
           python -m piper.download_voices fr_FR-siwis-medium
           test -s fr_FR-siwis-medium.onnx
           test -s fr_FR-siwis-medium.onnx.json
+      - name: Tester les deux entrées vers le moteur commun
+        run: |
+          python "$LIVRE/tests/source_livre.py"
+          python "$SPORT/tests/niveaux.py"
+          python "$LIVRE/scripts/catalogue.py" check
       - name: Tester la composition et l’édition sonore avec les vrais outils
         run: |
           export MODELES_TEST="$RUNNER_TEMP"
@@ -53,14 +60,15 @@ jobs:
           export MODELES_TEST="$RUNNER_TEMP"
           export ESSAI_COLLECTION="$RUNNER_TEMP/collection"
           export NODE_PATH="$RUNNER_TEMP/qa/node_modules"
-          python "$SKILL/tests/essai_collection.py"
-          python "$SKILL/scripts/bilan.py" "$ESSAI_COLLECTION/seul-adulte/album.js" --rapport "$ESSAI_COLLECTION/rapport.json"
+          mkdir -p "$RUNNER_TEMP/isole/.agents/skills"
+          cp -R "$SKILL" "$RUNNER_TEMP/isole/.agents/skills/"
+          python "$RUNNER_TEMP/isole/.agents/skills/bd/tests/essai_collection.py"
+          python "$LIVRE/scripts/bilan.py" "$ESSAI_COLLECTION/seul-adulte/album.js" --rapport "$ESSAI_COLLECTION/rapport.json"
           node --check "$ESSAI_COLLECTION/seul-adulte/studio.js"
           node --check "$ESSAI_COLLECTION/seul-adulte/compose.js"
           node "$SKILL/tests/collection.cjs"
       - name: Vérifier le budget, chaque planche, les pistes et les 20 thèmes des deux éditions
         run: |
-          python "$SKILL/scripts/catalogue.py" check
           python "$SKILL/scripts/budget.py"
           export NODE_PATH="$RUNNER_TEMP/qa/node_modules"
           python -m http.server 8765 --bind 127.0.0.1 > "$RUNNER_TEMP/http.log" 2>&1 &

@@ -1,0 +1,4 @@
+interface:
+  display_name: "BD · Moteur de création"
+  short_description: "Composer les planches et produire une liseuse sonore"
+  default_prompt: "Utilise $bd pour préparer les planches à partir de mon scénario, sonoriser les bulles et contrôler la liseuse et les exports."
