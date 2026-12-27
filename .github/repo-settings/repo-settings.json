@@ -1,0 +1,75 @@
+{
+  "$schema": "./repo-settings.schema.json",
+  "collaborators": [],
+  "deploy_keys": [],
+  "repository": {
+    "allow_auto_merge": true,
+    "allow_merge_commit": false,
+    "allow_rebase_merge": false,
+    "allow_squash_merge": true,
+    "allow_update_branch": true,
+    "default_branch": "main",
+    "delete_branch_on_merge": true,
+    "description": "Le Meilleur des mondes — Adaptation interactive en BD du roman d’Aldous Huxley. Éditions adulte et enfant, narration en français, 20 styles graphiques et analyse de l’œuvre.",
+    "has_discussions": false,
+    "has_issues": true,
+    "has_projects": true,
+    "has_wiki": true,
+    "homepage": "https://gmocquet.github.io/bds/",
+    "is_template": false,
+    "merge_commit_message": "PR_TITLE",
+    "merge_commit_title": "MERGE_MESSAGE",
+    "squash_merge_commit_message": "BLANK",
+    "squash_merge_commit_title": "PR_TITLE",
+    "visibility": "public",
+    "web_commit_signoff_required": false
+  },
+  "rulesets": [
+    {
+      "bypass_actors": [
+        {
+          "actor_id": 2,
+          "actor_type": "RepositoryRole",
+          "bypass_mode": "pull_request"
+        }
+      ],
+      "conditions": {
+        "ref_name": {
+          "exclude": [],
+          "include": [
+            "~DEFAULT_BRANCH"
+          ]
+        }
+      },
+      "enforcement": "active",
+      "name": "main",
+      "rules": [
+        {
+          "type": "deletion"
+        },
+        {
+          "type": "non_fast_forward"
+        },
+        {
+          "type": "required_linear_history"
+        },
+        {
+          "parameters": {
+            "allowed_merge_methods": [
+              "squash"
+            ],
+            "dismiss_stale_reviews_on_push": false,
+            "require_code_owner_review": true,
+            "require_extra_approval_for_unattributed_changes": true,
+            "require_last_push_approval": false,
+            "required_approving_review_count": 1,
+            "required_review_thread_resolution": true,
+            "required_reviewers": []
+          },
+          "type": "pull_request"
+        }
+      ],
+      "target": "branch"
+    }
+  ]
+}
