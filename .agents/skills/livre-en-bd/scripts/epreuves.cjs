@@ -69,8 +69,9 @@ async function main(){
   }
   if(flags.includes('audio')){
    let total=0
+   const decode=flags.includes("decoder")
    for(let n=1;n<=count;n++){
-    total+=await page.evaluate(async n=>{
+    total+=await page.evaluate(async ({n,decode})=>{
      await PRESS.load('audio/'+n+'.js')
      const cues=BOOK.pages[n-1].cues, rows=SON[n]
      if(!rows||cues.length!==rows.length)throw Error('Pistes absentes p.'+n)
@@ -80,13 +81,19 @@ async function main(){
       if(row.length!==q.d.length||q.d.some(d=>!(Number.isFinite(d)&&d>0)))throw Error('Durées incorrectes p.'+n+' bulle '+i)
       for(const encoded of row){
        if(!encoded||atob(encoded).length<20)throw Error('Fichier vide p.'+n+' bulle '+i)
+       if(decode){
+        window.decodeur=window.decodeur||new OfflineAudioContext(1,1,24000)
+        const bytes=Uint8Array.from(atob(encoded),c=>c.charCodeAt(0))
+        const audio=await window.decodeur.decodeAudioData(bytes.buffer)
+        if(!audio.length||!audio.duration)throw Error('Audio vide p.'+n+' bulle '+i)
+       }
        tracks++
       }
      }
      return tracks
-    },n)
+    },{n,decode})
    }
-   console.log(total,'pistes présentes avec une durée dans le scénario')
+   console.log(total,decode?'pistes décodées par Chromium':'pistes présentes avec une durée dans le scénario')
   }
   check(!errors.length,errors.join(', '))
  }finally{await browser.close()}

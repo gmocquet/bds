@@ -36,6 +36,7 @@ jobs:
         run: |
           export MODELES_TEST="$RUNNER_TEMP"
           export SORTIE_TEST="$RUNNER_TEMP/album"
+          node "$SKILL/tests/preferences.cjs"
           python "$SKILL/tests/recette.py"
           npm install --prefix "$RUNNER_TEMP/qa" --no-audit --no-fund --ignore-scripts playwright-core@1.55.1
           export NODE_PATH="$RUNNER_TEMP/qa/node_modules"
@@ -47,5 +48,5 @@ jobs:
           python -m http.server 8765 --bind 127.0.0.1 > "$RUNNER_TEMP/http.log" 2>&1 &
           trap 'kill $!' EXIT
           url=http://127.0.0.1:8765/bds/le-meilleur-des-mondes/
-          node "$SKILL/scripts/epreuves.cjs" "$url" "$RUNNER_TEMP/adulte" 6 audio,integrale
-          node "$SKILL/scripts/epreuves.cjs" "${url}enfant/" "$RUNNER_TEMP/jeunesse" 6 audio,integrale,jeunesse
+          node "$SKILL/scripts/epreuves.cjs" "$url" "$RUNNER_TEMP/adulte" 6 audio,integrale,decoder
+          node "$SKILL/scripts/epreuves.cjs" "${url}enfant/" "$RUNNER_TEMP/jeunesse" 6 audio,integrale,decoder,jeunesse
