@@ -57,7 +57,10 @@ async function run(){
     await page.waitForFunction(p=>document.querySelector('iframe').contentWindow.location.search==='?page='+p && !document.querySelector('iframe').contentDocument.querySelector('#sheet')?.hidden && document.querySelector('iframe').contentDocument.querySelector('#sheet')?.naturalWidth>0,n)
     console.log('Planche',e.id,n,'OK')
     assert((await frame.locator('#sheet').getAttribute('alt')).length>1)
-    if(i===0&&j===0)await capture('feuilletage')
+    if(i===0&&j===0){
+     await capture('feuilletage')
+     assert(await page.evaluate(()=>document.querySelector('.pager').getBoundingClientRect().bottom<=innerHeight))
+    }
    }
    await page.keyboard.press('ArrowLeft')
    await page.keyboard.press('Escape')
