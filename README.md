@@ -3,7 +3,7 @@ Le Meilleur des mondes — Adaptation interactive en BD du roman d’Aldous Huxl
 
 [**Lire la BD en ligne**](https://gmocquet.github.io/bd-le-meilleur-des-mondes/) · [Édition enfant](https://gmocquet.github.io/bd-le-meilleur-des-mondes/enfant/) · [Télécharger le pack famille](https://gmocquet.github.io/bd-le-meilleur-des-mondes/pack-famille/)
 
-## Édition IV
+## Les deux éditions
 
 La liseuse propose deux récits avec leurs propres voix, illustrations et marque-pages.
 
@@ -34,6 +34,6 @@ Dans le dossier du dépôt, lance `python3 -m http.server 3000` puis ouvre [loca
 
 Le dossier `pack-famille/blocs` contient les fragments du ZIP. Le lecteur en ligne charge à la demande les illustrations et les voix de cette même archive. Le téléchargement permet de reprendre après une interruption. Le dossier `enfant` contient la liseuse jeunesse et ses médias indépendants.
 
-Pour reconstituer le pack depuis une copie complète du dépôt, exécute `python3 outils/restaurer.py` (Python 3.11 ou plus récent). Le script vérifie les empreintes SHA-256 des blocs et du ZIP. Pour réindexer une nouvelle archive, utilise `python3 outils/indexer_pack.py chemin/vers/Edition-IV.zip`.
+Pour reconstituer le pack depuis une copie complète du dépôt, exécute `python3 outils/restaurer.py` (Python 3.11 ou plus récent). Le script vérifie les empreintes SHA-256 des blocs et du ZIP. Pour réindexer une nouvelle archive, utilise `python3 outils/indexer_pack.py chemin/vers/Pack-famille.zip`.
 
 Voir les [crédits de l’édition adulte](credits.txt), les [crédits de l’édition enfant](enfant/credits.txt) et les [licences](licences/).

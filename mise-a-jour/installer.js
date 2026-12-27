@@ -13,7 +13,8 @@
     return;
   }
   const main = ['index.html', 'lire.html', 'settings.html', 'analyse.html', 'family.js'];
-  const files = ['Adulte.html', 'Parents.html', 'LIRE.txt', ...main, ...main.map(f => 'enfant/' + f)];
+  const files = ['Adulte.html', 'Parents.html', 'LIRE.txt', ...main, ...main.map(f => 'enfant/' + f),
+    'credits.txt', 'studio.js', 'compose.js', 'liseuse.js'];
   const resolve = async (dir, path, create = false) => {
     const parts = path.split('/');
     const name = parts.pop();
@@ -82,7 +83,7 @@
       step = 'verify';
       for (const path of files) if (await read(dir, path) !== update[path]) throw Error('vérification');
       report(old.size ? 'Mise à jour vérifiée' : 'Ton pack est à jour',
-        'Les 13 fichiers ont été vérifiés. Ouvre Adulte.html dans ' + (dir.name || 'Pack-famille') +
+        'Les ' + files.length + ' fichiers ont été vérifiés. Ouvre Adulte.html dans ' + (dir.name || 'Pack-famille') +
         ' puis essaie les boutons Enfant et Adulte.' + (backupName ? ' Copie précédente dans ' + backupName + '.' : ''), true);
       button.textContent = 'Vérifier à nouveau';
     } catch (e) {

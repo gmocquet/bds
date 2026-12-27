@@ -124,7 +124,7 @@ function front(c,n,cfg,a,pg){
   text(c,'des mondes',250,222,'79px Essai',white,'center',440)
   c.shadowBlur=0;c.shadowOffsetY=0
   text(c,'R O M A N   G R A P H I Q U E   S O N O R E',250,726,'13px Mono',white)
-  text(c,'IV   /   '+EDITIONS[s-1].name.toUpperCase(),250,756,'13px Mono',ochre)
+  text(c,EDITIONS[s-1].name.toUpperCase(),250,756,'13px Mono',ochre)
   areas.push([14,25,472,243])
  }else if(n===2){
   box(c,0,0,500,800,paper)

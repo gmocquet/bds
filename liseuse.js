@@ -376,7 +376,7 @@ $('saveSpread').onclick=async()=>{
  const sheet=document.createElement('canvas');sheet.width=2000;sheet.height=1600
  const ctx=sheet.getContext('2d')
  for(let i=0;i<2;i++){await getArt(left+i);let im=imagePage(left+i);await im.decode();ctx.drawImage(im,i*1000,0)}
- const a=document.createElement('a');a.href=sheet.toDataURL('image/jpeg',.965);a.download='V4-'+pad(cfg.s)+'-'+pad(cfg.l)+'-p'+left+'.jpg';a.click()
+ const a=document.createElement('a');a.href=sheet.toDataURL('image/jpeg',.965);a.download='Le-Meilleur-des-mondes-'+pad(cfg.s)+'-'+pad(cfg.l)+'-p'+left+'.jpg';a.click()
 }
 $('of').textContent='/ '+N;$('number').max=N;
 $('pages').onclick=()=>{go.showModal();$('number').value=current;$('number').focus();$('number').select()};
