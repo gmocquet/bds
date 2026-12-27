@@ -102,7 +102,6 @@ window.PRESS = (()=>{
  function drawBubbles(ctx,cues,frame,cover){
   const [x,y,w,h]=frame
   const used=[],areas=[]
-  const texts=cues.filter(q=>q.kind!=='silence')
   for(const q of cues){
    if(q.kind==='silence'){
     areas.push([x/2,y/2,w/2,h/2])

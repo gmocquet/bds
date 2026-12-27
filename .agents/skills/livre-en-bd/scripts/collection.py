@@ -160,6 +160,10 @@ def publish_data(plan,folder,album,distribution,young,warnings):
             book["exemples"][key]=peek
     (album/"album.js").write_text("window.SON={};window.BOOK="+js(book)+";\n",encoding="utf-8")
     install(album,book)
+    for i,license_file in enumerate(plan.get("licences",[]),1):
+        f=asset(folder,license_file)
+        require(f.suffix.lower() in (".txt",".md"), "fournir une licence texte")
+        shutil.copyfile(f,album/"licences"/f"source-{i}.txt")
 
 
 def build(file,target,models,young=False,strict=False):

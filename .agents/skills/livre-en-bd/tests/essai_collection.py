@@ -10,6 +10,7 @@ from PIL import Image, ImageDraw
 SKILL=Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(SKILL/"scripts"))
 from collection import build
+from famille import bundle
 from source import private, write_new, index
 from atelier import read
 
@@ -62,3 +63,7 @@ if __name__=="__main__":
     root.mkdir()
     sample(root,False)
     sample(root,True)
+    bundle(root/"seul-adulte",root/"seul-jeunesse",root/"double")
+    with zipfile.ZipFile(root/"double/Pack-famille.zip") as z:
+        z.extractall(root/"pack")
+    assert "choix-public" not in (root/"seul-jeunesse/index.html").read_text()

@@ -58,7 +58,7 @@ for(const key of Object.keys(BOOK.sons)){
  const a=new Audio('sfx/'+key+'.wav')
  a.preload=key==='paper'?'auto':'none'
  a.loop=key.startsWith('amb')
- a.volume=a.loop?.10:key==='paper'?.26:.32
+ a.volume=a.loop ? .10 : key==='paper' ? .26 : .32
  a.dataset.max=a.volume
  fxFiles[key]=a
 }
@@ -122,6 +122,9 @@ def install(album,book):
     require(BASE.is_dir(),"copie du dépôt BDS nécessaire pour l’édition de collection")
     for name in ("Modern.ttf","Barlow-Medium.ttf","IBMPlexMono-Medium.ttf","style.css","nuit.svg","marque.svg"):
         shutil.copyfile(BASE/name,album/name)
+    (album/"licences").mkdir()
+    for licence in ("barlow.txt","bodonimoda.txt","ibmplexmono.txt"):
+        shutil.copyfile(BASE/"licences"/licence,album/"licences"/licence)
     shutil.copyfile(BASE/"sfx/paper.wav",album/"sfx/paper.wav")
     shutil.copyfile(UI/"compose.js",album/"compose.js")
     shutil.copyfile(ASSETS/"preferences.js",album/"preferences.js")

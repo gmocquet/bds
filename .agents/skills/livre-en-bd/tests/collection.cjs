@@ -17,6 +17,26 @@ const root=process.env.ESSAI_COLLECTION
    await p.waitForSelector('button[data-read]')
    assert.equal(await p.locator('[data-theme]').count(),20)
    await p.waitForFunction(()=>document.querySelector('.front')?.naturalWidth>0)
+   const stats=await p.evaluate(async()=>{
+    const renders=new Set(), shapes=new Set()
+    for(let s=1;s<=20;s++){
+     for(let l=1;l<=20;l++){
+      const {src,areas}=await PRESS.page(2,{...PRESS.defaults,s,l},.48)
+      if(!src.startsWith('data:image/jpeg;base64,')||areas.length!==BOOK.pages[1].cues.length)throw Error('Planche invalide')
+      if(areas.some(([x,y,w,h])=>!(w>0&&h>0&&x>=0&&y>=0&&x+w<=500&&y+h<=800)))throw Error('Zone hors feuille')
+      if(l===1)renders.add(src)
+      if(s===1)shapes.add(JSON.stringify(areas))
+     }
+    }
+    const variants=async key=>{
+     const levels=new Set()
+     for(let i=0;i<4;i++)levels.add((await PRESS.page(2,{...PRESS.defaults,[key]:i},1)).src)
+     return levels.size
+    }
+    return [renders.size,shapes.size,await variants('m'),await variants('o'),await variants('e')]
+   })
+   assert.deepEqual(stats,[20,20,4,4,4])
+   console.log(kind,'400 combinaisons dessin et découpage, trois réglages à quatre intensités OK')
    await p.click('.links [data-route=settings]')
    await p.waitForFunction(()=>document.querySelector('#live img')?.naturalWidth>0)
    await p.click('[data-tab="1"]')
@@ -55,6 +75,19 @@ const root=process.env.ESSAI_COLLECTION
    await p.waitForSelector('#sheet:not([hidden])')
    console.log(kind,'studio, rendu, reprises, voix, analyse, PDF et navigation hors ligne OK')
   }
+  const family=pathToFileURL(path.join(root,'pack','index.html')).href
+  await p.addInitScript(()=>Object.defineProperty(window,'localStorage',{get(){throw Error('désactivé')}}))
+  await p.setViewportSize({width:390,height:844})
+  await p.goto(family)
+  await p.waitForSelector('.choix-public')
+  assert(await p.evaluate(()=>BOOK.jeune))
+  for(const young of [false,true,false]){
+   await p.click('.choix-public')
+   await p.waitForFunction(v=>window.BOOK?.jeune===v,young)
+   await p.waitForSelector('[data-read]')
+   assert(!await p.locator('dialog[open]').count())
+  }
+  console.log('Pack famille, bascule directe dans les deux sens sans stockage ni calcul OK')
   assert.deepEqual(errors,[])
  }finally{await b.close()}
 })().catch(err=>{console.error(err);process.exitCode=1})
