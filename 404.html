@@ -1,0 +1,14 @@
+<!doctype html>
+<html lang="fr">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Retour à la bibliothèque · BDS</title>
+<style>body{font:20px/1.5 system-ui;color:#191a1c;background:#f7f3e9;margin:15vh auto;max-width:38ch;padding:5vw}a{color:#ac3116}</style>
+<h1>Cette page a changé d’adresse.</h1>
+<p><a href="/bds/">Retrouver les albums dans la bibliothèque</a></p>
+<script>
+const old=location.pathname.replace(/^\/bds\//,'')
+const valid=/^(?:(?:enfant\/)?(?:index|settings|lire|analyse|Adulte|Parents)\.html|(?:enfant|pack-famille|mise-a-jour)(?:\/(?:index\.html)?)?|enfant\/Enfant\.zip|(?:Acces-direct|Correctif-famille|Parents)\.zip|(?:enfant\/)?credits\.txt)$/
+if(valid.test(old))location.replace('/bds/bds/le-meilleur-des-mondes/'+old+location.search+location.hash)
+</script>
+</html>

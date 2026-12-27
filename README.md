@@ -1,16 +1,21 @@
-# bd-le-meilleur-des-mondes
-Le Meilleur des mondes — Adaptation interactive en BD du roman d’Aldous Huxley. Éditions adulte et enfant, narration en français, 20 styles graphiques et analyse de l’œuvre.
+# BDS · Bandes dessinées sonores
 
-[**Lire la BD en ligne**](https://gmocquet.github.io/bd-le-meilleur-des-mondes/) · [Édition enfant](https://gmocquet.github.io/bd-le-meilleur-des-mondes/enfant/) · [Télécharger le pack famille](https://gmocquet.github.io/bd-le-meilleur-des-mondes/pack-famille/)
+[Ouvrir la bibliothèque](https://gmocquet.github.io/bds/) · [Utiliser le skill Livre en BD](.agents/skills/livre-en-bd/SKILL.md)
 
-## Les deux éditions
+Cherche un album par titre, auteur ou thème. Clique sur la couverture pour feuilleter des planches sans déplacer ta progression. Le titre ouvre le sommaire et les réglages. **Lire** lance la liseuse sonore. **En 2027** relie les scènes à des questions de société et présente des lectures du roman.
 
-La liseuse propose deux récits avec leurs propres voix, illustrations et marque-pages.
+## Les albums
 
-- **Le Meilleur des mondes** comprend 216 pages, une préface, des portraits, 18 chapitres et une analyse interactive. Cette adaptation libre aborde la sexualité, la violence et le suicide.
-- **Le Cerf-volant rouge** est une adaptation de 76 pages pour les enfants à partir de 7 ans. Pour un appareil confié à un enfant, privilégier [le pack enfant seul](https://gmocquet.github.io/bd-le-meilleur-des-mondes/enfant/Enfant.zip). Le pack famille permet de passer librement d’un livre à l’autre.
+- [Le Meilleur des mondes](bds/le-meilleur-des-mondes/Adulte.html), d’après Aldous Huxley (1932). Une adaptation pour adultes en 216 pages qui aborde l’intimité, la violence et le suicide.
+- [Le Cerf-volant rouge](bds/le-meilleur-des-mondes/enfant/), une réécriture en 76 pages dès 7 ans. Le cerf-volant et la fin sont propres à cette adaptation.
 
-Dans **Settings**, choisis ton dessin, ta mise en page, les traits de mouvement, les expressions, les voix et les bruitages. Les préférences et la progression sont enregistrées dans le navigateur lorsqu’il le permet.
+[Télécharger le pack famille](https://gmocquet.github.io/bds/bds/le-meilleur-des-mondes/pack-famille/) · [Télécharger uniquement l’édition enfant](https://gmocquet.github.io/bds/bds/le-meilleur-des-mondes/enfant/Enfant.zip) · [Mettre à jour un pack](https://gmocquet.github.io/bds/bds/le-meilleur-des-mondes/mise-a-jour/)
+
+Décompresse entièrement le ZIP puis ouvre `index.html`. Sur un appareil confié à un enfant, utilise le ZIP enfant seul. Le pack famille permet de changer librement d’édition.
+
+## Liseuse
+
+Les voix françaises ont été préparées avec Piper. Les préférences et la progression sont enregistrées par le navigateur lorsqu’il le permet. Les PDF sont générés sur l’appareil.
 
 | Commande | Fonction |
 | --- | --- |
@@ -20,20 +25,26 @@ Dans **Settings**, choisis ton dessin, ta mise en page, les traits de mouvement,
 | + et − | Vitesse de la narration |
 | Clic sur une case | Réécouter une réplique ou une pensée |
 
-Les voix françaises ont été préparées avec Piper. Le lecteur ne demande aucune clé d’API. Les PDF sont générés sur l’appareil avec les réglages choisis.
+## Ajouter une œuvre
 
-## Lire hors connexion
+Ouvre le dépôt dans Codex et appelle `$livre-en-bd`. Exemple de demande
 
-Décompresse entièrement le pack famille et ouvre `index.html`. Les boutons **Adulte** et **Enfant** changent immédiatement de livre. Pour ouvrir directement l’édition adulte, utilise `Adulte.html`.
+> $livre-en-bd Adapte le roman de mon EPUB en BD sonore, prépare sa fiche et montre-moi le nouvel accueil avant publication.
 
-[Mettre à jour un pack déjà téléchargé](https://gmocquet.github.io/bd-le-meilleur-des-mondes/mise-a-jour/) dans Chrome ou Edge sur ordinateur. Après sélection du dossier, l’outil sauvegarde les fichiers à remplacer et vérifie leur contenu après la mise à jour. Les livres, les médias et les préférences restent sur l’appareil.
+Chaque œuvre est regroupée dans `bds/<slug>/` avec une fiche et toutes ses éditions. Le [contrat des fiches](.agents/skills/livre-en-bd/references/catalogue.md) détaille les champs et les chemins.
 
-## Exécuter le site depuis le dépôt
+```sh
+outil=.agents/skills/livre-en-bd/scripts/catalogue.py
+python3 "$outil" init "Un nouveau livre"
+# Compléter la fiche et ajouter les fichiers avant la génération
+python3 "$outil" build
+python3 "$outil" check
+```
 
-Dans le dossier du dépôt, lance `python3 -m http.server 3000` puis ouvre [localhost:3000](http://localhost:3000/). Le site utilise des chemins relatifs et la décompression native des navigateurs récents. GitHub Pages publie la racine de la branche `main`, avec un fichier `.nojekyll`.
+Pour une copie existante du projet, lance `python3 -m http.server 3000` à la racine puis ouvre [localhost:3000](http://localhost:3000/). GitHub Pages publie la racine de `main` avec `.nojekyll`. Avant d’ajouter les médias d’un nouvel album, vérifie le poids du site publié au regard des [limites de GitHub Pages](https://docs.github.com/fr/pages/getting-started-with-github-pages/github-pages-limits).
 
-Le dossier `pack-famille/blocs` contient les fragments du ZIP. Le lecteur en ligne charge à la demande les illustrations et les voix de cette même archive. Le téléchargement permet de reprendre après une interruption. Le dossier `enfant` contient la liseuse jeunesse et ses médias indépendants.
+## Médias et licences
 
-Pour reconstituer le pack depuis une copie complète du dépôt, exécute `python3 outils/restaurer.py` (Python 3.11 ou plus récent). Le script vérifie les empreintes SHA-256 des blocs et du ZIP. Pour réindexer une nouvelle archive, utilise `python3 outils/indexer_pack.py chemin/vers/Pack-famille.zip`.
+Depuis `bds/le-meilleur-des-mondes/`, `python3 outils/restaurer.py` reconstitue le pack et vérifie les empreintes des blocs (Python 3.11+). `python3 outils/indexer_pack.py chemin/vers/Pack-famille.zip` indexe une nouvelle archive. La liseuse adulte charge à la demande les illustrations et les voix depuis les fragments de `pack-famille/blocs`. L’édition enfant dispose de ses propres médias.
 
-Voir les [crédits de l’édition adulte](credits.txt), les [crédits de l’édition enfant](enfant/credits.txt) et les [licences](licences/).
+[Crédits de l’édition adulte](bds/le-meilleur-des-mondes/credits.txt) · [Crédits de l’édition enfant](bds/le-meilleur-des-mondes/enfant/credits.txt) · [Licences](bds/le-meilleur-des-mondes/licences/)

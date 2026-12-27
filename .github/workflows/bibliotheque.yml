@@ -42,3 +42,32 @@ jobs:
           node --check catalogue.js
           echo " " >> catalogue.js
           if python3 "$outil" check; then exit 1; fi
+      - name: Vérifier les fiches et le JavaScript
+        run: |
+          python3 .agents/skills/livre-en-bd/scripts/catalogue.py check
+          node --check bibliotheque.js
+          node --check catalogue.js
+      - name: Essayer le catalogue et les liseuses avec Chrome
+        run: |
+          npm install --prefix "$RUNNER_TEMP/qa" --no-audit --no-fund --ignore-scripts playwright-core@1.55.1
+          export NODE_PATH="$RUNNER_TEMP/qa/node_modules"
+          mkdir "$RUNNER_TEMP/serveur"
+          ln -s "$PWD" "$RUNNER_TEMP/serveur/bds"
+          python3 -m http.server 8765 --bind 127.0.0.1 --directory "$RUNNER_TEMP/serveur" > "$RUNNER_TEMP/http.log" 2>&1 &
+          trap 'kill $!' EXIT
+          node .github/tests/bibliotheque.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: apercus
+          path: captures/*.jpg
+          retention-days: 7
+      - name: Transmettre les rendus de validation de la branche de travail
+        if: always() && github.ref == 'refs/heads/apercu-bibliotheque'
+        run: |
+          for f in captures/*.jpg; do
+            test -f "$f" || continue
+            echo "BEGIN-$f"
+            base64 -w 4000 "$f"
+            echo "END-$f"
+          done
