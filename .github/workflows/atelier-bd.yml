@@ -1,0 +1,54 @@
+name: Atelier BD
+on:
+  push:
+    branches: [atelier-livre-en-bd-v2, main]
+    paths:
+      - '.agents/skills/livre-en-bd/**'
+      - '.github/workflows/atelier-bd.yml'
+permissions:
+  contents: read
+jobs:
+  recettes:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    env:
+      SKILL: .agents/skills/livre-en-bd
+      PYTHONDONTWRITEBYTECODE: "1"
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            .agents
+            bds/le-meilleur-des-mondes/album.js
+            bds/le-meilleur-des-mondes/enfant/album.js
+            bds/le-meilleur-des-mondes/catalog.js
+            bds/le-meilleur-des-mondes/enfant/catalog.js
+            bds/le-meilleur-des-mondes/fiche.json
+            index.html
+            catalogue.js
+          sparse-checkout-cone-mode: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.11'
+      - name: Préparer les outils
+        run: |
+          python -m pip install --quiet -r "$SKILL/requirements.txt"
+          sudo apt-get -qq update
+          sudo apt-get -y -qq install ffmpeg fonts-dejavu-core > /dev/null
+          python -c "from piper import PiperVoice, SynthesisConfig; import inspect; print(inspect.signature(PiperVoice.synthesize_wav))"
+      - name: Contrôler la bibliothèque en ligne après publication
+        run: |
+          for f in index.html catalogue.js; do
+            curl --fail --silent --show-error --location --retry 3 "https://gmocquet.github.io/bds/$f?check=$GITHUB_SHA" -o "$RUNNER_TEMP/$f"
+            cmp "$f" "$RUNNER_TEMP/$f"
+          done
+          echo "GitHub Pages sert le nouvel accueil et le catalogue validés"
+      - name: Préparer la voix française d’essai
+        run: |
+          cd "$RUNNER_TEMP"
+          python -m piper.download_voices fr_FR-siwis-medium
+          test -s fr_FR-siwis-medium.onnx
+          test -s fr_FR-siwis-medium.onnx.json
+          echo "Piper fonctionne en français." | python -m piper -m fr_FR-siwis-medium.onnx -f essai.wav
+          ffprobe -v error -show_entries format=duration essai.wav
