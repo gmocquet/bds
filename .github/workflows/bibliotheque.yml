@@ -62,12 +62,3 @@ jobs:
           name: apercus
           path: captures/*.jpg
           retention-days: 7
-      - name: Transmettre les rendus de validation de la branche de travail
-        if: always() && github.ref == 'refs/heads/apercu-bibliotheque'
-        run: |
-          for f in captures/*.jpg; do
-            test -f "$f" || continue
-            echo "BEGIN-$f"
-            base64 -w 4000 "$f"
-            echo "END-$f"
-          done

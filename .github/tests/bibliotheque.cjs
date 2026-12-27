@@ -4,6 +4,9 @@ const fs = require('node:fs')
 const base = 'http://127.0.0.1:8765/bds/'
 const books = require('node:vm').runInNewContext(fs.readFileSync('catalogue.js','utf8'),{window:{}})
 const entries = books.flatMap(b => b.editions)
+const reference = books.find(b => b.slug==='le-meilleur-des-mondes').editions
+const adult = reference.find(ed=>ed.id==='adulte')
+const child = reference.find(ed=>ed.id==='jeunesse')
 async function run(){
  const browser = await chromium.launch({executablePath: '/usr/bin/google-chrome',args:['--no-sandbox','--autoplay-policy=no-user-gesture-required']})
  const errors = []
@@ -37,6 +40,8 @@ async function run(){
   await page.click('#saved')
   assert.equal(await page.locator('article').count(),1)
   assert.match(await page.textContent('.detail'),/Cerf-volant/)
+  const ids = await page.locator('[id]').evaluateAll(els=>els.map(e=>e.id))
+  assert.equal(new Set(ids).size,ids.length)
   await page.click('.mark')
   await page.click('#empty button')
   await page.fill('#query','zzzzzz')
@@ -46,7 +51,8 @@ async function run(){
   assert(await page.locator('#view a').count()>1)
   await page.keyboard.press('Escape')
   console.log('Recherche, favoris, préférences et téléchargement OK')
-  for(const [i,e] of entries.entries()){
+  for(const e of [adult,child]){
+   const i=entries.indexOf(e)
    const card=page.locator('article').nth(i)
    const before=await page.evaluate(key=>localStorage.getItem(key),e.progression)
    await card.locator('.peek').click()
@@ -57,7 +63,7 @@ async function run(){
     await page.waitForFunction(p=>document.querySelector('iframe').contentWindow.location.search==='?page='+p && !document.querySelector('iframe').contentDocument.querySelector('#sheet')?.hidden && document.querySelector('iframe').contentDocument.querySelector('#sheet')?.naturalWidth>0,n)
     console.log('Planche',e.id,n,'OK')
     assert((await frame.locator('#sheet').getAttribute('alt')).length>1)
-    if(i===0&&j===0){
+    if(e===adult&&j===0){
      await capture('feuilletage')
      assert(await page.evaluate(()=>document.querySelector('.pager').getBoundingClientRect().bottom<=innerHeight))
     }
@@ -67,15 +73,15 @@ async function run(){
    assert.equal(await page.evaluate(key=>localStorage.getItem(key),e.progression),before)
    await card.locator('.context').click()
    assert.equal(await page.locator('.sceneLink').count(),e.angles.length)
-   if(i===0)await capture('lecture-2027')
+   if(e===adult)await capture('lecture-2027')
    await page.click('#close')
    await card.locator('.detail').click()
    await page.locator('.homeView a.online').first().click()
    await page.waitForSelector('article')
    console.log(e.titre,'retour OK')
   }
-  for(const i of [1,0]){
-   const ed=entries[i]
+  for(const ed of [child,adult]){
+   const i=entries.indexOf(ed)
    await page.locator('article .read').nth(i).click()
    await page.waitForFunction(()=>document.querySelector('#book img')?.naturalWidth>0 && document.querySelector('#audio').readyState>=2)
    assert.equal(await page.evaluate(()=>BOOK.pages.length),ed.pages)
@@ -84,10 +90,10 @@ async function run(){
    await page.locator('.homeView a.online').first().click()
    await page.waitForSelector('article')
   }
-  await page.evaluate(key=>localStorage.setItem(key,JSON.stringify({n:69,t:0})),entries[0].progression)
+  await page.evaluate(key=>localStorage.setItem(key,JSON.stringify({n:69,t:0})),adult.progression)
   await page.reload()
-  assert.match(await page.locator('.read').first().innerText(),/69/)
-  await page.locator('.read').first().click()
+  assert.match(await page.locator('.read').nth(entries.indexOf(adult)).innerText(),/69/)
+  await page.locator('.read').nth(entries.indexOf(adult)).click()
   await page.waitForFunction(()=>current===69&&loaded===69)
   console.log('Reprise OK')
   assert.deepEqual(errors,[])
