@@ -1,0 +1,4 @@
+interface:
+  display_name: "Livre en BD"
+  short_description: "Adapter un livre en BD sonore et l’ajouter au catalogue"
+  default_prompt: "Utilise $livre-en-bd pour adapter ce livre en BD interactive en français et préparer sa fiche dans la bibliothèque."

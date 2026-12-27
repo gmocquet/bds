@@ -1,0 +1,49 @@
+---
+name: livre-en-bd
+description: Adapter un livre en BD interactive et sonore en français, créer ses éditions adulte ou jeunesse, préparer les voix Piper, les planches et l’analyse, ou intégrer une BD existante et sa lecture contemporaine à la bibliothèque gmocquet/bds.
+---
+
+# Du livre à la BD
+
+Identifier la demande exacte. Pour une simple fiche, passer directement à la section « Bibliothèque ». Pour un album, livrer une BD lisible et ses médias, avec un état précis des vérifications. Répondre en français sauf demande contraire.
+
+Exemple d’appel
+
+> $livre-en-bd Adapte Le Tour du monde en quatre-vingts jours à partir de mon EPUB. Prépare une édition adulte et une autre dès 7 ans, une analyse et la fiche pour 2027. Montre-moi la bibliothèque avant publication.
+
+## Établir le récit
+
+1. Lire les consignes du dépôt, son README et la fiche d’un album existant. Réutiliser les conventions utiles. Respecter les décisions déjà prises sur les éditions, l’âge, la longueur, les validations et la diffusion.
+2. Identifier l’œuvre, l’année de première publication, la langue, le traducteur et l’édition réellement consultée. Préférer un EPUB sans verrou pour retrouver le texte dans l’ordre du sommaire. Pour un PDF, vérifier les colonnes, l’OCR et les sauts de chapitre. Ne jamais déposer le fichier source privé ni ses extraits de travail sur GitHub. Si une édition manque, préciser la limite, avancer sur les éléments indépendants et demander le fichier si la fidélité au texte l’exige.
+3. Dresser une correspondance chapitre → événement → point de vue → décision du personnage → conséquence → pages BD. Repérer les omissions, les anachronismes et les révélations prématurées. Distinguer citation, dialogue réécrit, invention et commentaire. Vérifier les droits de diffusion de la traduction, des dessins, des polices, des modèles et des sons avant mise en ligne.
+4. Écrire des répliques brèves et jouables. Montrer les règles du monde par leurs conséquences sur les personnages. Pour la collection actuelle, viser environ 200 pages pour l’édition adulte si la matière le justifie. Prévoir couverture, préface, portraits des principaux personnages sur deux pages maximum, chapitres, crédits et analyse interactive reliée aux scènes.
+5. Pour les enfants dès 7 ans, écrire une histoire compréhensible seule avec des enjeux concrets. Expliquer les mots difficiles, préserver les choix et les émotions, adapter les passages sensibles et signaler les inventions ou la fin modifiée. Séparer dessins, répliques, audio, analyse et téléchargements. Tester le pack enfant isolé. Le sélecteur familial change directement d’édition, sans opération de calcul. Il ne constitue pas un contrôle parental.
+
+## Dessiner, mettre en scène et sonoriser
+
+- Fixer les silhouettes, proportions, costumes, palettes, décors et gestes de chaque rôle. Éprouver le style sur dix planches contrastées, entre scène calme, foule, action et silence. Varier les surfaces, la direction du regard et le rythme des doubles pages. Composer les bulles d’après leur contenu, avec queues lisibles, pensées en nuage, signes d’émotion, ombres et traits de mouvement. Contrôler chaque débordement à la taille de lecture.
+- Pour une édition de la collection, proposer 20 directions de dessin et 20 découpages réellement distincts, combinables et prévisualisés. Préparer les illustrations et les sons à l’avance. Assembler la combinaison choisie à la demande. Prévoir des réglages séparés pour gestes, objets en mouvement, émotions, voix par rôle, volume et bruitages. Conserver les préférences et la page par livre et par édition.
+- Distribuer des voix françaises locales Piper identifiables. Vérifier les licences de chaque modèle. Générer chaque réplique, narration et pensée avec un identifiant stable. Contrôler la prononciation des noms, normaliser les niveaux, mesurer les durées et aligner la surbrillance, les ambiances et le changement de page sur l’audio réel. Ne pas superposer deux voix lors d’un saut de page. Garder la lecture silencieuse utilisable.
+- Lire [les conventions de la liseuse](references/liseuse.md) avant de reprendre du code existant. Remplacer toutes les références propres à l’œuvre précédente. Vérifier les deux pages côte à côte sur ordinateur, la page unique sur téléphone, le pli au changement, le plein écran, la lecture continue, les flèches, Espace, la vitesse, le retour au catalogue et la reprise.
+- Dans l’analyse, proposer des parcours par personnage, lieu, idée et dilemme. Relier chaque interprétation à une scène précise, protéger les révélations et indiquer les sources consultées. Ajouter des questions à discuter ainsi qu’une synthèse accessible.
+
+## Bibliothèque
+
+Exécuter les commandes depuis la racine du dépôt avec Python 3.10 ou plus récent. Les scripts fonctionnent sans dépendances réseau. Pour les instructions d’installation et les champs, lire [la fiche](references/catalogue.md).
+
+```sh
+outil=.agents/skills/livre-en-bd/scripts/catalogue.py
+python3 "$outil" init "Titre du livre"
+# Compléter bds/<slug>/fiche.json et placer les fichiers de l’album dans ce dossier.
+python3 "$outil" build
+python3 "$outil" check
+```
+
+Créer un seul dossier par œuvre et une entrée par édition. Pour chaque présentation, séparer l’intrigue de la lecture contemporaine. Relier un détail du récit à une expérience identifiable, poser une question et citer des commentateurs ou institutions vérifiables avec œuvre, année et repère. Pour une année future, présenter des pistes de réflexion. Éviter les prédictions déguisées en faits et les classements sans données.
+
+## Vérifier et livrer
+
+- Vérifier le diff Git, le catalogue généré, chaque image, les liens relatifs, la navigation clavier et les URL sous le préfixe du dépôt. Servir la racine avec `python3 -m http.server 3000` et tester sur téléphone et ordinateur. En cas de migration, maintenir les liens de lecture et les marque-pages existants.
+- Contrôler les pages et les pistes automatiquement, puis vérifier un échantillon de voix et de combinaisons par chapitre. Tester à froid, en reprise, après un changement de public, en plein écran et hors ligne dans les packs décompressés.
+- Comparer le poids du site construit et des médias aux limites actuelles de l’hébergeur. Pour GitHub Pages, anticiper la limite de 1 Go du site publié. Découper un ZIP ne réduit pas son poids total. Ne pas ajouter un second exemplaire de ressources déjà servies.
+- Publier selon les consignes de l’utilisateur. Pour une validation de l’accueil, montrer un rendu ordinateur et mobile sur une branche de travail et attendre l’accord avant de modifier l’accueil public. Vérifier ensuite le déploiement, le titre, une planche et une piste. Fournir les liens utiles et les limites encore ouvertes.
