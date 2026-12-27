@@ -1,0 +1,8 @@
+* text=auto
+*.bin binary -delta
+*.zip binary -delta
+*.jpg binary -delta
+*.png binary -delta
+*.ttf binary -delta
+*.mp3 binary -delta
+*.js text eol=lf
