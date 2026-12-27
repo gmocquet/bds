@@ -32,6 +32,16 @@ def readings(plan):
         require(type(a.get("page")) is int and 1<=a["page"]<=len(plan["pages"]), "analyse hors livre")
         row={k:string(a,k) for k in ("titre","texte","source")}
         row.update(page=a["page"],rubrique=a.get("rubrique","À retenir"),question=a.get("question",""))
+        if "choix" in a:
+            choices=a["choix"]
+            require(isinstance(choices,list) and 2<=len(choices)<=6 and
+                    all(isinstance(s,str) and s.strip() for s in choices) and len(set(choices))==len(choices),
+                    "prévoir des réponses distinctes")
+            require(type(a.get("reponse")) is int and 0<=a["reponse"]<len(choices),"réponse du jeu hors liste")
+            row.update(choix=choices,reponse=a["reponse"],question=string(a,"question"))
+        links=a.get("liens",[])
+        require(all(type(n) is int and 1<=n<=len(plan["pages"]) for n in links),"lien d’analyse invalide")
+        row.update(objection=a.get("objection",""),liens=links)
         output.append(row)
     require(output, "renseigner l’analyse ou les jeux de lecture")
     return output

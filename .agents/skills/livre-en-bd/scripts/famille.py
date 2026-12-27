@@ -38,7 +38,7 @@ def bundle(adult,child,target):
             dest=base/kind
             shutil.copytree(src,dest)
             html=(dest/"index.html").read_text(encoding="utf-8")
-            require('class="brand4"' in html and 'id="versions"' in html,"interface de collection manquante")
+            require('class="brand4"' in html and 'class="barIn"' in html,"interface de collection manquante")
             link=(f'<a class="choix-public" href="../{other}/index.html" '
                   f'aria-label="Passer en mode {label}">{label}</a>')
             css="""<style>

@@ -47,6 +47,7 @@ jobs:
           export ESSAI_COLLECTION="$RUNNER_TEMP/collection"
           export NODE_PATH="$RUNNER_TEMP/qa/node_modules"
           python "$SKILL/tests/essai_collection.py"
+          python "$SKILL/scripts/bilan.py" "$ESSAI_COLLECTION/seul-adulte/album.js" --rapport "$ESSAI_COLLECTION/rapport.json"
           node --check "$ESSAI_COLLECTION/seul-adulte/studio.js"
           node --check "$ESSAI_COLLECTION/seul-adulte/compose.js"
           node "$SKILL/tests/collection.cjs"

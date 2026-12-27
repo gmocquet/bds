@@ -46,13 +46,29 @@ function home(){
  fillPreviews()
 }
 let category=0
+function readingCard(a){
+ const id=BOOK.analyse.indexOf(a)
+ const choices=a.choix?'<div class="answers">'+a.choix.map((x,j)=>'<button class="outline" data-quiz="'+id+'" data-answer="'+j+'">'+esc(x)+'</button>').join('')+'</div><p role="status"></p>':''
+ const related=(a.liens||[]).map(n=>'<button class="outline" data-go="'+n+'">Voir aussi p. '+n+'</button>').join('')
+ const body='<p>'+esc(a.texte)+'</p>'+(a.objection?'<h3>Un autre point de vue</h3><p>'+esc(a.objection)+'</p>':'')+
+  '<p><small>'+esc(a.source)+'</small></p>'
+ return '<section class="stack"><h2>'+esc(a.titre)+'</h2>'+
+  (choices?'<h3>'+esc(a.question)+'</h3>'+choices+'<div class="solution" hidden>'+body+'</div>':
+   '<details><summary>'+esc(a.question||'Découvrir')+'</summary>'+body+'</details>')+
+  '<button class="outline" data-go="'+a.page+'">Lire la scène p. '+a.page+'</button>'+related+'</section>'
+}
 function showAnalysis(){
  const topics=[...new Set(BOOK.analyse.map(x=>x.rubrique))]
  const articles=BOOK.analyse.filter(x=>x.rubrique===topics[category])
  hub.innerHTML='<div class="wrap edit"><div class="settingHead"><div><p class="eyebrow">'+esc(BOOK.titre)+'</p><h1>'+(BOOK.jeune?'Jeux de lecture':'Analyse de l’œuvre')+'</h1></div></div>'+
  '<div class="tabs">'+topics.map((t,i)=>'<button data-section="'+i+'" aria-pressed="'+(i===category)+'">'+esc(t)+'</button>').join('')+'</div>'+
- '<div class="lecture-notes">'+articles.map(a=>'<section class="stack"><h2>'+esc(a.titre)+'</h2><details><summary>'+esc(a.question||'Découvrir')+'</summary><p>'+esc(a.texte)+'</p><p><small>'+esc(a.source)+'</small></p></details><button class="outline" data-go="'+a.page+'">Lire la scène p. '+a.page+'</button></section>').join('')+'</div></div>'
+ '<div class="lecture-notes">'+articles.map(readingCard).join('')+'</div></div>'
 }
 function analysisClick(el){
- if(el.dataset.section!==undefined){category=+el.dataset.section;showAnalysis()}
+ if(el.dataset.section!==undefined){category=+el.dataset.section;showAnalysis();return}
+ if(el.dataset.quiz===undefined)return
+ const a=BOOK.analyse[+el.dataset.quiz], section=el.closest('section')
+ const ok=+el.dataset.answer===a.reponse
+ section.querySelector('[role=status]').textContent=ok?'Bien vu !':'Observe la scène p. '+a.page+' et réessaie.'
+ section.querySelector('.solution').hidden=!ok
 }

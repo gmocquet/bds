@@ -27,6 +27,9 @@ def sample(root, young):
                 id="exemple-"+kind,progression="essai."+kind+".place")
     if young:
         plan.update(titre="La fenêtre jaune")
+        plan["analyse"].append(dict(titre="La lumière",rubrique="À retenir",page=1,
+            texte="La lampe est dans la fenêtre. Que vois-tu de chez toi ?",source="Album d’essai",
+            question="Qu’est-ce qui brille ?",choix=["Une lune","Une lampe","Une étoile"],reponse=1))
         plan["pages"][0]["cases"][0]["bulles"][0]["texte"]="Il fait nuit. Une lampe brille."
     else:
         plan["roles"]["M"]["alternatives"]=[dict(libelle="Autre lecture",debit=.76)]

@@ -55,6 +55,12 @@ const root=process.env.ESSAI_COLLECTION
    assert.deepEqual(await p.evaluate(()=>[cfg.s,cfg.l,cfg.m,cfg.o,cfg.e,speed]),[7,11,3,3,3,1.1])
    if(kind==='adulte')assert.equal(await p.evaluate(()=>cfg.voices.M),1)
    await p.click('.links [data-route=analysis]')
+   if(kind==='jeunesse'){
+    await p.click('[data-answer="0"]')
+    assert(!await p.isVisible('.solution'))
+    await p.click('[data-answer="1"]')
+    assert(await p.isVisible('.solution'))
+   }
    await p.click('.lecture-notes summary')
    await p.click('.lecture-notes [data-go]')
    await p.waitForFunction(()=>current===2&&loaded===2&&voice.currentTime>0)
