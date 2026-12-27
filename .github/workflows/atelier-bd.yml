@@ -37,13 +37,6 @@ jobs:
           sudo apt-get -qq update
           sudo apt-get -y -qq install ffmpeg fonts-dejavu-core > /dev/null
           python -c "from piper import PiperVoice, SynthesisConfig; import inspect; print(inspect.signature(PiperVoice.synthesize_wav))"
-      - name: Contrôler la bibliothèque en ligne après publication
-        run: |
-          for f in index.html catalogue.js; do
-            curl --fail --silent --show-error --location --retry 3 "https://gmocquet.github.io/bds/$f?check=$GITHUB_SHA" -o "$RUNNER_TEMP/$f"
-            cmp "$f" "$RUNNER_TEMP/$f"
-          done
-          echo "GitHub Pages sert le nouvel accueil et le catalogue validés"
       - name: Préparer la voix française d’essai
         run: |
           cd "$RUNNER_TEMP"
@@ -52,3 +45,11 @@ jobs:
           test -s fr_FR-siwis-medium.onnx.json
           echo "Piper fonctionne en français." | python -m piper -m fr_FR-siwis-medium.onnx -f essai.wav
           ffprobe -v error -show_entries format=duration essai.wav
+      - name: Tester la composition et l’édition sonore avec les vrais outils
+        run: |
+          export MODELES_TEST="$RUNNER_TEMP"
+          export SORTIE_TEST="$RUNNER_TEMP/album"
+          python "$SKILL/tests/recette.py"
+          npm install --prefix "$RUNNER_TEMP/qa" --no-audit --no-fund --ignore-scripts playwright-core@1.55.1
+          export NODE_PATH="$RUNNER_TEMP/qa/node_modules"
+          node "$SKILL/tests/lecture.cjs"

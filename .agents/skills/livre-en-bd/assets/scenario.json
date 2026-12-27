@@ -1,0 +1,167 @@
+{
+  "id": "la-veillee-adulte",
+  "titre": "La Veillée",
+  "public": "Adulte",
+  "progression": "la-veillee.adulte.place",
+  "style": "Gouache de nuit, bleus de Prusse et fenêtres ambre",
+  "decoupage": "D’abord un plan large, puis deux cases en contrechamp",
+  "source": "source.json",
+  "police": "police.ttf",
+  "taille_min": 27,
+  "credits": "Exemple original à remplacer. Ajouter les auteurs, crédits et licences du projet.",
+  "roles": {
+    "Z": {
+      "nom": "Narration",
+      "modele": "fr_FR-siwis-medium.onnx",
+      "portrait": "Voix hors champ",
+      "voix": "Grave et posée",
+      "debit": 0.94
+    },
+    "M": {
+      "nom": "Mina",
+      "modele": "fr_FR-siwis-medium.onnx",
+      "portrait": "Cheveux noirs au carré, manteau jaune, bouton manquant au col",
+      "voix": "Vive, souffle court à l’arrivée",
+      "debit": 1.05
+    }
+  },
+  "pages": [
+    {
+      "section": "S001",
+      "chapitre": "La fenêtre",
+      "traitement": "adaptation",
+      "note": "La seule fenêtre allumée donne à Mina une raison de s’arrêter.",
+      "cases": [
+        {
+          "image": "rue.jpg",
+          "cadre": [
+            10,
+            10,
+            980,
+            1580
+          ],
+          "personnes": [
+            "M"
+          ],
+          "plan": "Vue en plongée. Rue bleue. Au dernier étage, la fenêtre allumée se détache.",
+          "jeu": "Mina lève la tête et ralentit. Son visage reste hors du récitatif.",
+          "bulles": [
+            {
+              "type": "narration",
+              "role": "Z",
+              "texte": "À minuit, une fenêtre brillait encore.",
+              "direction": "À voix basse, comme une confidence.",
+              "zone": [
+                50,
+                50,
+                710,
+                190
+              ],
+              "pause": 0.5
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "section": "S001",
+      "chapitre": "La fenêtre",
+      "traitement": "invention",
+      "note": "Une pensée et un appel rendent son hésitation perceptible.",
+      "cases": [
+        {
+          "image": "main.jpg",
+          "cadre": [
+            10,
+            10,
+            980,
+            775
+          ],
+          "personnes": [
+            "M"
+          ],
+          "plan": "Gros plan sur la manche jaune et la sonnette.",
+          "jeu": "Sa main tremble, puis recule.",
+          "traits": [
+            [
+              680,
+              504,
+              740,
+              490
+            ],
+            [
+              677,
+              518,
+              752,
+              499
+            ]
+          ],
+          "bulles": [
+            {
+              "type": "pensée",
+              "role": "M",
+              "texte": "Et si je la réveillais ?",
+              "direction": "Hésitante, avec un temps avant la question.",
+              "zone": [
+                58,
+                66,
+                566,
+                156
+              ],
+              "pointe": [
+                625,
+                340
+              ],
+              "pause": 0.4
+            }
+          ]
+        },
+        {
+          "image": "seuil.jpg",
+          "cadre": [
+            10,
+            800,
+            980,
+            790
+          ],
+          "personnes": [
+            "M"
+          ],
+          "plan": "Depuis le seuil, contrechamp sur le visage de Mina.",
+          "jeu": "Sourcils levés. Elle appelle, sans toucher la sonnette.",
+          "bulles": [
+            {
+              "type": "parole",
+              "role": "M",
+              "texte": "Tu es là ?",
+              "direction": "Un peu plus fort. La voix remonte sur le dernier mot.",
+              "zone": [
+                563,
+                890,
+                353,
+                163
+              ],
+              "pointe": [
+                520,
+                1170
+              ],
+              "debit": 0.96
+            },
+            {
+              "type": "silence",
+              "pause": 1
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "analyse": [
+    {
+      "titre": "Le seuil",
+      "texte": "Pourquoi s’arrêter devant la sonnette après avoir fait tout ce chemin ?",
+      "page": 2,
+      "source": "La Veillée, scène de la fenêtre. Exemple original."
+    }
+  ]
+}
