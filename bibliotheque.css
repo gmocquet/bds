@@ -1,6 +1,6 @@
-@font-face{font-family:Roman;src:url('bds/le-meilleur-des-mondes/Modern.ttf');font-display:swap;unicode-range:U+0000-002C,U+002E-10FFFF}
-@font-face{font-family:Barlow;src:url('bds/le-meilleur-des-mondes/Barlow-Medium.ttf');font-display:swap}
-@font-face{font-family:Mono;src:url('bds/le-meilleur-des-mondes/IBMPlexMono-Medium.ttf');font-display:swap}
+@font-face{font-family:Roman;src:url('bds/livres/le-meilleur-des-mondes/Modern.ttf');font-display:swap;unicode-range:U+0000-002C,U+002E-10FFFF}
+@font-face{font-family:Barlow;src:url('bds/livres/le-meilleur-des-mondes/Barlow-Medium.ttf');font-display:swap}
+@font-face{font-family:Mono;src:url('bds/livres/le-meilleur-des-mondes/IBMPlexMono-Medium.ttf');font-display:swap}
 :root{--ink:#191a1c;--paper:#f7f3e9;--card:#fffdf7;--mute:#575654;--hair:#d1cabd;--pop:#ff633e;--accent:#be3819;--shadow:#191a1c;--radius:15px;color-scheme:light}
 :root[data-theme=nuit]{--ink:#f7f1df;--paper:#161922;--card:#222530;--mute:#c8c6c2;--hair:#535460;--accent:#ff9573;--shadow:#060810;color-scheme:dark}
 *{box-sizing:border-box}

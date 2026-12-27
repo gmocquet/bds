@@ -110,7 +110,7 @@ def publish_data(plan,folder,album,distribution,young,warnings):
     book={k:plan[k] for k in ("titre","public","progression","id","credits")}
     book.update(roles={k:v["nom"] for k,v in plan["roles"].items()},voix=distribution["voix"],
                 jeune=young,defaut=default,auteur=string(plan,"auteur"),resume=string(plan,"resume"),
-                extrait=peek,analyse=readings(plan),retour="../../../index.html",exemples={},
+                extrait=peek,analyse=readings(plan),retour="../../../../index.html",exemples={},
                 sons={"paper":"Page"},pages=[],chapters=chapter_list(plan))
     art=album/"art"
     art.mkdir()

@@ -4,12 +4,21 @@
 
 Cherche un album par titre, auteur ou thème. Clique sur la couverture pour feuilleter des planches sans déplacer ta progression. Le titre ouvre le sommaire et les réglages. **Lire** lance la liseuse sonore. **En 2027** relie les scènes à des questions de société et présente des lectures du roman.
 
+## Organisation du dépôt
+
+Le dossier `bds/` regroupe deux collections.
+
+- `livres/<œuvre>/` contient une adaptation, sa fiche et ses éditions. Les versions adulte et jeunesse du roman de Huxley restent ensemble.
+- `sports/<discipline>/<cours>/` accueillera les cours de sport. Le dossier `sports/snowboard/` est réservé au snowboard.
+
+Le catalogue des livres parcourt uniquement `bds/livres/`. Un dossier de sport vide ne crée aucune entrée dans la bibliothèque.
+
 ## Les albums
 
-- [Le Meilleur des mondes](bds/le-meilleur-des-mondes/Adulte.html), d’après Aldous Huxley (1932). Une adaptation pour adultes en 216 pages qui aborde l’intimité, la violence et le suicide.
-- [Le Cerf-volant rouge](bds/le-meilleur-des-mondes/enfant/), une réécriture en 76 pages dès 7 ans. Le cerf-volant et la fin sont propres à cette adaptation.
+- [Le Meilleur des mondes](bds/livres/le-meilleur-des-mondes/Adulte.html), d’après Aldous Huxley (1932). Une adaptation pour adultes en 216 pages qui aborde l’intimité, la violence et le suicide.
+- [Le Cerf-volant rouge](bds/livres/le-meilleur-des-mondes/enfant/), une réécriture en 76 pages dès 7 ans. Le cerf-volant et la fin sont propres à cette adaptation.
 
-[Télécharger le pack famille](https://gmocquet.github.io/bds/bds/le-meilleur-des-mondes/pack-famille/) · [Télécharger uniquement l’édition enfant](https://gmocquet.github.io/bds/bds/le-meilleur-des-mondes/enfant/Enfant.zip) · [Mettre à jour un pack](https://gmocquet.github.io/bds/bds/le-meilleur-des-mondes/mise-a-jour/)
+[Télécharger le pack famille](https://gmocquet.github.io/bds/bds/livres/le-meilleur-des-mondes/pack-famille/) · [Télécharger uniquement l’édition enfant](https://gmocquet.github.io/bds/bds/livres/le-meilleur-des-mondes/enfant/Enfant.zip) · [Mettre à jour un pack](https://gmocquet.github.io/bds/bds/livres/le-meilleur-des-mondes/mise-a-jour/)
 
 Décompresse entièrement le ZIP puis ouvre `index.html`. Sur un appareil confié à un enfant, utilise le ZIP enfant seul. Le pack famille permet de changer librement d’édition.
 
@@ -33,7 +42,7 @@ Exemple de demande
 
 > $livre-en-bd Adapte le roman de mon EPUB en BD sonore, prépare sa fiche et montre-moi le nouvel accueil avant publication.
 
-Chaque œuvre est regroupée dans `bds/<slug>/` avec une fiche et toutes ses éditions. Le [contrat des fiches](.agents/skills/livre-en-bd/references/catalogue.md) détaille les champs et les chemins.
+Chaque œuvre est regroupée dans `bds/livres/<slug>/` avec une fiche et toutes ses éditions. Le [contrat des fiches](.agents/skills/livre-en-bd/references/catalogue.md) détaille les champs et les chemins.
 
 ```sh
 outil=.agents/skills/livre-en-bd/scripts/catalogue.py
@@ -47,6 +56,6 @@ Pour une copie existante du projet, lance `python3 -m http.server 3000` à la ra
 
 ## Médias et licences
 
-Depuis `bds/le-meilleur-des-mondes/`, `python3 outils/restaurer.py` reconstitue le pack et vérifie les empreintes des blocs (Python 3.11+). `python3 outils/indexer_pack.py chemin/vers/Pack-famille.zip` indexe une nouvelle archive. La liseuse adulte charge à la demande les illustrations et les voix depuis les fragments de `pack-famille/blocs`. L’édition enfant dispose de ses propres médias.
+Depuis `bds/livres/le-meilleur-des-mondes/`, `python3 outils/restaurer.py` reconstitue le pack et vérifie les empreintes des blocs (Python 3.11+). `python3 outils/indexer_pack.py chemin/vers/Pack-famille.zip` indexe une nouvelle archive. La liseuse adulte charge à la demande les illustrations et les voix depuis les fragments de `pack-famille/blocs`. L’édition enfant dispose de ses propres médias.
 
-[Crédits de l’édition adulte](bds/le-meilleur-des-mondes/credits.txt) · [Crédits de l’édition enfant](bds/le-meilleur-des-mondes/enfant/credits.txt) · [Licences](bds/le-meilleur-des-mondes/licences/)
+[Crédits de l’édition adulte](bds/livres/le-meilleur-des-mondes/credits.txt) · [Crédits de l’édition enfant](bds/livres/le-meilleur-des-mondes/enfant/credits.txt) · [Licences](bds/livres/le-meilleur-des-mondes/licences/)

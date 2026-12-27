@@ -9,7 +9,7 @@
 <script>
 const params=new URLSearchParams(location.search)
 if(['vue','page','style','livre'].some(k=>params.has(k))){
- location.replace('bds/le-meilleur-des-mondes/index.html'+location.search+location.hash)
+ location.replace('bds/livres/le-meilleur-des-mondes/index.html'+location.search+location.hash)
 }
 try{if(localStorage.getItem('bds.theme')==='nuit')document.documentElement.dataset.theme='nuit'}catch{}
 </script>
@@ -46,7 +46,7 @@ try{if(localStorage.getItem('bds.theme')==='nuit')document.documentElement.datas
 <p id="count" class="sr" role="status"></p>
 <section id="shelf" aria-label="Les albums"></section>
 <div id="empty" hidden><h2></h2><button class="primary">Tous les albums</button></div>
-<noscript>Active JavaScript pour feuilleter les albums. <a href="bds/le-meilleur-des-mondes/">Accéder à la BD</a></noscript>
+<noscript>Active JavaScript pour feuilleter les albums. <a href="bds/livres/le-meilleur-des-mondes/">Accéder à la BD</a></noscript>
 </main>
 <footer class="wrap"><span id="total"></span><a href="https://github.com/gmocquet/bds" target="_blank" rel="noopener">Le projet sur GitHub <svg aria-hidden="true"><use href="#up"/></svg></a></footer>
 <template id="album">

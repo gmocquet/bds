@@ -1,9 +1,16 @@
 name: Atelier BD
 on:
+  pull_request:
+    branches: [main]
+    paths:
+      - '.agents/skills/livre-en-bd/**'
+      - 'bds/livres/**'
+      - '.github/workflows/atelier-bd.yml'
   push:
     branches: [atelier-livre-en-bd-v2, main]
     paths:
       - '.agents/skills/livre-en-bd/**'
+      - 'bds/livres/**'
       - '.github/workflows/atelier-bd.yml'
 permissions:
   contents: read
@@ -58,7 +65,7 @@ jobs:
           export NODE_PATH="$RUNNER_TEMP/qa/node_modules"
           python -m http.server 8765 --bind 127.0.0.1 > "$RUNNER_TEMP/http.log" 2>&1 &
           trap 'kill $!' EXIT
-          url=http://127.0.0.1:8765/bds/le-meilleur-des-mondes/
+          url=http://127.0.0.1:8765/bds/livres/le-meilleur-des-mondes/
           node "$SKILL/scripts/epreuves.cjs" "$url" "$RUNNER_TEMP/adulte" 6 audio,integrale,decoder
           node "$SKILL/scripts/epreuves.cjs" "${url}enfant/" "$RUNNER_TEMP/jeunesse" 6 audio,integrale,decoder,jeunesse
       - name: Ouvrir les deux livres depuis le catalogue publié

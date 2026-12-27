@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Construire le catalogue statique depuis bds/*/fiche.json. Python 3.10+."""
+"""Construire le catalogue statique depuis bds/livres/*/fiche.json. Python 3.10+."""
 import argparse
 import json
 from pathlib import Path
@@ -48,7 +48,7 @@ def init(root, title):
     norm = unicodedata.normalize("NFKD", title.lower().replace("œ", "oe").replace("’", "-").replace("æ", "ae"))
     slug = re.sub("[^a-z0-9]+", "-", norm.encode("ascii", "ignore").decode()).strip("-")
     require(slug, "titre sans identifiant utilisable")
-    folder = root / "bds" / slug
+    folder = root / "bds" / "livres" / slug
     require(folder.resolve().is_relative_to(root), "dossier hors dépôt")
     folder.mkdir(parents=True, exist_ok=False)
     data = {
@@ -118,9 +118,9 @@ def validate(folder, book, keys):
 
 def collect(root):
     books, keys = [], set()
-    base = root / "bds"
+    base = root / "bds" / "livres"
     require(base.resolve().is_relative_to(root), "bibliothèque hors dépôt")
-    require(base.is_dir(), "aucun dossier bds/")
+    require(base.is_dir(), "aucun dossier bds/livres/")
     for folder in sorted(base.iterdir()):
         if not folder.is_dir() or folder.name.startswith("."):
             continue
