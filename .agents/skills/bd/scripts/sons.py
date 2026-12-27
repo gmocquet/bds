@@ -7,8 +7,7 @@ import subprocess
 import tempfile
 import wave
 
-from bd_core import require
-from planches import asset
+from bd_core import require, asset
 
 RATE = 24000
 

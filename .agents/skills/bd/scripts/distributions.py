@@ -9,8 +9,7 @@ import tempfile
 import wave
 
 from atelier import audit, read, VOICE
-from bd_core import require, private, write_new
-from planches import asset
+from bd_core import require, private, write_new, asset
 from sons import ffmpeg, RATE, sound
 
 

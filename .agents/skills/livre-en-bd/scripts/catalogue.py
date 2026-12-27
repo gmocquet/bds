@@ -8,7 +8,9 @@ import sys
 import unicodedata
 from urllib.parse import urlsplit
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "bd" / "scripts"))
+from moteur_livre import charger_moteur
+
+charger_moteur()
 from bd_core import ROOT, ID, list_of, require, string, write_json
 
 

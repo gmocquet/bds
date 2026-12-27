@@ -1,10 +1,11 @@
 #!/usr/bin/env python3
 """Comparer le rythme d’une adaptation aux deux livres de référence."""
 import argparse
-import sys
 from pathlib import Path
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "bd" / "scripts"))
+from moteur_livre import charger_moteur
+
+charger_moteur()
 from bd_core import ROOT, write_new
 from bilan_bd import inspect
 

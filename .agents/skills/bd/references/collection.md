@@ -2,6 +2,8 @@
 
 La [liseuse embarquée](../assets/collection/index.html) fournit les commandes, le pli de page, le décor, trois polices, le bruit de page et l’export PDF. Le scénario, les illustrations, les effets de scène, les voix et la rubrique interactive viennent du projet.
 
+Pour les nouvelles BD, `bd/assets/collection/` fait foi. Les éditions déjà publiées conservent leur propre lecteur. Lorsqu’une correction concerne aussi les nouveaux albums, la reporter dans ce modèle et tester la génération des deux éditions. La livraison d’un nouveau modèle ne modifie aucun livre publié.
+
 ## Avec quoi commencer
 
 Préparer l’environnement, l’index privé et le scénario en suivant [le guide de fabrication](fabrication.md). Utiliser un dossier et une clé de progression par public. Ne pas publier les images géométriques de la recette.
@@ -41,6 +43,6 @@ Le résultat de chaque construction contient `album/`, le ZIP complet et les rap
 
 Le champ `rubrique` du scénario donne le titre de la section interactive, par défaut « Analyse » ou « Jeux ». Chaque élément d’`analyse` porte sa propre `rubrique` pour le regroupement. Le champ `precision` personnalise le titre du complément `objection`. Pour un parcours sportif, regrouper les observations par niveau et relier le geste à sa correction par les numéros de planches.
 
-Pour un album public, le lien de retour suppose une liseuse à la profondeur de `bds/livres/<œuvre>/<édition>/index.html` ou de `bds/sports/<discipline>/<cours>/index.html`. Placer seulement le contenu public de `album/` au bon niveau. Le skill appelant gère l’intégration à sa collection. Pour les deux versions de la sortie famille, copier les sous-dossiers produits ensemble pour garder le sélecteur. Vérifier les liens à la profondeur réelle, la place disponible et les licences.
+Dans `collection.py`, `--retour ../index.html` permet de choisir le chemin de la bibliothèque depuis le dossier de l’album. Le chemin doit être relatif et pointer vers une page HTML. Par défaut, le lien `../../../../index.html` suppose une liseuse à la profondeur de `bds/livres/<œuvre>/<édition>/index.html` ou de `bds/sports/<discipline>/<cours>/index.html`. Placer seulement le contenu public de `album/` au bon niveau. Le skill appelant gère l’intégration à sa collection. Pour les deux versions de la sortie famille, copier les sous-dossiers produits ensemble pour garder le sélecteur. Vérifier les liens à la profondeur réelle, la place disponible et les licences.
 
 Effectuer la [recette complète](verification.md) avant publication sur le serveur local et dans le ZIP entièrement décompressé. Vérifier les combinaisons atypiques, l’ordre des bulles, le PDF, les retours du sommaire et de la rubrique interactive, ainsi que la lecture sans stockage.

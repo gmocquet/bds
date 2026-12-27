@@ -21,7 +21,7 @@ Depuis un autre terminal à la racine, avec Node.js récent, npm et Chrome insta
 ```sh
 S="$PWD/.agents/skills/bd"
 T="$HOME/Atelier-BD"
-npm install --prefix "$T/qa" --no-audit --no-fund --ignore-scripts playwright-core@1.55.1
+npm install --prefix "$T/qa" --no-audit --no-fund --ignore-scripts playwright-core@1.66.1
 export NODE_PATH="$T/qa/node_modules"
 # Sur macOS
 export CHROME="/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"

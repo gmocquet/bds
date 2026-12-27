@@ -9,11 +9,12 @@ on:
       - 'index.html'
       - '404.html'
       - '.agents/skills/livre-en-bd/scripts/catalogue.py'
+      - '.agents/skills/livre-en-bd/scripts/moteur_livre.py'
       - '.agents/skills/bd/scripts/bd_core.py'
       - '.github/tests/bibliotheque.cjs'
       - '.github/workflows/bibliotheque.yml'
   push:
-    branches: [apercu-bibliotheque, refonte-skills-bd, main]
+    branches: [main]
 permissions:
   contents: read
 jobs:
@@ -62,7 +63,7 @@ jobs:
           node --check catalogue.js
       - name: Essayer le catalogue et les liseuses avec Chrome
         run: |
-          npm install --prefix "$RUNNER_TEMP/qa" --no-audit --no-fund --ignore-scripts playwright-core@1.55.1
+          npm install --prefix "$RUNNER_TEMP/qa" --no-audit --no-fund --ignore-scripts playwright-core@1.66.1
           export NODE_PATH="$RUNNER_TEMP/qa/node_modules"
           mkdir "$RUNNER_TEMP/serveur"
           ln -s "$PWD" "$RUNNER_TEMP/serveur/bds"

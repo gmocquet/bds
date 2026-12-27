@@ -9,10 +9,11 @@ from urllib.parse import unquote, urlsplit
 from xml.etree import ElementTree as ET
 from zipfile import ZipFile, BadZipFile
 
-import sys
 from pathlib import Path
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "bd" / "scripts"))
+from moteur_livre import charger_moteur
+
+charger_moteur()
 from bd_core import private, require, write_new
 
 

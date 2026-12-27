@@ -9,7 +9,7 @@ from PIL import Image, ImageDraw
 
 SKILL=Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(SKILL/"scripts"))
-from collection import build
+from collection import build, return_link
 from famille import bundle
 from bd_core import private, write_new
 from atelier import read
@@ -49,19 +49,28 @@ def sample(root, young):
             p.update(chapitre="Couverture",traitement="paratexte",section="hors-texte")
     write_new(folder/"scenario.json",plan)
     result=folder/"resultat"
-    build(folder/"scenario.json",result,Path(os.environ["MODELES_TEST"]),young)
+    kw={"retour":"../accueil.html"} if young else {}
+    build(folder/"scenario.json",result,Path(os.environ["MODELES_TEST"]),young,**kw)
     dest=root/("seul-"+kind)
     with zipfile.ZipFile(result/(plan["id"]+".zip")) as z:
         assert not any(n.endswith((".onnx",".epub",".json",".py")) for n in z.namelist())
         z.extractall(dest)
-    for name in ("index.html","album.js","liseuse.js","studio.js","export-pdf.js"):
+    book=json.loads((dest/"album.js").read_text(encoding="utf-8").split("window.BOOK=",1)[1].strip().rstrip(";"))
+    assert book["retour"]==("../accueil.html" if young else "../../../../index.html")
+    for name in ("index.html","album.js","catalog.js","liseuse.js","interface.js","studio.js","export-pdf.js"):
         text=(dest/name).read_text(encoding="utf8")
-        for banned in ("mondes4.","Bernard","Lenina","Le Meilleur des mondes","Enfant.zip","Huxley","cerf-volant"):
+        for banned in ("mondes4.","Bernard","Lenina","Le Meilleur des mondes","Enfant.zip","Huxley","cerf-volant","Londres","La Réserve"):
             assert banned not in text, (name,banned)
     print("Album autonome",kind,"sans références à l’œuvre précédente")
 
 
 if __name__=="__main__":
+    for invalid in ("javascript:alert(1)", "//example.org/index.html", "/index.html", "page.js", "../"):
+        try:
+            return_link(invalid)
+        except ValueError:
+            continue
+        raise AssertionError(invalid)
     root=private(os.environ["ESSAI_COLLECTION"])
     root.mkdir()
     sample(root,False)

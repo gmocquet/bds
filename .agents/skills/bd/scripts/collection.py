@@ -5,6 +5,7 @@ import base64
 import hashlib
 from io import BytesIO
 import json
+import re
 from pathlib import Path
 import shutil
 import subprocess
@@ -13,11 +14,11 @@ import zipfile
 
 from PIL import Image, ImageOps
 from atelier import audit, read, report
-from bd_core import require, string, private
+from bd_core import require, string, private, asset
 from decoupage import layout, marks, normalized
 from distributions import produce
 from moteur import ASSETS, install
-from planches import asset, rectangle
+from planches import rectangle
 from sons import ffmpeg
 
 
@@ -92,7 +93,16 @@ def create_archive(album,path):
         require(z.testzip() is None,"archive corrompue")
 
 
-def publish_data(plan,folder,album,distribution,young,warnings):
+DEFAULT_RETURN = "../../../../index.html"
+
+
+def return_link(path):
+    require(isinstance(path, str) and re.fullmatch(r"(?:(?:\.\.?|[A-Za-z0-9_-]+)/)*[A-Za-z0-9_.-]+\.html?", path),
+            "--retour attend un chemin relatif vers une page HTML")
+    return path
+
+
+def publish_data(plan,folder,album,distribution,young,warnings,retour=DEFAULT_RETURN):
     profile=read(ASSETS/"profil.json")
     default=profile["jeunesse" if young else "adulte"].copy()
     default.update(plan.get("reglages",{}))
@@ -109,7 +119,7 @@ def publish_data(plan,folder,album,distribution,young,warnings):
     book={k:plan[k] for k in ("titre","public","progression","id","credits")}
     book.update(rubrique=plan.get("rubrique",""),roles={k:v["nom"] for k,v in plan["roles"].items()},voix=distribution["voix"],
                 jeune=young,defaut=default,auteur=string(plan,"auteur"),resume=string(plan,"resume"),
-                extrait=peek,analyse=readings(plan),retour="../../../../index.html",exemples={},
+                extrait=peek,analyse=readings(plan),retour=retour,exemples={},
                 sons={"paper":"Page"},pages=[],chapters=chapter_list(plan))
     art=album/"art"
     art.mkdir()
@@ -175,7 +185,8 @@ def publish_data(plan,folder,album,distribution,young,warnings):
         shutil.copyfile(f,album/"licences"/f"source-{i}.txt")
 
 
-def build(file,target,models,young=False,strict=False):
+def build(file,target,models,young=False,strict=False,retour=DEFAULT_RETURN):
+    retour=return_link(retour)
     file,target,models=map(private,(file,target,models))
     folder=file.parent
     plan=read(file)
@@ -191,7 +202,7 @@ def build(file,target,models,young=False,strict=False):
         album.mkdir(parents=True)
         produce(file,tmp/"voix",models)
         shutil.move(tmp/"voix/audio",album/"audio")
-        publish_data(plan,folder,album,read(tmp/"voix/distribution.json"),young,warnings)
+        publish_data(plan,folder,album,read(tmp/"voix/distribution.json"),young,warnings,retour)
         report(stage,warnings,rows,briefs)
         if strict and warnings:
             raise ValueError("\n".join(warnings))
@@ -207,8 +218,9 @@ if __name__=="__main__":
     p.add_argument("--modeles",required=True)
     p.add_argument("--jeunesse",action="store_true")
     p.add_argument("--strict",action="store_true")
+    p.add_argument("--retour",default=DEFAULT_RETURN,help="chemin relatif vers la page HTML du catalogue")
     args=p.parse_args()
     try:
-        build(args.scenario,args.sortie,args.modeles,args.jeunesse,args.strict)
+        build(args.scenario,args.sortie,args.modeles,args.jeunesse,args.strict,args.retour)
     except (OSError,ValueError,TypeError,KeyError,subprocess.CalledProcessError) as err:
         p.error(str(err))

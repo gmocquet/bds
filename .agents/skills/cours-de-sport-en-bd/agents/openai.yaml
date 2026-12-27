@@ -1,4 +1,4 @@
 interface:
   display_name: "Cours de sport en BD"
   short_description: "Expliquer chaque niveau en gestes et en planches sonores"
-  default_prompt: "Utilise $cours-de-sport-en-bd et $bd pour préparer une BD par niveaux. Pour le snowboard, demande d’abord l’âge s’il manque, puis vérifie les attendus du parcours choisi."
+  default_prompt: "Utilise $cours-de-sport-en-bd et $bd pour préparer une BD sur un seul sport et vérifier les attendus de chaque niveau. Pour le snowboard, demande l’âge de l’enfant s’il manque. Un parcours adultes explicite se prépare sans âge."

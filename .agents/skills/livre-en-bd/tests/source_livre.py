@@ -1,6 +1,8 @@
 """Vérifier l’index EPUB et son passage au moteur de planches partagé."""
 import json
 from pathlib import Path
+import shutil
+import subprocess
 import tempfile
 import sys
 import unittest
@@ -15,6 +17,17 @@ from bd_core import write_new
 
 
 class TestLivre(unittest.TestCase):
+    def test_moteur_absent(self):
+        with tempfile.TemporaryDirectory() as work:
+            folder=Path(work)/"skills/livre-en-bd/scripts"
+            shutil.copytree(LIVRE/"scripts",folder)
+            for name in ("bilan","catalogue","source"):
+                run=subprocess.run([sys.executable,"-S",str(folder/(name+".py")),"--help"],
+                                   capture_output=True,text=True)
+                self.assertNotEqual(run.returncode,0)
+                self.assertIn("Installer le dossier bd à côté de livre-en-bd",run.stderr)
+                self.assertNotIn("Traceback",run.stderr)
+
     def test_epub_vers_atelier(self):
         with tempfile.TemporaryDirectory() as work:
             folder=Path(work)

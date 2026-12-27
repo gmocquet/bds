@@ -3,68 +3,83 @@
   "referentiel": {
     "type": "officiel",
     "nom": "ESF Méribel",
-    "version": "",
-    "source": "https://www.esf-meribel.com/evaluez-mon-niveau/"
+    "version": "Captures fournies le 27 décembre 2026",
+    "source": "https://www.esf-meribel.com/evaluez-mon-niveau/",
+    "discipline": "snowboard"
   },
   "parcours": {
     "enfants": [
       {
         "id": "goomie-rider",
-        "nom": "Goomie Rider"
+        "nom": "Goomie Rider",
+        "fiche": "https://services.msem.tech/api/esf-wiki/fr/fiche/snow-kids-goomierider"
       },
       {
         "id": "rookie-rider",
-        "nom": "Rookie Rider"
+        "nom": "Rookie Rider",
+        "fiche": "https://services.msem.tech/api/esf-wiki/fr/fiche/snow-kids-rookierider"
       },
       {
         "id": "izzy-rider",
-        "nom": "Izzy Rider"
+        "nom": "Izzy Rider",
+        "fiche": "https://services.msem.tech/api/esf-wiki/fr/fiche/snow-kids-izzierider"
       },
       {
         "id": "piou-piou",
-        "nom": "Piou Piou"
+        "nom": "Piou Piou",
+        "fiche": "https://services.msem.tech/api/esf-wiki/fr/fiche/snow-clubpioupiou-pioupiou"
       },
       {
         "id": "ourson",
-        "nom": "Ourson"
+        "nom": "Ourson",
+        "fiche": "https://services.msem.tech/api/esf-wiki/fr/fiche/snow-revedetoiles-ourson"
       },
       {
         "id": "flocon",
-        "nom": "Flocon"
+        "nom": "Flocon",
+        "fiche": "https://services.msem.tech/api/esf-wiki/fr/fiche/snow-revedetoiles-flocon"
       },
       {
         "id": "1re-etoile",
-        "nom": "1re Etoile"
+        "nom": "1re Etoile",
+        "fiche": "https://services.msem.tech/api/esf-wiki/fr/fiche/snow-revedetoiles-etoile1"
       },
       {
         "id": "2e-etoile",
-        "nom": "2e Etoile"
+        "nom": "2e Etoile",
+        "fiche": "https://services.msem.tech/api/esf-wiki/fr/fiche/snow-revedetoiles-etoile2"
       },
       {
         "id": "2e-snowboard",
-        "nom": "2e Snowboard"
+        "nom": "2e Snowboard",
+        "fiche": "https://services.msem.tech/api/esf-wiki/fr/fiche/snow-revedetoiles-snowboard2"
       }
     ],
     "adultes": [
       {
         "id": "decouverte-snowboard",
-        "nom": "Découverte Snowboard"
+        "nom": "Découverte Snowboard",
+        "fiche": "https://services.msem.tech/api/esf-wiki/fr/fiche/snow-juniors-decouverte"
       },
       {
         "id": "1er-snowboard",
-        "nom": "1er Snowboard"
+        "nom": "1er Snowboard",
+        "fiche": "https://services.msem.tech/api/esf-wiki/fr/fiche/snow-juniors-snowboard1"
       },
       {
         "id": "2e-snowboard",
-        "nom": "2e Snowboard"
+        "nom": "2e Snowboard",
+        "fiche": "https://services.msem.tech/api/esf-wiki/fr/fiche/snow-snowboardstyle-snowboard2"
       },
       {
         "id": "3e-snowboard",
-        "nom": "3e Snowboard"
+        "nom": "3e Snowboard",
+        "fiche": "https://services.msem.tech/api/esf-wiki/fr/fiche/snow-snowboardstyle-snowboard3"
       },
       {
         "id": "snowboard-expert",
-        "nom": "Snowboard Expert"
+        "nom": "Snowboard Expert",
+        "fiche": "https://services.msem.tech/api/esf-wiki/fr/fiche/snow-snowboardstyle-snowboardexpert"
       }
     ]
   }

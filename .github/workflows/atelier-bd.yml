@@ -7,7 +7,7 @@ on:
       - 'bds/livres/**'
       - '.github/workflows/atelier-bd.yml'
   push:
-    branches: [atelier-livre-en-bd-v2, refonte-skills-bd, main]
+    branches: [main]
     paths:
       - '.agents/skills/**'
       - 'bds/livres/**'
@@ -53,7 +53,7 @@ jobs:
           export SORTIE_TEST="$RUNNER_TEMP/album"
           node "$SKILL/tests/preferences.cjs"
           python "$SKILL/tests/recette.py"
-          npm install --prefix "$RUNNER_TEMP/qa" --no-audit --no-fund --ignore-scripts playwright-core@1.55.1
+          npm install --prefix "$RUNNER_TEMP/qa" --no-audit --no-fund --ignore-scripts playwright-core@1.66.1
           export NODE_PATH="$RUNNER_TEMP/qa/node_modules"
           node "$SKILL/tests/lecture.cjs"
       - name: Tester le nouveau lecteur de collection dans deux ZIP décompressés
@@ -65,6 +65,8 @@ jobs:
           cp -R "$SKILL" "$RUNNER_TEMP/isole/.agents/skills/"
           python "$RUNNER_TEMP/isole/.agents/skills/bd/tests/essai_collection.py"
           python "$LIVRE/scripts/bilan.py" "$ESSAI_COLLECTION/seul-adulte/album.js" --rapport "$ESSAI_COLLECTION/rapport.json"
+          node --check "$ESSAI_COLLECTION/seul-adulte/interface.js"
+          node --check "$ESSAI_COLLECTION/seul-adulte/catalog.js"
           node --check "$ESSAI_COLLECTION/seul-adulte/studio.js"
           node --check "$ESSAI_COLLECTION/seul-adulte/compose.js"
           node "$SKILL/tests/collection.cjs"
@@ -77,31 +79,3 @@ jobs:
           url=http://127.0.0.1:8765/bds/livres/le-meilleur-des-mondes/
           node "$SKILL/scripts/epreuves.cjs" "$url" "$RUNNER_TEMP/adulte" 6 audio,integrale,decoder
           node "$SKILL/scripts/epreuves.cjs" "${url}enfant/" "$RUNNER_TEMP/jeunesse" 6 audio,integrale,decoder,jeunesse
-      - name: Ouvrir les deux livres depuis le catalogue publié
-        if: github.ref == 'refs/heads/refonte-skills-bd'
-        run: |
-          export NODE_PATH="$RUNNER_TEMP/qa/node_modules"
-          node - <<'NODE'
-          const {chromium}=require('playwright-core')
-          const assert=require('node:assert/strict')
-          ;(async()=>{
-            const browser=await chromium.launch({executablePath:'/usr/bin/google-chrome',args:['--no-sandbox','--autoplay-policy=no-user-gesture-required']})
-            try {
-              const page=await browser.newPage()
-              page.setDefaultTimeout(45000)
-              const base='https://gmocquet.github.io/bds/'
-              const book='bds/livres/le-meilleur-des-mondes/'
-              for(const id of ['jeunesse','adulte']){
-                await page.goto(base)
-                await page.locator('article[data-id='+id+'] .read').click()
-                await page.waitForFunction(()=>document.querySelector('#book img')?.naturalWidth>0 && document.querySelector('#audio')?.currentTime>0)
-                assert(page.url().startsWith(base+book), page.url())
-                console.log(id, 'planche et audio lus sur GitHub Pages', page.url())
-              }
-              await page.goto(base+'bds/le-meilleur-des-mondes/enfant/apercu.html?page=6#extrait')
-              await page.waitForURL(base+book+'enfant/apercu.html?page=6#extrait')
-              await page.waitForFunction(()=>document.querySelector('#sheet')?.naturalWidth>0)
-              console.log('Ancien lien de lecture, paramètres et aperçu vérifiés sur GitHub Pages')
-            } finally {await browser.close()}
-          })().catch(e=>{console.error(e);process.exitCode=1})
-          NODE

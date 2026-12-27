@@ -9,8 +9,7 @@ import subprocess
 from tempfile import TemporaryDirectory
 import zipfile
 
-from bd_core import ID, list_of, require, string, private, write_new
-from bd_core import asset
+from bd_core import ID, list_of, require, string, private, write_new, asset
 
 RESOURCES = Path(__file__).resolve().parents[1] / "assets"
 VOICE = {"narration", "pensée", "parole"}

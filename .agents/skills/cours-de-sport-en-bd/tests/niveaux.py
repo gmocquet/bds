@@ -11,7 +11,7 @@ sys.path.insert(0, str(SCRIPTS))
 from cours import build, parcours, prepare, template
 from atelier import build as atelier
 from bd_core import write_new
-from collection import readings
+from collection import chapter_list, readings
 
 
 def fixture():
@@ -36,6 +36,112 @@ def fixture():
 
 
 class TestProgression(unittest.TestCase):
+    def test_adultes_sans_age_et_contradictions(self):
+        with tempfile.TemporaryDirectory() as work:
+            output = Path(work) / "modele.json"
+            cmd = [sys.executable, str(SCRIPTS / "cours.py"), "init", str(output), "--snowboard", "--parcours"]
+            run = subprocess.run(cmd + ["adultes"], input="", text=True, capture_output=True, check=True)
+            self.assertNotIn("âge", run.stdout)
+            self.assertEqual(json.loads(output.read_text(encoding="utf-8")), template(True, 13))
+            output.unlink()
+            for group, age in (("enfants", 13), ("adultes", 12)):
+                run = subprocess.run(cmd + [group, "--age", str(age)], input="", text=True, capture_output=True)
+                self.assertNotEqual(run.returncode, 0)
+                self.assertIn("incompatible", run.stderr)
+                self.assertFalse(output.exists())
+            run = subprocess.run(cmd + ["enfants"], input="12\n", text=True, capture_output=True, check=True)
+            self.assertIn("âge", run.stdout)
+            self.assertEqual(json.loads(output.read_text(encoding="utf-8")), template(True, 12))
+
+    def test_discipline_et_roles_manquants(self):
+        for key in ("discipline", "roles"):
+            data = fixture()
+            del data[key]
+            with self.assertRaisesRegex(ValueError, "discipline" if key == "discipline" else "rôles"):
+                prepare(data)
+        for key in ("G", "Z"):
+            data = fixture()
+            del data["roles"][key]
+            with self.assertRaisesRegex(ValueError, "rôle " + key):
+                prepare(data)
+
+    def test_une_seule_discipline(self):
+        data = fixture()
+        data["discipline"] = "hockey-sur-glace"
+        data["titre"] = "Les gestes du hockey"
+        self.assertEqual(prepare(data)[1]["discipline"], "hockey-sur-glace")
+        for field in ("credits", "titre", "public", "slug", "auteur", "objectif"):
+            with self.subTest(field=field):
+                data = fixture()
+                data.update(discipline="snowboard")
+                data[field] = "hockey"
+                with self.assertRaisesRegex(ValueError, "discipline"):
+                    prepare(data)
+        for d in (["tennis", "hockey"], "snowboard-hockey"):
+            data = fixture()
+            data["discipline"] = d
+            with self.assertRaisesRegex(ValueError, "discipline"):
+                prepare(data)
+        data = fixture()
+        data["niveaux"][0]["attendus"][0]["geste"] = "Comme au football"
+        with self.assertRaisesRegex(ValueError, "discipline"):
+            prepare(data)
+        data = fixture()
+        data["referentiel"]["source"] = "https://example.org/hockey/figure"
+        with self.assertRaisesRegex(ValueError, "discipline"):
+            prepare(data)
+        for key in ("referentiel", "roles"):
+            data = fixture()
+            data[key]["discipline"] = "autre"
+            with self.assertRaisesRegex(ValueError, "discipline incohérente"):
+                prepare(data)
+
+    def test_captures_fiches_et_metadata(self):
+        kid = template(True, 12)
+        adult = template(True, 13)
+        self.assertIn("27 décembre 2026", kid["referentiel"]["version"])
+        links = [level["fiche"] for group in (kid, adult) for level in group["niveaux"]]
+        self.assertEqual(len(set(links)), 14)
+        self.assertTrue(all(item.startswith("https://services.msem.tech/api/esf-wiki/fr/fiche/snow-") for item in links))
+        self.assertTrue(links[0].endswith("snow-kids-goomierider"))
+        shared = next(n for n in adult["niveaux"] if n["nom"] == kid["niveaux"][-1]["nom"])
+        kid["niveaux"][-1]["fiche"] = shared["fiche"]
+        with self.assertRaisesRegex(ValueError, "fiche incohérente"):
+            prepare(kid)
+        for field in ("titre", "public", "slug"):
+            data = template(True, 12)
+            data[field] = adult[field]
+            with self.assertRaisesRegex(ValueError, field + " incohérent"):
+                prepare(data)
+
+    def test_version_officielle_obligatoire(self):
+        data = fixture()
+        data["referentiel"].update(type="officiel", source="Source")
+        for version in ("", None, "  "):
+            data["referentiel"]["version"] = version
+            with self.assertRaisesRegex(ValueError, "version"):
+                prepare(data)
+        del data["referentiel"]["version"]
+        with self.assertRaisesRegex(ValueError, "version"):
+            prepare(data)
+
+    def test_publication_limitee_a_la_fiche(self):
+        data = fixture()
+        meta = template(True, 12)
+        for key in ("discipline", "public", "edition", "parcours", "referentiel"):
+            data[key] = meta[key]
+        level = data["niveaux"][0]
+        for key in ("id", "nom", "fiche"):
+            level[key] = meta["niveaux"][0][key]
+        level["repere"] = "Fiche fournie"
+        level["attendus"][0]["repere"] = "Paragraphe"
+        data["niveaux"] = [level]
+        source, plan = prepare(data)
+        self.assertEqual(source["discipline"], "snowboard")
+        self.assertEqual(plan["discipline"], "snowboard")
+        self.assertIn(level["fiche"], plan["credits"])
+        self.assertNotIn(meta["referentiel"]["source"], json.dumps(plan))
+
     def test_age(self):
         for age in (None, 0, -1, True, 12.5, "12"):
             with self.assertRaisesRegex(ValueError, "âge"):
@@ -132,6 +238,8 @@ class TestProgression(unittest.TestCase):
             plan = json.loads((target / "scenario.json").read_text(encoding="utf-8"))
             self.assertEqual(plan["rubrique"], "Niveaux")
             self.assertEqual(len(plan["pages"]), 10)
+            self.assertEqual([ch["number"] for ch in chapter_list(plan)], [0, 0, 1, 2])
+            self.assertEqual(plan["pages"][1]["cases"][1]["bulles"][0]["texte"], "Précautions")
             topics = readings(plan)
             self.assertEqual([t["rubrique"] for t in topics], ["A"]*3 + ["B"]*3)
             self.assertEqual([t["page"] for t in topics], [3, 4, 6, 7, 8, 10])
