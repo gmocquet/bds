@@ -62,3 +62,16 @@ python "$S/scripts/budget.py" --ajout "$T/mon-livre/adulte/tirage-01/album"
 Le calcul porte sur les fichiers du répertoire, hors métadonnées Git et caches Python. Les mêmes octets placés sous deux chemins distincts comptent deux fois. Le plafond indicatif par défaut de 1 000 000 000 octets se règle avec `--plafond`. Vérifier les [limites de GitHub Pages](https://docs.github.com/fr/pages/getting-started-with-github-pages/github-pages-limits) et les restrictions de chaque hébergeur avant diffusion. Si la marge est trop faible, mesurer les médias réutilisables, conserver le lecteur léger et prévoir une distribution adaptée des packs. Ne pas déplacer des fichiers privés vers un service tiers sans autorisation.
 
 Après l’accord demandé sur l’accueil, contrôler la branche publiée, la réussite de Pages, les chemins sous le préfixe du dépôt, la réponse HTTP, puis le chargement effectif d’une image et d’une voix pour chaque édition. Distinguer tests de développement, vérification en ligne et essai sur le Mac. Un test sous Linux ne valide pas Safari.
+
+## Tester la collection et la bascule famille
+
+Avec le dépôt complet, les variables `S`, `MODELES_TEST`, `NODE_PATH` et `CHROME` définies plus haut et le modèle d’essai, exécuter
+
+```sh
+export ESSAI_COLLECTION="$HOME/Atelier-BD/controle-collection-01"
+python "$S/tests/essai_collection.py"
+python "$S/scripts/bilan.py" "$ESSAI_COLLECTION/seul-adulte/album.js"
+node "$S/tests/collection.cjs"
+```
+
+Le test compile deux livres d’essai de quatre pages à partir de dessins de contrôle, décompresse leurs ZIP et prépare le pack famille. Il parcourt, pour chaque édition, les 400 croisements de styles et de découpages sur la deuxième planche. Il vérifie les quatre intensités de chacun des trois réglages, les voix, le PDF, les jeux, les raccourcis et les bascules répétées avec stockage interdit. Le contrôle associé aux deux albums publiés est distinct. Il recompose toutes leurs pages au réglage de référence et produit vingt séries de dix extraits par édition.

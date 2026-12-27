@@ -89,9 +89,13 @@ def validate(folder, book, keys):
         require(re.fullmatch(r"#[a-fA-F0-9]{6}", string(ed, "couleur")), "couleur attendue #RRGGBB")
         for field in ("couverture", "scene", "accueil", "lecture", "apercu"):
             path_check(folder, string(ed, field))
-        for field in ("telechargement", "miseAJour"):
-            if field in ed:
-                path_check(folder, string(ed, field))
+        if "telechargement" in ed:
+            path_check(folder, string(ed,"telechargement"))
+        # Vérifier également les fichiers annexes déclarés par d’autres éditions.
+        for field,value in ed.items():
+            if field not in ("accueil","lecture","apercu","telechargement") and isinstance(value,str):
+                if value.lower().endswith((".html",".zip")):
+                    path_check(folder,value)
         n = ed.get("pages")
         require(type(n) is int and n > 0, "nombre de pages invalide")
         pages = list_of(ed, "extraits")

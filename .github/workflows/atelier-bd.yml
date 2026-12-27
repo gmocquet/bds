@@ -51,3 +51,33 @@ jobs:
           node --check "$ESSAI_COLLECTION/seul-adulte/studio.js"
           node --check "$ESSAI_COLLECTION/seul-adulte/compose.js"
           node "$SKILL/tests/collection.cjs"
+      - name: Vérifier le budget, chaque planche, les pistes et les 20 thèmes des deux éditions
+        run: |
+          python "$SKILL/scripts/catalogue.py" check
+          python "$SKILL/scripts/budget.py"
+          export NODE_PATH="$RUNNER_TEMP/qa/node_modules"
+          python -m http.server 8765 --bind 127.0.0.1 > "$RUNNER_TEMP/http.log" 2>&1 &
+          trap 'kill $!' EXIT
+          url=http://127.0.0.1:8765/bds/le-meilleur-des-mondes/
+          node "$SKILL/scripts/epreuves.cjs" "$url" "$RUNNER_TEMP/adulte" 6 audio,integrale,decoder
+          node "$SKILL/scripts/epreuves.cjs" "${url}enfant/" "$RUNNER_TEMP/jeunesse" 6 audio,integrale,decoder,jeunesse
+      - name: Ouvrir les deux livres depuis le catalogue publié
+        if: github.ref == 'refs/heads/atelier-livre-en-bd-v2'
+        run: |
+          export NODE_PATH="$RUNNER_TEMP/qa/node_modules"
+          node - <<'NODE'
+          const {chromium}=require('playwright-core')
+          ;(async()=>{
+            const browser=await chromium.launch({executablePath:'/usr/bin/google-chrome',args:['--no-sandbox','--autoplay-policy=no-user-gesture-required']})
+            try {
+              const page=await browser.newPage()
+              page.setDefaultTimeout(45000)
+              for(const id of ['jeunesse','adulte']){
+                await page.goto('https://gmocquet.github.io/bds/')
+                await page.locator('article[data-id='+id+'] .read').click()
+                await page.waitForFunction(()=>document.querySelector('#book img')?.naturalWidth>0 && document.querySelector('#audio')?.currentTime>0)
+                console.log(id, 'planche et audio lus sur GitHub Pages')
+              }
+            } finally {await browser.close()}
+          })().catch(e=>{console.error(e);process.exitCode=1})
+          NODE

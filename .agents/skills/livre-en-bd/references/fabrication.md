@@ -1,6 +1,8 @@
-# Fabriquer une édition avec l’atelier
+# Préparer le livre et fabriquer les épreuves
 
 Les commandes partent de la racine du dépôt. Choisir un répertoire privé hors du dépôt. Les scénarios, caches, modèles et textes sources y restent. Aucun service de synthèse distant n’est nécessaire. Le premier téléchargement des outils et des modèles exige une connexion.
+
+Pour une BD de collection, utiliser ce guide pour les fichiers de travail et les épreuves. Après la validation artistique, passer à [la fabrication de la collection](collection.md) pour le lecteur configurable et le pack famille.
 
 ## Préparer le poste
 
@@ -52,7 +54,7 @@ Chaque commande crée une sortie neuve. Pour une nouvelle passe, choisir un nom 
 
 1. Lire `correspondance.csv`, `plans.md` et `alertes.json`. L’audit vérifie la couverture des repères déclarés. Faire la comparaison littéraire en lisant le texte. Les plans servent de consignes pour produire les dessins. L’atelier compose les images fournies. Il ne dessine pas les scènes à partir des mots.
 2. Examiner les séries `serie-0001.jpg`, `serie-0011.jpg`, etc. Les alertes de ressemblance utilisent une empreinte perceptuelle et peuvent donner des faux positifs. Examiner les plans, les recadrages et les visages.
-3. Vérifier le lecteur de l’édition dans `album/index.html` et le ZIP autonome décompressé. Le paquet conserve une combinaison de dessin, découpage et mixage, utile pour valider une version ou livrer un tirage fixe. La collection interactive complète conserve en plus les 20 styles, 20 découpages, voix et effets modifiables du moteur PRESS. Suivre [le guide de la liseuse](liseuse.md) pour intégrer ces fonctions avant de présenter une édition comme complète au format de la collection.
+3. Vérifier le lecteur de l’édition dans `album/index.html` et le ZIP autonome décompressé. Le paquet conserve une combinaison de dessin, découpage et mixage, utile pour valider une version ou livrer un tirage fixe. La collection interactive complète conserve en plus les 20 styles, 20 découpages, voix et effets modifiables du moteur PRESS. Construire cette édition avec [collection.py](../scripts/collection.py).
 4. Pour la fiche d’un tirage autonome, `accueil` et `lecture` peuvent pointer vers le même `index.html`. `apercu` pointe vers `apercu.html` et `progression` doit être identique à la clé du scénario. Prévoir une couverture et une scène distinctes pour le catalogue. Copier uniquement les fichiers publics nécessaires après vérification des droits et du budget, jamais le répertoire privé entier.
 5. Pour la jeunesse, préparer une production autonome dans un dossier distinct. Inspecter le contenu de son ZIP et tous les liens. Ne jamais fabriquer le pack enfant en masquant des boutons de l’édition adulte.
 

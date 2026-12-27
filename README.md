@@ -27,7 +27,7 @@ Les voix françaises ont été préparées avec Piper. Les préférences et la p
 
 ## Ajouter une œuvre
 
-Ouvre le dépôt dans Codex et appelle `$livre-en-bd`. La [V2 du skill](.agents/skills/livre-en-bd/SKILL.md) inclut un [atelier de fabrication](.agents/skills/livre-en-bd/references/fabrication.md), un [scénario exemple](.agents/skills/livre-en-bd/assets/scenario.json) et des [contrôles de lecture](.agents/skills/livre-en-bd/references/verification.md).
+Ouvre le dépôt dans Codex et appelle `$livre-en-bd`. La [V2.1 du skill](.agents/skills/livre-en-bd/SKILL.md) inclut le [générateur de BD configurables et de packs famille](.agents/skills/livre-en-bd/references/collection.md), les [repères tirés des albums produits](.agents/skills/livre-en-bd/references/albums-produits.md), un [atelier de fabrication](.agents/skills/livre-en-bd/references/fabrication.md), un [scénario exemple](.agents/skills/livre-en-bd/assets/scenario.json) et des [contrôles de lecture](.agents/skills/livre-en-bd/references/verification.md).
 
 Exemple de demande
 
