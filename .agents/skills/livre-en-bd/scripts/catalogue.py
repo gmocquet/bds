@@ -45,7 +45,7 @@ def path_check(folder, name):
 
 
 def init(root, title):
-    norm = unicodedata.normalize("NFKD", title.lower().replace("œ", "oe"))
+    norm = unicodedata.normalize("NFKD", title.lower().replace("œ", "oe").replace("’", "-").replace("æ", "ae"))
     slug = re.sub("[^a-z0-9]+", "-", norm.encode("ascii", "ignore").decode()).strip("-")
     require(slug, "titre sans identifiant utilisable")
     folder = root / "bds" / slug
