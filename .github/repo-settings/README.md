@@ -30,7 +30,7 @@ L'export reste manuel.
 
 Le `GITHUB_TOKEN` intégré ne peut pas recevoir la permission Administration, donc il ne peut ni lire ni écrire les rulesets. Il faut un secret Actions `REPO_SETTINGS_TOKEN` : un jeton fine-grained limité à ce dépôt, avec Administration en lecture (diff) ou en lecture/écriture (apply). Tant que le secret est absent, le job échoue avec un message explicite.
 
-1. Crée le jeton sur <https://github.com/settings/personal-access-tokens/new> (Repository access : Only select repositories, puis `bds` ; Administration : Read and write ; ajoute Secrets : Read and write dès qu'une clé de déploiement est déclarée).
+1. Crée le jeton sur <https://github.com/settings/personal-access-tokens/new> (nom `ci-gh-pat-token-bds`, Repository access : Only select repositories, puis `bds` ; Administration : Read and write ; ajoute Secrets : Read and write dès qu'une clé de déploiement est déclarée).
 2. Enregistre-le : `gh secret set REPO_SETTINGS_TOKEN --repo gmocquet/bds` (la valeur est demandée, jamais passée en argument).
 3. Relance le job `repo-settings` en échec, ou pousse à nouveau.
 
