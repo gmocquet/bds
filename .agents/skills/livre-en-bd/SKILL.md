@@ -1,15 +1,25 @@
 ---
 name: livre-en-bd
 description: Adapter un livre en BD interactive et sonore en français, créer ses éditions adulte ou jeunesse, préparer les voix Piper, les planches et l’analyse, ou intégrer une BD existante et sa lecture contemporaine à la bibliothèque gmocquet/bds.
+metadata:
+  version: "2.0.0"
 ---
 
-# Du livre à la BD
+# Du livre à la BD · V2
 
-Identifier la demande exacte. Pour une simple fiche, passer directement à la section « Bibliothèque ». Pour un album, livrer une BD lisible et ses médias, avec un état précis des vérifications. Répondre en français sauf demande contraire.
+Utiliser le français par défaut. Pour un ajout au catalogue, aller directement à « Bibliothèque ». Pour un livre, produire les éléments demandés et vérifier le résultat. Préserver les œuvres précédentes, leurs liens et leurs réglages. Ne pas traiter une épreuve comme un livre fini.
 
 Exemple d’appel
 
 > $livre-en-bd Adapte Le Tour du monde en quatre-vingts jours à partir de mon EPUB. Prépare une édition adulte et une autre dès 7 ans, une analyse et la fiche pour 2027. Montre-moi la bibliothèque avant publication.
+
+## Choisir les outils
+
+1. **Découper le livre.** Lire [la direction éditoriale et artistique](references/direction.md). Utiliser [l’indexeur](scripts/source.py) sur une copie privée et établir une correspondance chapitre par chapitre. Prévoir des repères fins pour les passages difficiles. Séparer omissions, inventions, citations et réécritures.
+2. **Préparer les planches.** Suivre [le guide de fabrication](references/fabrication.md) et créer un scénario avec `atelier.py init` pour chaque public. Faire `audit` avant de produire les dessins. Relire le tableau de correspondance et les indications de jeu. Produire des illustrations originales à partir des plans validés, avec les outils de dessin disponibles et les références de continuité. Composer les épreuves avec `planches`.
+3. **Choisir la sortie.** Pour la collection interactive, partir du moteur de référence décrit dans [liseuse.md](references/liseuse.md). Pour les variantes de voix modifiables de la collection, générer les pistes avec [distributions.py](scripts/distributions.py). Pour une épreuve sonore ou un tirage fixe autonome, `atelier.py edition` produit les pages, les voix Piper, les ambiances, la synchronisation, le lecteur HTML, les extraits et le ZIP. Cette seconde sortie fige le style et le mixage sélectionnés. Ne pas la présenter comme une édition configurable à 20 styles.
+4. **Réutiliser les préférences et contrôler le livre.** Suivre [le guide de vérification](references/verification.md) pour le profil de collection, les 20 séries de 10 planches, les sorties mobiles, le décodage audio, les tests hors ligne et le budget. Le [scénario exemple](assets/scenario.json) et les images géométriques des tests sont des exemples techniques. Les remplacer avant livraison.
+5. **Intégrer.** Pour les éditions prêtes uniquement, compléter les fiches publiques, régénérer le catalogue et vérifier l’accueil. Garder hors du dépôt le livre source, le scénario de travail, les modèles vocaux et les caches.
 
 ## Établir le récit
 

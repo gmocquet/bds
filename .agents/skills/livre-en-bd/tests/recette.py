@@ -1,4 +1,5 @@
 """Recette locale. Le test sonore accepte un modèle français déjà téléchargé."""
+import base64
 import json
 import os
 from pathlib import Path
@@ -14,6 +15,7 @@ SKILL=Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(SKILL / "scripts"))
 from source import index, write_new, private
 from atelier import build, read
+from distributions import produce
 from catalogue import ROOT
 
 
@@ -76,6 +78,25 @@ class Recette(unittest.TestCase):
         self.plan["pages"][0]["ambiance"]="absent.wav"
         with self.assertRaisesRegex(ValueError,"ressource manquante"):
             self.run_mode("audit")
+
+    @unittest.skipUnless(os.environ.get("MODELES_TEST"),"voix locales facultatives")
+    def test_variantes(self):
+        models=Path(os.environ["MODELES_TEST"])
+        self.plan["roles"]["M"]["alternatives"]=[{"debit":.82,"libelle":"Essai B"}]
+        self.scenario.write_text(json.dumps(self.plan))
+        dest=self.folder/"variantes"
+        produce(self.scenario,dest,models)
+        manifest=read(dest/"distribution.json")
+        self.assertEqual(len(manifest["voix"]["M"]),2)
+        rows=json.loads((dest/"audio/2.js").read_text().split("=",1)[1].strip().rstrip(";"))
+        self.assertEqual([len(x) for x in rows],[2,2,1])
+        self.assertNotEqual(rows[0][0],rows[0][1])
+        data=b"".join(base64.b64decode(row[-1]) for row in rows)
+        p=self.folder/"concat.mp3"
+        p.write_bytes(data)
+        secs=float(subprocess.check_output(["ffprobe","-v","error","-show_entries","format=duration",
+                                           "-of","csv=p=0",str(p)]))
+        self.assertAlmostEqual(secs,sum(c["d"][-1] for c in manifest["pages"][1]),delta=.06)
 
     @unittest.skipUnless(os.environ.get("MODELES_TEST"),"voix locales facultatives")
     def test_edition(self):

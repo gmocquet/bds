@@ -55,3 +55,17 @@ Chaque commande crée une sortie neuve. Pour une nouvelle passe, choisir un nom 
 3. Vérifier le lecteur de l’édition dans `album/index.html` et le ZIP autonome décompressé. Le paquet conserve une combinaison de dessin, découpage et mixage, utile pour valider une version ou livrer un tirage fixe. La collection interactive complète conserve en plus les 20 styles, 20 découpages, voix et effets modifiables du moteur PRESS. Suivre [le guide de la liseuse](liseuse.md) pour intégrer ces fonctions avant de présenter une édition comme complète au format de la collection.
 4. Pour la fiche d’un tirage autonome, `accueil` et `lecture` peuvent pointer vers le même `index.html`. `apercu` pointe vers `apercu.html` et `progression` doit être identique à la clé du scénario. Prévoir une couverture et une scène distinctes pour le catalogue. Copier uniquement les fichiers publics nécessaires après vérification des droits et du budget, jamais le répertoire privé entier.
 5. Pour la jeunesse, préparer une production autonome dans un dossier distinct. Inspecter le contenu de son ZIP et tous les liens. Ne jamais fabriquer le pack enfant en masquant des boutons de l’édition adulte.
+
+## Variantes sélectionnables de la collection
+
+Pour un rôle, ajouter un tableau `alternatives`. Chaque entrée hérite de la voix initiale et peut remplacer `modele`, `locuteur`, `debit` et `libelle`. Choisir des libellés différents. Exemple pour une autre interprétation avec le même modèle acoustique
+
+```json
+{"alternatives":[{"libelle":"Jeu plus retenu","debit":0.84}]}
+```
+
+```sh
+python "$A/distributions.py" "$T/scenario.json" "$T/variantes-01" --modeles "$M"
+```
+
+Le dossier produit contient `audio/N.js` au format de la collection et `distribution.json` pour préparer les rôles et les durées des bulles. Copier les entrées sonores au bon emplacement du nouveau livre, puis mapper les listes `d` et les choix de voix selon [le guide de la liseuse](liseuse.md). La durée est calculée sur le MP3 à débit constant. Vérifier la concaténation et la synchronisation finale dans le moteur. Les effets et ambiances restent à part. Les bulles qui imposent une `prise` conservent cet enregistrement unique, quel que soit le profil choisi.

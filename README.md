@@ -27,7 +27,9 @@ Les voix françaises ont été préparées avec Piper. Les préférences et la p
 
 ## Ajouter une œuvre
 
-Ouvre le dépôt dans Codex et appelle `$livre-en-bd`. Exemple de demande
+Ouvre le dépôt dans Codex et appelle `$livre-en-bd`. La [V2 du skill](.agents/skills/livre-en-bd/SKILL.md) inclut un [atelier de fabrication](.agents/skills/livre-en-bd/references/fabrication.md), un [scénario exemple](.agents/skills/livre-en-bd/assets/scenario.json) et des [contrôles de lecture](.agents/skills/livre-en-bd/references/verification.md).
+
+Exemple de demande
 
 > $livre-en-bd Adapte le roman de mon EPUB en BD sonore, prépare sa fiche et montre-moi le nouvel accueil avant publication.
 
