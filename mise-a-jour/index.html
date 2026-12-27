@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mise à jour du pack famille · Le Meilleur des mondes</title>
+<link rel="icon" href="../marque.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../pack-famille/pack.css">
+<style>
+h1{font-size:clamp(38px,4.6vw,57px)}
+#info{margin-top:0;font-size:16px}
+#go{margin-top:15px}
+#phase{color:#ffd69b;font-size:19px;display:block;margin-bottom:8px}
+section.ok #phase{color:#94eadb}
+details{margin-top:20px;border-top:1px solid var(--line);padding-top:16px}
+summary{cursor:pointer;color:var(--peach)}
+details p{font-size:16px;margin:12px 0}
+details a{color:#9af7df}
+code{font-size:14px;overflow-wrap:anywhere}
+</style>
+<script defer src="installer.js"></script>
+</head>
+<body>
+<header><a href="../index.html"><img src="../marque.svg" alt="">Le Meilleur des mondes</a><a href="../index.html" class="back">← <span>Lire en ligne</span></a></header>
+<main>
+<div class="books"><img src="../pack-famille/adulte.jpg" alt="Édition adulte"><img src="../pack-famille/enfant.jpg" alt="Édition enfant"></div>
+<article>
+<div class="over">ÉDITION IV &nbsp; / &nbsp; PACK FAMILLE</div>
+<h1>Changer de livre<br>en un clic<span>.</span></h1>
+<p>Passe d’une édition à l’autre sans calcul. Tes images, tes voix et tes marque-pages restent en place.</p>
+<section aria-label="Mise à jour locale">
+<div role="status" aria-live="polite"><strong id="phase">Mettre à jour le pack</strong>
+<p id="info">Ferme la BD. Sélectionne le dossier Pack-famille dans Téléchargements et autorise la modification. Les anciens fichiers seront sauvegardés dans ce dossier.</p></div>
+<button id="go">Choisir mon dossier Pack-famille</button>
+</section>
+<p class="instructions">Tout se passe sur ton appareil. Aucun fichier de ton ordinateur n’est envoyé au site.</p>
+<details id="manual">
+<summary>Safari ou mise à jour manuelle</summary>
+<p>Pour la mise à jour automatique, ouvre cette page dans Chrome ou Edge sur ton ordinateur.</p>
+<p>Tu peux aussi <a href="../Acces-direct.zip" download>télécharger le correctif de 37 Ko</a> et le décompresser dans un dossier séparé. Copie les fichiers du premier niveau à côté de <b>index.html</b> dans ton pack, puis ceux du sous-dossier <b>enfant</b> à l’intérieur de celui du pack. Remplace les fichiers du même nom. Conserve les deux dossiers et tout leur autre contenu.</p>
+<p>Rouvre <b>Adulte.html</b> pour vérifier le changement.</p>
+</details>
+</article>
+</main>
+<footer>Sur un ordinateur confié à un enfant, utilise <a href="../enfant/Enfant.zip" download>l’édition enfant seule</a>. Elle ne contient pas le livre adulte.</footer>
+</body></html>

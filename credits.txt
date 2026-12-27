@@ -1,0 +1,47 @@
+LE MEILLEUR DES MONDES
+Édition IV · 216 pages · 18 chapitres
+
+D’après Brave New World, roman d’Aldous Huxley paru en 1932.
+Adaptation libre en français. Préface, présentations, récitatifs, dialogues et
+pensées de la BD sonore V3. Les procédés médicaux du roman sont fictifs.
+Édition pour adultes. Le récit aborde la sexualité, la violence et le suicide.
+
+Dessins générés avec OpenAI pour ce projet, associés aux décors et aux scènes
+vectorielles du livre. Les portraits et certains plans reviennent au fil des
+chapitres. Composition avec Canvas et ReportLab. Bruitages réalisés avec Sound.
+Les styles sont des interprétations graphiques de cette adaptation.
+Londres 2540 transpose visuellement le récit dans un monde de haute technologie.
+Les références de l’analyse sont consultables en bas de la page dédiée.
+
+VOIX FRANÇAISES
+
+Les voix ont été préparées avec Piper en local. Les enregistrements initiaux
+de la V3 et les variantes précalculées sont inclus. Les 26 rôles utilisent
+des profils de voix dérivés de cinq timbres, avec des réglages de hauteur,
+de débit et d’acoustique. Les pensées ont une légère réverbération.
+
+Gilles · Lectures de Gilles G. Le Blanc pour LibriVox, CSS10 French · CC0
+https://www.kaggle.com/datasets/bryanpark/french-single-speaker-speech-dataset
+
+Piper
+https://github.com/OHF-Voice/piper1-gpl
+Modèles français et fiches des jeux de données
+https://huggingface.co/rhasspy/piper-voices/tree/main/fr/fr_FR
+
+SIWIS · SIWIS French Speech Synthesis Database · CC BY 4.0
+https://datashare.is.ed.ac.uk/handle/10283/2353
+https://creativecommons.org/licenses/by/4.0/
+
+UPMC · Jessica et Pierre · CC BY-SA 4.0
+https://github.com/marytts/upmc-jessica-data
+https://github.com/marytts/upmc-pierre-data
+https://creativecommons.org/licenses/by-sa/4.0/
+
+Tom · Tjiho · AGPLv3
+https://git.bksp.space/Tjiho/French-tts-model-piper
+
+Les modèles eux-mêmes ne sont pas inclus. Les fiches des modèles et les
+licences des polices figurent dans le dossier « licences ».
+
+TYPOGRAPHIE
+Bodoni Moda, Barlow, Barlow Condensed, IBM Plex Mono, Comic Neue, Bangers · SIL Open Font License 1.1

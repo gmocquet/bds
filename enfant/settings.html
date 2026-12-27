@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="fr" data-child>
+<head>
+<meta charset="utf-8">
+<script>
+;(() => {
+ const root = document.documentElement;
+ if (root.hasAttribute('data-solo')) return;
+ const kid = root.hasAttribute('data-child');
+ const direct = root.hasAttribute('data-adult');
+ const key = 'mondes4.public';
+ const fallback = key + '.onglet';
+ const childUrl = new URL('enfant/index.html', document.baseURI).href;
+ const adultUrl = new URL('../Adulte.html', document.baseURI).href;
+ let override = null;
+ function get(store, name) {
+   try { return window[store].getItem(name); } catch { return null; }
+ }
+ function clearFallback() {
+   override = null;
+   try { sessionStorage.removeItem(fallback); } catch {}
+ }
+ function remember(value) {
+   clearFallback();
+   override = value;
+   try {
+     localStorage.setItem(key, value);
+     if (get('localStorage',key) === value) return;
+   } catch {}
+   try { sessionStorage.setItem(fallback,value); } catch {}
+ }
+ const selected = () => override || get('sessionStorage',fallback) || get('localStorage',key);
+ // Une entrée explicite reste prioritaire si le navigateur isole les fichiers locaux.
+ if (kid || direct) remember(kid ? 'enfant' : 'adulte');
+ window.choixFamille = {key, selected, remember, clearFallback, childUrl, adultUrl};
+ if (!kid && !direct && selected() === 'enfant') {
+   root.style.visibility = 'hidden';
+   location.replace(childUrl);
+ }
+})();
+</script>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#090918">
+<title>Le Meilleur des mondes · Le cerf-volant rouge · Enfant</title>
+<link rel="icon" href="marque.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="studio.css">
+<link rel="stylesheet" href="family.css">
+<script defer src="album.js"></script>
+<script defer src="catalog.js"></script>
+<script defer src="cast.js"></script>
+<script defer src="geometrie.js"></script>
+<script defer src="compose.js"></script>
+<script defer src="../export-pdf.js"></script>
+<script defer src="liseuse.js"></script>
+
+<script defer src="analyse.js"></script>
+<script defer src="studio.js"></script>
+<script defer src="family.js?v=7"></script>
+</head>
+<body class="inStudio">
+<header>
+ <div class="readnav"><button id="home" title="Retour à l’accueil" aria-label="Retour à l’accueil">←</button><button id="settings" aria-label="Réglages" title="Composer ma version"><i data-icon="sound"></i> Réglages</button><button id="analyse" aria-label="Jeux de lecture">Jeux</button></div>
+ <button id="chapters" title="Sommaire" aria-label="Sommaire" aria-haspopup="dialog"><i data-icon="list"></i><span id="chapter">Styles</span><i data-icon="down"></i></button>
+ <nav aria-label="Affichage et son">
+  <button id="motion" aria-label="Traits de mouvement" title="Traits de mouvement (M)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.8"><path d="M3 7h12M1 12h10M4 17h7M20 3l-6 10h4l-3 8 8-11h-5z"/></svg></button>
+  <button id="star" title="Retenir cette combinaison" aria-label="Retenir cette combinaison"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 4Q5 3 6 3H18Q19 3 19 4V21L12 16L5 21Z"/></svg></button>
+  <button id="downloads" aria-label="Télécharger la BD" title="Télécharger la BD" aria-haspopup="dialog"><i data-icon="save"></i></button>
+  <button id="sound" title="Bruitages" aria-label="Bruitages" aria-pressed="true"><i data-icon="sound"></i></button>
+  <button id="layout" title="Changer le nombre de pages" aria-label="Changer le nombre de pages"><i data-icon="book"></i></button>
+  <button id="zoom" title="Agrandir la planche" aria-label="Agrandir la planche"><i data-icon="zoom"></i></button>
+  <span class="divider"></span>
+  <button id="full" title="Plein écran (F)" aria-label="Plein écran"><i data-icon="full"></i></button>
+ </nav>
+</header>
+<main id="stage" aria-label="Lecture de la bande dessinée">
+ <button class="edge" id="back" title="Page précédente (←)" aria-label="Page précédente"><i data-icon="left"></i></button>
+ <div id="book" role="group" aria-label="Pages ouvertes">
+  <div class="leaf" id="a"></div><div class="leaf" id="b"></div>
+  <canvas id="turn" hidden></canvas>
+ </div>
+ <button class="edge" id="forward" title="Page suivante (→)" aria-label="Page suivante"><i data-icon="right"></i></button>
+ <div role="status" id="toast" hidden></div>
+</main>
+<footer>
+ <div id="transport">
+  <div id="timeline">
+   <time id="elapsed">00:00</time>
+   <div id="rail"><div id="markers"></div><input type="range" id="seek" min="0" max="100" step="0.05" value="0" aria-label="Se déplacer dans la lecture"><output id="peek" hidden></output></div>
+   <time id="duration"></time>
+  </div>
+  <div id="panel">
+   <div id="who"><div class="equalizer" aria-hidden="true"><b></b><b></b><b></b><b></b><b></b><b></b><b></b></div>
+    <div><strong id="speaker">Narration</strong><button id="pages" aria-label="Aller à une page" title="Aller à une page"></button></div>
+   </div>
+   <div class="controls">
+    <button id="prev" title="Page précédente (←)" aria-label="Reculer d’une page ou double page"><i data-icon="prev"></i></button>
+    <button id="play" title="Lecture (Espace)" aria-label="Lecture" aria-keyshortcuts="Space"><i data-icon="play"></i></button>
+    <button id="next" title="Page suivante (→)" aria-label="Avancer d’une page ou double page"><i data-icon="next"></i></button>
+   </div>
+   <div id="tools">
+    <button id="captions" title="Texte de la case" aria-label="Texte de la case" aria-pressed="false"><i data-icon="text"></i></button>
+    <span class="divider"></span>
+    <div id="speed">
+     <button id="slow" aria-label="Ralentir" title="Ralentir"><i data-icon="minus"></i></button>
+     <button id="rate" title="Revenir à la vitesse normale" aria-label="Vitesse normale">1×</button>
+     <button id="fast" aria-label="Accélérer" title="Accélérer"><i data-icon="plus"></i></button>
+    </div>
+   </div>
+  </div>
+ </div>
+</footer>
+<aside id="caption" hidden></aside>
+<div hidden id="veil" role="status"><div>Préparation des planches…</div></div>
+<dialog id="contents" aria-labelledby="sommaire">
+ <div class="cap"><h2 id="sommaire">Sommaire</h2><button class="close" title="Fermer" aria-label="Fermer"><i data-icon="x"></i></button></div>
+ <div class="inner"><button id="toSettings">Réglages · Composer ma version</button><div id="indexlist"></div></div>
+</dialog>
+<dialog id="saveBook" aria-labelledby="dlTitle">
+ <div class="cap"><h2 id="dlTitle">Télécharger</h2><button class="close" aria-label="Fermer"><i data-icon="x"></i></button></div>
+ <div class="inner">
+  <a class="online format" href="Enfant.zip" download><i data-icon="save"></i><div>Le cerf-volant rouge · Enfant<small>ZIP pour ordinateur · 76 pages et voix · Édition enfant uniquement</small></div></a>
+  <a class="online format" id="pdfStyle" href="#pdf" role="button"><i data-icon="save"></i><div id="pdfTitle"></div></a>
+  <div id="pdfState" hidden role="status" aria-live="polite"></div>
+  <button id="saveSpread"><i data-icon="save"></i> Enregistrer cette double page en image</button>
+ </div>
+</dialog>
+<dialog id="go" aria-labelledby="goto">
+ <div class="cap"><h2 id="goto">Aller à une page</h2><button class="close" aria-label="Fermer"><i data-icon="x"></i></button></div>
+ <form><input type="number" min="1" required id="number" aria-label="Numéro de page" inputmode="numeric"><span id="of"></span><button type="submit">Ouvrir</button></form>
+</dialog>
+<dialog id="large" aria-label="Planche agrandie">
+ <div class="cap"><div class="controls"><button id="lp" aria-label="Page précédente"><i data-icon="left"></i></button><span id="pageZoom"></span><button id="ln" aria-label="Page suivante"><i data-icon="right"></i></button></div>
+ <div class="controls"><button id="smaller" aria-label="Réduire"><i data-icon="minus"></i></button><button id="larger" aria-label="Agrandir"><i data-icon="plus"></i></button>
+ <button id="unzoom" class="close" aria-label="Quitter le zoom"><i data-icon="x"></i></button></div></div>
+ <div id="zoomArea"><img id="detail" alt="Planche agrandie"></div>
+</dialog>
+<audio id="audio" preload="auto" playsinline></audio>
+<div id="studio">
+ <div class="topbar"><div class="barIn">
+  <button class="brand4" data-route="home"><svg viewBox="0 0 39 38" fill="none"><path d="M3 10v19l16 6 16-6V10L19 16z" stroke="currentColor" stroke-width="2.1"/><path d="M10 5 19 1l10 4-10 4zM8 16l8 3v10l-8-3z" fill="currentColor"/><path d="M19 16v18M24 20l6-3m-6 9 6-3" stroke="currentColor" stroke-width="2.2"/></svg><span>Le Meilleur des mondes</span><em>7+</em></button>
+  <div class="links"><button data-route="home">Accueil</button><button data-route="settings">Réglages</button><button data-route="analysis">Jeux<span> de lecture</span></button></div>
+  <div class="topact"><button id="expandBtn" title="Plein écran (F)" aria-label="Plein écran"><i data-icon="full"></i><span id="expand">Plein écran</span></button><button id="quitStudio" title="Retour au livre" hidden>×</button></div>
+ </div></div>
+ <div id="hub"></div>
+ <audio id="sample" preload="none"></audio>
+</div>
+<dialog id="versions" aria-label="Choisir la version"></dialog>
+<noscript>Active JavaScript pour ouvrir cette édition sonore.</noscript>
+</body></html>

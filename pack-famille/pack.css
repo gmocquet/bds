@@ -1,0 +1,41 @@
+@font-face{font-family:Bodoni;src:url(../Modern.ttf);font-display:swap}
+@font-face{font-family:Barlow;src:url(../Barlow-Medium.ttf);font-display:swap}
+:root{color-scheme:dark;--peach:#ffba8b;--text:#fff8ee;--muted:#c5c6db;--line:#fcf1ff2e;font:17px/1.45 Barlow,system-ui,sans-serif}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(ellipse at 29% 42%,#9f58853a,transparent 58%),linear-gradient(180deg,#0b0a1a86,#0b0a1aab 65%,#080918eb),url(../nuit.svg) center/cover fixed #0a0a18;color:var(--text);min-height:100vh}
+header,footer,main{max-width:1090px;width:92vw;margin:auto}
+header{height:78px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between}
+header a{display:flex;align-items:center;gap:12px;font:24px Bodoni,serif;text-decoration:none}
+header img{width:37px}.back{font:16px Barlow,sans-serif;color:var(--muted)}
+main{display:grid;grid-template-columns:45% 51%;gap:4%;align-items:center;margin:clamp(34px,6vh,86px) auto}
+.books{height:clamp(355px,40vw,464px);position:relative}
+.books img{position:absolute;height:86%;top:5%;left:5%;aspect-ratio:5/8;transform:rotate(-13deg);box-shadow:-5px 1px #e1ddb4,-9px 3px #452c4a,0 11px 22px #080718cc;border:1px solid #fff9}
+.books img+img{top:12%;left:37%;transform:rotate(9deg)}
+article{max-width:515px}
+h1{font:clamp(40px,5vw,67px)/1.07 Bodoni,Georgia,serif;letter-spacing:-.036em;margin:12px 0}
+h1 span{color:#ffa376}
+.over{font:12px monospace;letter-spacing:.11em;color:#ffca91}
+p{margin:0;color:#d0d1e1;font-size:18px}
+.editions{display:flex;flex-wrap:wrap;gap:9px;margin:18px 0 23px}
+.editions span{border-radius:24px;color:var(--peach);background:#ff935015;padding:6px 13px;font-size:14px;border:1px solid #ffbc922e}
+.editions span+span{color:#98e9d7;background:#7ff6db0d;border-color:#98e9d738}
+section{padding:21px 24px;background:#151526e8;border:1px solid #ffead138;border-radius:20px;box-shadow:0 12px 42px -10px #08061555}
+.numbers,.more{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.numbers strong{font-weight:500;font-size:19px}#pct{color:var(--peach);font:16px monospace}
+progress{display:block;appearance:none;width:100%;height:8px;overflow:hidden;border:0;border-radius:20px;margin:13px 0 8px;background:#38364c}
+progress::-webkit-progress-bar{background:#38364c}
+progress::-webkit-progress-value{background:linear-gradient(to right,#ffe0a6,#ff9267);border-radius:24px}
+progress::-moz-progress-bar{background:#ffae7a}
+#amount,#info,.more,footer{font-size:15px;color:var(--muted);font-variant-numeric:tabular-nums}
+#info{margin-top:13px}#go,#save{display:block;width:100%;background:linear-gradient(115deg,#ffd69b,#ff9064);border:0;border-radius:28px;padding:14px 12px;color:#26142a;font:18px Barlow,sans-serif;text-align:center;text-decoration:none;margin-top:18px}
+#save{background:#97eedb}
+button,a{color:inherit;cursor:pointer;font:inherit}
+#go:disabled{opacity:.55;cursor:progress}#go:hover,#save:hover{filter:brightness(1.09)}
+a{font:inherit;text-underline-offset:4px}a:hover,#clear:hover{color:#fff}
+header a:first-child{font:23px Bodoni,serif}
+[hidden]{display:none!important}
+.instructions{font-size:16px;margin:18px 0}
+.more{font-size:14px}#clear{padding:0;text-decoration:underline;text-underline-offset:4px;border:none;background:none}
+footer{padding:20px 10px 24px;border-top:1px solid var(--line);text-align:center}
+@media(max-width:980px){.books{height:41vw}.books img{left:4%}.books img+img{left:35%}main{grid-template-columns:42% 54%}}
+@media(max-width:740px){main{grid-template-columns:100%;gap:22px;max-width:485px;margin:24px auto}.books{height:157px;width:187px;margin:auto}.books img{left:9%}.books img+img{left:43%}.over,h1{text-align:center}.over{display:block;font-size:11px}p{font-size:16px}.editions{justify-content:center;margin:12px 0 18px}.editions span{font-size:13px;padding:6px 10px}section{padding:16px 18px}header{height:60px}header a:first-child{font-size:18px}header img{width:27px}.back span{display:none}.back{font-size:24px}.numbers strong{font-size:17px}}
