@@ -1,0 +1,44 @@
+name: Vérifier la bibliothèque
+on:
+  push:
+    branches: [apercu-bibliotheque, main]
+permissions:
+  contents: read
+jobs:
+  catalogue:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Tester le générateur du skill sur une copie de travail
+        shell: bash
+        run: |
+          set -euo pipefail
+          work="$RUNNER_TEMP/exemple"
+          mkdir -p "$work"
+          cp -r .agents "$work/"
+          cd "$work"
+          outil=.agents/skills/livre-en-bd/scripts/catalogue.py
+          python3 "$outil" init "L’Île mystérieuse"
+          test -s bds/l-ile-mysterieuse/fiche.json
+          if python3 "$outil" init "L’Île mystérieuse"; then exit 1; fi
+          if python3 "$outil" check; then exit 1; fi
+          python3 - <<'PY'
+          import json, pathlib
+          p = pathlib.Path('bds/l-ile-mysterieuse/fiche.json')
+          d = json.loads(p.read_text())
+          d.update(auteur="Jules Verne", annee=1875)
+          e = d["editions"][0]
+          e.update(pages=2, extraits=[1,2], resume="Essai", themes=["Île"], question="Pourquoi ?",
+                   angles=[dict(titre="La science",texte="Exemple",page=1)],sources=[dict(reference="Roman")])
+          for field in ("scene","couverture","accueil","lecture","apercu"):
+              (p.parent / e[field]).write_text("exemple")
+          p.write_text(json.dumps(d))
+          PY
+          python3 "$outil" build
+          python3 "$outil" check
+          node --check catalogue.js
+          echo " " >> catalogue.js
+          if python3 "$outil" check; then exit 1; fi
