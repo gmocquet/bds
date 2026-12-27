@@ -16,7 +16,7 @@ Exemple d’appel
 ## De la source au scénario
 
 1. Lire [les observations sur les albums](references/albums-produits.md) et [la direction littéraire](references/direction.md). S’appuyer sur ces références pour le niveau de finition et respecter les choix spécifiques au nouveau livre.
-2. Préparer un dossier privé par édition. Avec Python 3.11 depuis la racine, créer un index de travail et le scénario du moteur commun.
+2. Préparer un dossier privé par édition. L’initialisation et l’audit fonctionnent avec la bibliothèque standard. Pour un PDF, installer `pdftotext` de Poppler. Avant la composition des images et la synthèse, suivre [Préparer le poste](../bd/references/fabrication.md#préparer-le-poste). Avec Python 3.11 depuis la racine, créer un index de travail et le scénario du moteur commun.
 
 ```sh
 T="$HOME/Atelier-BD/mon-livre/adulte"
@@ -59,6 +59,6 @@ Créer un seul dossier par œuvre et une entrée par édition. Pour chaque prés
 ## Vérifier et livrer
 
 - Vérifier le diff Git, le catalogue généré, chaque image, les liens relatifs, la navigation clavier et les URL sous le préfixe du dépôt. Servir la racine avec `python3 -m http.server 3000` et tester sur téléphone et ordinateur. En cas de migration, maintenir les liens de lecture et les marque-pages existants.
-- Mesurer le rythme avec [bilan.py](scripts/bilan.py), contrôler les pages et les pistes automatiquement, puis vérifier un échantillon de voix et de combinaisons par chapitre. Tester à froid, en reprise, après un changement de public, en plein écran et hors ligne dans les packs décompressés.
+- Mesurer le rythme avec [bilan.py](scripts/bilan.py) ou [bilan_bd.py](../bd/scripts/bilan_bd.py) en l’absence des deux albums de référence, contrôler les pages et les pistes automatiquement, puis vérifier un échantillon de voix et de combinaisons par chapitre. Tester à froid, en reprise, après un changement de public, en plein écran et hors ligne dans les packs décompressés.
 - Comparer le poids du site construit et des médias aux limites actuelles de l’hébergeur. Pour GitHub Pages, anticiper la limite de 1 Go du site publié. Découper un ZIP ne réduit pas son poids total. Ne pas ajouter un second exemplaire de ressources déjà servies.
 - Publier selon les consignes de l’utilisateur. Pour une validation de l’accueil, montrer un rendu ordinateur et mobile sur une branche de travail et attendre l’accord avant de modifier l’accueil public. Vérifier ensuite le déploiement, le titre, une planche et une piste. Fournir les liens utiles et les limites encore ouvertes.

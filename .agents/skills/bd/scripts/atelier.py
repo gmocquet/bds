@@ -10,8 +10,7 @@ from tempfile import TemporaryDirectory
 import zipfile
 
 from bd_core import ID, list_of, require, string, private, write_new
-from planches import asset, contacts, render
-from sons import page_audio
+from bd_core import asset
 
 RESOURCES = Path(__file__).resolve().parents[1] / "assets"
 VOICE = {"narration", "pensée", "parole"}
@@ -140,6 +139,8 @@ def build(action, file, target, models=None, font=None, limit=None, strict=False
         stage = Path(tmp) / "sortie"
         stage.mkdir()
         if action != "audit":
+            from planches import contacts, render
+            from sons import page_audio
             font = Path(font).expanduser() if font else asset(folder, plan["police"])
             size = plan.get("taille_min",27)
             require(type(size) is int and 24 <= size <= 40, "plancher de lisibilité attendu entre 24 et 40")

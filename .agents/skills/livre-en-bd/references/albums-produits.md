@@ -7,7 +7,13 @@ Le lecteur visé aime la BD, écoute volontiers un livre et peut perdre le fil. 
 La base de comparaison est `bds/livres/le-meilleur-des-mondes/` et son sous-dossier `enfant/`. Les chiffres ci-dessous viennent des deux `album.js`. Pour comparer une nouvelle livraison, lancer depuis la racine du dépôt
 
 ```sh
-python3 .agents/skills/livre-en-bd/scripts/bilan.py "$T/collection-01/album/album.js" --rapport "$T/rythme-01.json"
+T="$HOME/Atelier-BD/mon-livre/adulte"
+bilan=.agents/skills/livre-en-bd/scripts/bilan.py
+base=bds/livres/le-meilleur-des-mondes
+if [ ! -f "$base/album.js" ] || [ ! -f "$base/enfant/album.js" ]; then
+  bilan=.agents/skills/bd/scripts/bilan_bd.py
+fi
+python3 "$bilan" "$T/livre-01/album/album.js" --rapport "$T/rythme-01.json"
 ```
 
 | Mesure observée | Le Meilleur des mondes | Le Cerf-volant rouge |

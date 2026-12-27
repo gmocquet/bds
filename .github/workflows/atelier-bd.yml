@@ -43,7 +43,8 @@ jobs:
           test -s fr_FR-siwis-medium.onnx.json
       - name: Tester les deux entrées vers le moteur commun
         run: |
-          python "$LIVRE/tests/source_livre.py"
+          python -S "$SKILL/scripts/atelier.py" init "$RUNNER_TEMP/exemple-bd/scenario.json"
+          python -S "$LIVRE/tests/source_livre.py"
           python "$SPORT/tests/niveaux.py"
           python "$LIVRE/scripts/catalogue.py" check
       - name: Tester la composition et l’édition sonore avec les vrais outils

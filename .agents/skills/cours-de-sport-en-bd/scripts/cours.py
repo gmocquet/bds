@@ -50,10 +50,19 @@ def template(snow=False, age=None):
 
 def check_group(course):
     if "parcours" not in course:
+        if course.get("discipline") == "snowboard":
+            ref = course.get("referentiel", {})
+            preset = snowboard()["referentiel"]
+            uses_esf = (ref.get("source") == preset["source"]
+                        or "esf" in str(ref.get("nom", "")).casefold().split()
+                        or course.get("slug", "").startswith("niveaux-esf-"))
+            require(not uses_esf, "Parcours ESF manquant. Reprendre init --snowboard avec l’âge à la date du cours.")
         return
     group = course["parcours"]
     groups = snowboard()["parcours"]
     require(course["discipline"] == "snowboard" and group in groups, "parcours snowboard inconnu")
+    expected = "jeunesse" if group == "enfants" else "adulte"
+    require(course.get("edition") == expected, "édition incohérente avec le parcours snowboard")
     allowed = {n["id"]: n["nom"] for n in groups[group]}
     for level in list_of(course, "niveaux"):
         require(level.get("id") in allowed and allowed[level["id"]] == level.get("nom"),
@@ -153,14 +162,13 @@ def prepare(course):
             reference=" · ".join(x for x in (citation,origin) if x)
             if nature=="pedagogie":
                 reference="Proposition pédagogique, distincte du référentiel"
-            code=f"N-{key}-A{j}"
-            step=card(code,name,"démonstration",labels[nature]+" — "+ex["competence"],
+            step=card(f"A-{j}-{key}",name,"démonstration",labels[nature]+" — "+ex["competence"],
                 [("Départ",ex["conditions"],ex["depart"]),
                  ("Geste",markers,ex["geste"]),
                  ("Arrivée","Conserver le point de vue et la latéralité de la case précédente",ex["arrivee"])],reference)
             overview["liens"].append(step)
             plan.setdefault("extrait",step)
-            review=card(code+"-retour",name,"exercice",ex["critere"],
+            review=card(f"R-{j}-{key}",name,"exercice",ex["critere"],
                  [("Correction","Montrer uniquement la correction. Erreur à reconnaître — "+ex["erreur"],ex["correction"]),
                   ("Bilan",markers,ex["critere"])],reference)
             summary=" · ".join([ex["conditions"],markers,ex["critere"]])
@@ -170,12 +178,15 @@ def prepare(course):
                                texte=summary,precision="Erreur courante et correction",objection=ex["erreur"]+" → "+ex["correction"],
                                page=step,liens=[review],source=reference))
             checklist.append(labels[nature]+" — "+ex["critere"])
-        finish=card("N-"+key+"-bilan",name,"bilan",level["objectif"],
+        finish=card("B-"+key,name,"bilan",level["objectif"],
                     [("Bilan","Faire apparaître la limite du niveau et le moment de s’arrêter",level["limites"])],
                     ref_level)
         topics.append(dict(rubrique=name,titre="Bilan du niveau",question="Qu’est-ce que je sais déjà faire ?",
                            texte=" • ".join(checklist)+(" · Pour la suite — "+level["suite"] if level.get("suite") else ""),
                            page=finish,liens=[start],source=ref_level))
+    images = [c["image"].casefold() for p in pages for c in p["cases"]]
+    require(len(set(images)) == len(images), "nom de dessin en double")
+    require(len({s["id"] for s in sections}) == len(sections), "repère de planche en double")
     return source, plan
 
 

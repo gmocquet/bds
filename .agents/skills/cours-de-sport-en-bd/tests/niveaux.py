@@ -82,6 +82,29 @@ class TestProgression(unittest.TestCase):
             subprocess.run(cmd + ["--age", "12"], stdin=subprocess.DEVNULL, check=True)
             self.assertEqual(json.loads(output.read_text(encoding="utf-8")), template(True, 8))
 
+    def test_parcours_esf_obligatoire(self):
+        data = template(True, 12)
+        data["edition"] = "adulte"
+        with self.assertRaisesRegex(ValueError, "édition incohérente"):
+            prepare(data)
+        del data["parcours"]
+        with self.assertRaisesRegex(ValueError, "Parcours ESF manquant"):
+            prepare(data)
+        generic = fixture()
+        generic["discipline"] = "snowboard"
+        generic["referentiel"]["nom"] = "ESF Méribel"
+        with self.assertRaisesRegex(ValueError, "Parcours ESF manquant"):
+            prepare(generic)
+
+    def test_identifiants_des_planches(self):
+        for suffix in ("bilan", "a1", "a1-retour"):
+            data = fixture()
+            data["niveaux"][1]["id"] = "a-" + suffix
+            source, plan = prepare(data)
+            self.assertEqual(len({s["id"] for s in source["sections"]}), len(plan["pages"]))
+            images = [c["image"].lower() for p in plan["pages"] for c in p["cases"]]
+            self.assertEqual(len(images), len(set(images)))
+
     def test_sources_et_doublons(self):
         data = fixture()
         data["niveaux"][1]["id"] = "a"

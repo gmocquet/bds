@@ -44,7 +44,17 @@ const root=process.env.ESSAI_COLLECTION
    await p.click('[data-tab="2"]')
    await p.click('[data-cut="11"]')
    await p.click('[data-tab="3"]')
-   for(const k of ['m','o','e'])await p.click('[data-param="'+k+'"][data-val="3"]')
+   const moodsReady=()=>p.waitForFunction(()=>{
+    const images=Array.from(document.querySelectorAll('.mood img'))
+    return images.length===3&&images.every(img=>img.complete&&img.naturalWidth>0)
+   })
+   await moodsReady()
+   for(const k of ['m','o','e']){
+    await p.click('[data-param="'+k+'"][data-val="3"]')
+    await moodsReady()
+    assert.equal(await p.locator('[data-param="'+k+'"][data-val="3"]').getAttribute('aria-pressed'),'true')
+   }
+   console.log(kind,'aperçus des gestes, objets et émotions chargés après chaque réglage')
    await p.click('[data-tab="4"]')
    if(kind==='adulte')await p.selectOption('[data-cast=M]','1')
    await p.click('[data-voice=M]')

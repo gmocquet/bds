@@ -4,17 +4,10 @@ import math
 from pathlib import Path
 from PIL import Image, ImageDraw, ImageFont, ImageOps
 
-from bd_core import require
+from bd_core import asset, require
 
 W, H = 1000, 1600
 INK = "#181821"
-
-
-def asset(base, path):
-    f = (base / path).resolve()
-    require(f.is_relative_to(base.resolve()) and f.is_file() and f.stat().st_size,
-            f"ressource manquante ou hors dossier {path}")
-    return f
 
 
 def rectangle(box, parent=(0, 0, W, H)):

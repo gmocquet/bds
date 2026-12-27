@@ -40,3 +40,10 @@ def write_new(path, obj):
     with path.open("x", encoding="utf-8") as f:
         json.dump(obj, f, ensure_ascii=False, indent=2)
         f.write("\n")
+
+
+def asset(base, path):
+    f = (base / path).resolve()
+    require(f.is_relative_to(base.resolve()) and f.is_file() and f.stat().st_size,
+            f"ressource manquante ou hors dossier {path}")
+    return f

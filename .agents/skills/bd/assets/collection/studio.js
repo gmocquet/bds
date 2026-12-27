@@ -115,7 +115,7 @@ function showTab(){
  }else if(tab===3){
   body=heading('Mouvement et émotions','Les trois effets se règlent séparément. Clique sur une intensité pour comparer.')
   for(const [key,caption,hint] of [['m','Gestes des personnages','Course, foulard, mains, mouvements de tête'],['o','Déplacement des objets','Trajectoires et vitesse des objets'],['e','Expressions et émotions','Regards, tension du visage, sueur et signes de surprise']]){
-   body+='<div class="mood">undefined<div><h3>'+caption+'</h3><p>'+hint+'</p>'+segmented(key,key==='e'?expr:levels,cfg[key])+'</div></div>'
+   body+='<div class="mood">'+thumbnail(BOOK.exemples[key],printParams())+'<div><h3>'+caption+'</h3><p>'+hint+'</p>'+segmented(key,key==='e'?expr:levels,cfg[key])+'</div></div>'
   }
  }else if(tab===4){
   body=heading('Voix et sons','Écoute une réplique avant de choisir. Voix françaises locales, répliques et pensées.')
