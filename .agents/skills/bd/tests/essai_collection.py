@@ -30,6 +30,8 @@ def sample(root, young):
             question="Qu’est-ce qui brille ?",choix=["Une lune","Une lampe","Une étoile"],reponse=1))
         plan["pages"][0]["cases"][0]["bulles"][0]["texte"]="Il fait nuit. Une lampe brille."
     else:
+        plan["rubrique"]="Niveaux"
+        plan["analyse"][0].update(rubrique="Observation", precision="Détail à vérifier", objection="Contrechamp")
         plan["roles"]["M"]["alternatives"]=[dict(libelle="Autre lecture",debit=.76)]
     for i,filename in enumerate(("rue.jpg","main.jpg","seuil.jpg")):
         for style in range(1,21):

@@ -77,22 +77,30 @@ jobs:
           node "$SKILL/scripts/epreuves.cjs" "$url" "$RUNNER_TEMP/adulte" 6 audio,integrale,decoder
           node "$SKILL/scripts/epreuves.cjs" "${url}enfant/" "$RUNNER_TEMP/jeunesse" 6 audio,integrale,decoder,jeunesse
       - name: Ouvrir les deux livres depuis le catalogue publié
-        if: github.ref == 'refs/heads/atelier-livre-en-bd-v2'
+        if: github.ref == 'refs/heads/refonte-skills-bd'
         run: |
           export NODE_PATH="$RUNNER_TEMP/qa/node_modules"
           node - <<'NODE'
           const {chromium}=require('playwright-core')
+          const assert=require('node:assert/strict')
           ;(async()=>{
             const browser=await chromium.launch({executablePath:'/usr/bin/google-chrome',args:['--no-sandbox','--autoplay-policy=no-user-gesture-required']})
             try {
               const page=await browser.newPage()
               page.setDefaultTimeout(45000)
+              const base='https://gmocquet.github.io/bds/'
+              const book='bds/livres/le-meilleur-des-mondes/'
               for(const id of ['jeunesse','adulte']){
-                await page.goto('https://gmocquet.github.io/bds/')
+                await page.goto(base)
                 await page.locator('article[data-id='+id+'] .read').click()
                 await page.waitForFunction(()=>document.querySelector('#book img')?.naturalWidth>0 && document.querySelector('#audio')?.currentTime>0)
-                console.log(id, 'planche et audio lus sur GitHub Pages')
+                assert(page.url().startsWith(base+book), page.url())
+                console.log(id, 'planche et audio lus sur GitHub Pages', page.url())
               }
+              await page.goto(base+'bds/le-meilleur-des-mondes/enfant/apercu.html?page=6#extrait')
+              await page.waitForURL(base+book+'enfant/apercu.html?page=6#extrait')
+              await page.waitForFunction(()=>document.querySelector('#sheet')?.naturalWidth>0)
+              console.log('Ancien lien de lecture, paramètres et aperçu vérifiés sur GitHub Pages')
             } finally {await browser.close()}
           })().catch(e=>{console.error(e);process.exitCode=1})
           NODE
