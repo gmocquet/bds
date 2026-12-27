@@ -85,7 +85,7 @@ def balloon(draw, cue, box, panel, font, min_size):
 
 
 def fingerprint(img):
-    pixels = list(img.convert("L").resize((9, 8)).getdata())
+    pixels = img.convert("L").resize((9, 8)).tobytes()
     return sum(int(pixels[i] > pixels[i+1]) << i for i in range(72) if i % 9 != 8)
 
 
