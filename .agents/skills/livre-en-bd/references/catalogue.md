@@ -10,6 +10,8 @@ Le générateur lit `bds/livres/*/fiche.json` dans l’ordre des dossiers et con
 - `titre`, `auteur` et `annee` désignent l’œuvre d’origine et la date de première publication. `horizon` indique l’année choisie pour la réflexion contemporaine.
 - `editions` contient une ou plusieurs entrées. Conserver un identifiant distinct par adaptation, même lorsque les fichiers sont regroupés.
 
+Pour préparer le glossaire et le résumé avant la première édition, compléter les métadonnées de l’œuvre et indiquer `"brouillon": true` avec `"editions": []`. Le catalogue vérifie les métadonnées et laisse le livre hors de l’accueil. Retirer `brouillon` au moment de renseigner la première édition. Ce statut ne rend aucun fichier privé.
+
 ## Une édition
 
 - `id`, `titre`, `public`, `pages`, `audio` et `couleur` indiquent l’identifiant, le titre de la BD, l’âge, le nombre réel de planches, la langue de narration et une teinte de fond au format #RRGGBB.
