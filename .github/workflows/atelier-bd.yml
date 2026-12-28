@@ -4,13 +4,17 @@ on:
     branches: [main]
     paths:
       - '.agents/skills/**'
-      - 'bds/livres/**'
+      - 'tools/bd-common/**'
+      - '.github/tests/autonomie.sh'
+      - 'bds/**'
       - '.github/workflows/atelier-bd.yml'
   push:
     branches: [main]
     paths:
       - '.agents/skills/**'
-      - 'bds/livres/**'
+      - 'tools/bd-common/**'
+      - '.github/tests/autonomie.sh'
+      - 'bds/**'
       - '.github/workflows/atelier-bd.yml'
 permissions:
   contents: read
@@ -18,10 +22,12 @@ jobs:
   recettes:
     runs-on: ubuntu-latest
     timeout-minutes: 12
+    strategy:
+      fail-fast: false
+      matrix:
+        skill: [livre-en-bd, cours-de-sport-en-bd]
     env:
-      SKILL: .agents/skills/bd
-      LIVRE: .agents/skills/livre-en-bd
-      SPORT: .agents/skills/cours-de-sport-en-bd
+      SKILL: .agents/skills/${{ matrix.skill }}
       PYTHONDONTWRITEBYTECODE: "1"
     steps:
       - uses: actions/checkout@v6
@@ -41,37 +47,19 @@ jobs:
           python -m piper.download_voices fr_FR-siwis-medium
           test -s fr_FR-siwis-medium.onnx
           test -s fr_FR-siwis-medium.onnx.json
-      - name: Tester les deux entrées vers le moteur commun
+      - name: Tester les utilitaires techniques
+        run: python -S -m unittest discover -s tools/bd-common -v
+      - name: Générer et lire les éditions du skill isolé
         run: |
-          python -S "$SKILL/scripts/atelier.py" init "$RUNNER_TEMP/exemple-bd/scenario.json"
-          python -S "$LIVRE/tests/source_livre.py"
-          python "$SPORT/tests/niveaux.py"
-          python "$LIVRE/scripts/catalogue.py" check
-      - name: Tester la composition et l’édition sonore avec les vrais outils
-        run: |
-          export MODELES_TEST="$RUNNER_TEMP"
-          export SORTIE_TEST="$RUNNER_TEMP/album"
-          node "$SKILL/tests/preferences.cjs"
-          python "$SKILL/tests/recette.py"
           npm install --prefix "$RUNNER_TEMP/qa" --no-audit --no-fund --ignore-scripts playwright-core@1.66.1
           export NODE_PATH="$RUNNER_TEMP/qa/node_modules"
-          node "$SKILL/tests/lecture.cjs"
-      - name: Tester le nouveau lecteur de collection dans deux ZIP décompressés
-        run: |
           export MODELES_TEST="$RUNNER_TEMP"
-          export ESSAI_COLLECTION="$RUNNER_TEMP/collection"
-          export NODE_PATH="$RUNNER_TEMP/qa/node_modules"
-          mkdir -p "$RUNNER_TEMP/isole/.agents/skills"
-          cp -R "$SKILL" "$RUNNER_TEMP/isole/.agents/skills/"
-          python "$RUNNER_TEMP/isole/.agents/skills/bd/tests/essai_collection.py"
-          python "$LIVRE/scripts/bilan.py" "$ESSAI_COLLECTION/seul-adulte/album.js" --rapport "$ESSAI_COLLECTION/rapport.json"
-          node --check "$ESSAI_COLLECTION/seul-adulte/interface.js"
-          node --check "$ESSAI_COLLECTION/seul-adulte/catalog.js"
-          node --check "$ESSAI_COLLECTION/seul-adulte/studio.js"
-          node --check "$ESSAI_COLLECTION/seul-adulte/compose.js"
-          node "$SKILL/tests/collection.cjs"
-      - name: Vérifier le budget, chaque planche, les pistes et les 20 thèmes des deux éditions
+          bash .github/tests/autonomie.sh "${{ matrix.skill }}"
+      - name: Contrôler le budget et les deux albums publiés
+        if: matrix.skill == 'livre-en-bd'
         run: |
+          python "$SKILL/scripts/catalogue.py" check
+          python "$SKILL/scripts/bilan.py"
           python "$SKILL/scripts/budget.py"
           export NODE_PATH="$RUNNER_TEMP/qa/node_modules"
           python -m http.server 8765 --bind 127.0.0.1 > "$RUNNER_TEMP/http.log" 2>&1 &

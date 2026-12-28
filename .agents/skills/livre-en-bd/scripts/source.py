@@ -9,11 +9,6 @@ from urllib.parse import unquote, urlsplit
 from xml.etree import ElementTree as ET
 from zipfile import ZipFile, BadZipFile
 
-from pathlib import Path
-
-from moteur_livre import charger_moteur
-
-charger_moteur()
 from bd_core import private, require, write_new
 
 

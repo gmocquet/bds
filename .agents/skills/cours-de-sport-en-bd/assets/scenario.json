@@ -1,0 +1,203 @@
+{
+  "id": "sport-essai-adulte",
+  "titre": "Le repère",
+  "public": "Adulte",
+  "progression": "sport.essai.repere.adulte.place",
+  "style": "Aplats de bleu et de jaune",
+  "decoupage": "Plan large et deux vues de détail",
+  "source": "source.json",
+  "police": "police.ttf",
+  "taille_min": 27,
+  "credits": "Exemple original à remplacer. Ajouter les auteurs, crédits et licences du projet.",
+  "roles": {
+    "Z": {
+      "nom": "Narration",
+      "modele": "fr_FR-siwis-medium.onnx",
+      "portrait": "Voix hors champ",
+      "voix": "Grave et posée",
+      "debit": 0.94
+    },
+    "G": {
+      "nom": "Guide",
+      "modele": "fr_FR-siwis-medium.onnx",
+      "portrait": "Veste jaune",
+      "voix": "Calme et précise",
+      "debit": 1.05
+    }
+  },
+  "pages": [
+    {
+      "section": "S001",
+      "chapitre": "Observation",
+      "traitement": "objectif",
+      "note": "Identifier un repère sur le parcours.",
+      "cases": [
+        {
+          "image": "vue.jpg",
+          "cadre": [
+            10,
+            10,
+            980,
+            1580
+          ],
+          "personnes": [
+            "G"
+          ],
+          "plan": "Plan large sur le parcours et le repère jaune.",
+          "jeu": "Montrer le parcours du doigt.",
+          "bulles": [
+            {
+              "type": "narration",
+              "role": "Z",
+              "texte": "Repère le premier carré jaune.",
+              "direction": "Posément.",
+              "zone": [
+                50,
+                50,
+                710,
+                190
+              ],
+              "pause": 0.5
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "section": "S001",
+      "chapitre": "Observation",
+      "traitement": "démonstration",
+      "note": "Montrer le changement de position du repère.",
+      "cases": [
+        {
+          "image": "depart.jpg",
+          "cadre": [
+            10,
+            10,
+            980,
+            775
+          ],
+          "personnes": [
+            "G"
+          ],
+          "plan": "Le repère au bord gauche du cadre.",
+          "jeu": "Chercher le repère du regard.",
+          "traits": [
+            [
+              680,
+              504,
+              740,
+              490
+            ],
+            [
+              677,
+              518,
+              752,
+              499
+            ]
+          ],
+          "bulles": [
+            {
+              "type": "pensée",
+              "role": "G",
+              "texte": "Où est-il passé ?",
+              "direction": "Avec surprise.",
+              "zone": [
+                58,
+                66,
+                566,
+                156
+              ],
+              "pointe": [
+                625,
+                340
+              ],
+              "pause": 0.4
+            }
+          ],
+          "objets": [
+            [
+              100,
+              540,
+              151,
+              572
+            ],
+            [
+              110,
+              580,
+              139,
+              590
+            ]
+          ]
+        },
+        {
+          "image": "arrivee.jpg",
+          "cadre": [
+            10,
+            800,
+            980,
+            790
+          ],
+          "personnes": [
+            "G"
+          ],
+          "plan": "Le repère à droite du cadre.",
+          "jeu": "Montrer le repère.",
+          "bulles": [
+            {
+              "type": "parole",
+              "role": "G",
+              "texte": "Le voilà !",
+              "direction": "Avec entrain.",
+              "zone": [
+                563,
+                890,
+                353,
+                163
+              ],
+              "pointe": [
+                520,
+                1170
+              ],
+              "debit": 0.96
+            },
+            {
+              "type": "silence",
+              "pause": 1
+            }
+          ],
+          "signes": [
+            [
+              498,
+              1098,
+              "sueur"
+            ],
+            [
+              521,
+              1012,
+              "?"
+            ]
+          ]
+        }
+      ]
+    }
+  ],
+  "analyse": [
+    {
+      "titre": "Le repère",
+      "texte": "Cherche le carré jaune sur les deux vues.",
+      "page": 2,
+      "source": "Démonstration fictive",
+      "rubrique": "Observation",
+      "liens": [
+        1
+      ]
+    }
+  ],
+  "edition": "adulte",
+  "auteur": "Exemple de l’atelier",
+  "resume": "Le guide montre comment observer un repère.",
+  "extrait": 1,
+  "discipline": "essai",
+  "rubrique": "Niveaux"
+}

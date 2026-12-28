@@ -1,0 +1,400 @@
+{
+  "schema": 2,
+  "collection": "BDS",
+  "langue": "fr-FR",
+  "adulte": {
+    "s": 13,
+    "l": 13,
+    "m": 2,
+    "o": 2,
+    "e": 2
+  },
+  "jeunesse": {
+    "s": 7,
+    "l": 7,
+    "m": 2,
+    "o": 2,
+    "e": 2
+  },
+  "lecture": {
+    "vitesse": 1,
+    "bruitages": true,
+    "volumeEffets": 0.66,
+    "volumeVoix": 1,
+    "auto": true
+  },
+  "mouvement": [
+    "Sans traits",
+    "Discrets",
+    "Marqués",
+    "Très vifs"
+  ],
+  "emotions": [
+    "Retenues",
+    "Naturelles",
+    "Expressives",
+    "Intenses"
+  ],
+  "themes": [
+    {
+      "id": 1,
+      "dessin": "Gouache",
+      "decoupage": "Le travelling",
+      "palette": [
+        "#192e33",
+        "#f8e9cd",
+        "#bd5833",
+        "#d8a56c",
+        "#375d60"
+      ],
+      "reglages": {
+        "m": 1,
+        "o": 1,
+        "e": 1,
+        "z": 0
+      }
+    },
+    {
+      "id": 2,
+      "dessin": "Gravure",
+      "decoupage": "La cassure",
+      "palette": [
+        "#131312",
+        "#fffaf0",
+        "#cc3026",
+        "#d68566",
+        "#474240"
+      ],
+      "reglages": {
+        "m": 2,
+        "o": 2,
+        "e": 2,
+        "z": 1
+      }
+    },
+    {
+      "id": 3,
+      "dessin": "Aquarelle",
+      "decoupage": "Les silences",
+      "palette": [
+        "#253845",
+        "#f7f2e9",
+        "#a75950",
+        "#dfa994",
+        "#96b1c9"
+      ],
+      "reglages": {
+        "m": 1,
+        "o": 1,
+        "e": 0,
+        "z": 2
+      }
+    },
+    {
+      "id": 4,
+      "dessin": "Art déco",
+      "decoupage": "Les portiques",
+      "palette": [
+        "#112e2c",
+        "#fff0cc",
+        "#b74227",
+        "#d7a84c",
+        "#287962"
+      ],
+      "reglages": {
+        "m": 1,
+        "o": 2,
+        "e": 1,
+        "z": 3
+      }
+    },
+    {
+      "id": 5,
+      "dessin": "Manga",
+      "decoupage": "Le battement",
+      "palette": [
+        "#121213",
+        "#faf9f5",
+        "#48484c",
+        "#a6a6a6",
+        "#626262"
+      ],
+      "reglages": {
+        "m": 3,
+        "o": 3,
+        "e": 3,
+        "z": 0
+      }
+    },
+    {
+      "id": 6,
+      "dessin": "Peinture à l’huile",
+      "decoupage": "Le clair-obscur",
+      "palette": [
+        "#201510",
+        "#f8e4c2",
+        "#9c4729",
+        "#d5a35b",
+        "#755036"
+      ],
+      "reglages": {
+        "m": 1,
+        "o": 1,
+        "e": 2,
+        "z": 1
+      }
+    },
+    {
+      "id": 7,
+      "dessin": "Ligne claire",
+      "decoupage": "Les rebonds",
+      "palette": [
+        "#20323a",
+        "#fff6db",
+        "#bc3622",
+        "#e3b649",
+        "#73b2cc"
+      ],
+      "reglages": {
+        "m": 3,
+        "o": 2,
+        "e": 2,
+        "z": 0
+      }
+    },
+    {
+      "id": 8,
+      "dessin": "Fusain",
+      "decoupage": "Dans l’œil",
+      "palette": [
+        "#1d2434",
+        "#eae2d2",
+        "#2548a5",
+        "#b4a893",
+        "#577dc1"
+      ],
+      "reglages": {
+        "m": 2,
+        "o": 2,
+        "e": 2,
+        "z": 2
+      }
+    },
+    {
+      "id": 9,
+      "dessin": "Photomontage",
+      "decoupage": "Le montage",
+      "palette": [
+        "#29251d",
+        "#f3e3bd",
+        "#c2391d",
+        "#e6a51a",
+        "#79684a"
+      ],
+      "reglages": {
+        "m": 1,
+        "o": 1,
+        "e": 1,
+        "z": 3
+      }
+    },
+    {
+      "id": 10,
+      "dessin": "Pop art",
+      "decoupage": "L’onde de choc",
+      "palette": [
+        "#271834",
+        "#fff0c8",
+        "#ca3540",
+        "#ffbb29",
+        "#158f90"
+      ],
+      "reglages": {
+        "m": 3,
+        "o": 3,
+        "e": 3,
+        "z": 2
+      }
+    },
+    {
+      "id": 11,
+      "dessin": "Aventure franco-belge",
+      "decoupage": "La cavalcade",
+      "palette": [
+        "#332119",
+        "#fff3d4",
+        "#d04224",
+        "#ffbd3c",
+        "#4d9cc3"
+      ],
+      "reglages": {
+        "m": 3,
+        "o": 3,
+        "e": 3,
+        "z": 0
+      }
+    },
+    {
+      "id": 12,
+      "dessin": "Comics américains",
+      "decoupage": "L’éclat",
+      "palette": [
+        "#0c1230",
+        "#fff0dc",
+        "#e72832",
+        "#f5b429",
+        "#2450b2"
+      ],
+      "reglages": {
+        "m": 3,
+        "o": 3,
+        "e": 3,
+        "z": 1
+      }
+    },
+    {
+      "id": 13,
+      "dessin": "Cyberpunk analogique",
+      "decoupage": "Le spectre",
+      "palette": [
+        "#160f31",
+        "#fbe8ee",
+        "#fa318c",
+        "#ffc276",
+        "#26d7d6"
+      ],
+      "reglages": {
+        "m": 2,
+        "o": 2,
+        "e": 2,
+        "z": 0
+      }
+    },
+    {
+      "id": 14,
+      "dessin": "Cyberpunk futuriste",
+      "decoupage": "Le réseau",
+      "palette": [
+        "#071724",
+        "#defaed",
+        "#fb4389",
+        "#9cff40",
+        "#12c5ca"
+      ],
+      "reglages": {
+        "m": 2,
+        "o": 3,
+        "e": 3,
+        "z": 2
+      }
+    },
+    {
+      "id": 15,
+      "dessin": "Encre urbaine",
+      "decoupage": "Le dossier",
+      "palette": [
+        "#0b1013",
+        "#eadcc3",
+        "#d3452f",
+        "#dda159",
+        "#476b68"
+      ],
+      "reglages": {
+        "m": 1,
+        "o": 1,
+        "e": 1,
+        "z": 1
+      }
+    },
+    {
+      "id": 16,
+      "dessin": "Terre de Sienne",
+      "decoupage": "L’horizon",
+      "palette": [
+        "#291911",
+        "#f7e4c4",
+        "#ba4324",
+        "#dfa040",
+        "#965536"
+      ],
+      "reglages": {
+        "m": 2,
+        "o": 1,
+        "e": 2,
+        "z": 3
+      }
+    },
+    {
+      "id": 17,
+      "dessin": "Art nouveau",
+      "decoupage": "Les médaillons",
+      "palette": [
+        "#173832",
+        "#fff5d8",
+        "#be5c59",
+        "#d3a857",
+        "#578f76"
+      ],
+      "reglages": {
+        "m": 1,
+        "o": 1,
+        "e": 1,
+        "z": 0
+      }
+    },
+    {
+      "id": 18,
+      "dessin": "Cinéma des années 70",
+      "decoupage": "La pellicule",
+      "palette": [
+        "#211928",
+        "#fff0ce",
+        "#d0522e",
+        "#f7b348",
+        "#397575"
+      ],
+      "reglages": {
+        "m": 2,
+        "o": 2,
+        "e": 2,
+        "z": 2
+      }
+    },
+    {
+      "id": 19,
+      "dessin": "Estampe",
+      "decoupage": "Le paravent",
+      "palette": [
+        "#152a47",
+        "#fbefd1",
+        "#c23e25",
+        "#eb9743",
+        "#43769a"
+      ],
+      "reglages": {
+        "m": 1,
+        "o": 2,
+        "e": 1,
+        "z": 3
+      }
+    },
+    {
+      "id": 20,
+      "dessin": "Vitrail",
+      "decoupage": "Les facettes",
+      "palette": [
+        "#140e24",
+        "#fff2df",
+        "#d6264c",
+        "#ffa91c",
+        "#385dc5"
+      ],
+      "reglages": {
+        "m": 2,
+        "o": 3,
+        "e": 3,
+        "z": 0
+      }
+    }
+  ]
+}

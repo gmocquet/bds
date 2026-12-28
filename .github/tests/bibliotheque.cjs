@@ -23,7 +23,7 @@ for (const [old, target] of [
  assert.equal(dest,target?'/bds/bds/livres/le-meilleur-des-mondes/'+target+'?page=42#lecture':null)
 }
 async function run(){
- const browser = await chromium.launch({executablePath: '/usr/bin/google-chrome',args:['--no-sandbox','--autoplay-policy=no-user-gesture-required']})
+ const browser = await chromium.launch({executablePath: process.env.CHROME || '/usr/bin/google-chrome',args:['--no-sandbox','--autoplay-policy=no-user-gesture-required']})
  const errors = []
  const page = await browser.newPage({locale:'fr-FR',viewport:{width:1440,height:940}})
  page.setDefaultTimeout(18000)

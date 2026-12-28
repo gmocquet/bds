@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="fr">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BD sonore</title>
+<link rel="stylesheet" href="lecteur.css">
+<header><button id="options" aria-label="Sommaire, niveaux et crédits">☰</button><h1></h1><button id="plein">Plein écran</button></header>
+<main id="cours" aria-label="Planches"></main>
+<footer>
+<button id="avant" aria-label="Page précédente">←</button>
+<button id="jouer">Lire</button>
+<button id="apres" aria-label="Page suivante">→</button>
+<output></output>
+<button id="moins" aria-label="Ralentir">−</button><span id="vitesse"></span><button id="plus" aria-label="Accélérer">+</button>
+</footer>
+<audio preload="auto"></audio>
+<dialog aria-label="Sommaire et niveaux"><form method="dialog"><button>Fermer</button></form><section></section></dialog>
+<script src="donnees.js"></script>
+<script src="lecteur.js"></script>
+</html>

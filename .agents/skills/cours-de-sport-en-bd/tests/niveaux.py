@@ -202,6 +202,19 @@ class TestProgression(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "Parcours ESF manquant"):
             prepare(generic)
 
+    def test_progression_par_discipline_cours_et_edition(self):
+        keys = set()
+        for discipline, slug, edition in (
+                ("essai", "a-b", "adulte"), ("essai", "a-b", "jeunesse"),
+                ("autre", "a-b", "adulte"), ("essai", "b", "adulte"),
+                ("essai-a", "b", "adulte")):
+            data = fixture()
+            data.update(discipline=discipline, slug=slug, edition=edition)
+            _, plan = prepare(data)
+            self.assertTrue(plan["progression"].startswith("sport."))
+            self.assertNotIn(plan["progression"], keys)
+            keys.add(plan["progression"])
+
     def test_identifiants_des_planches(self):
         for suffix in ("bilan", "a1", "a1-retour"):
             data = fixture()
@@ -229,7 +242,15 @@ class TestProgression(unittest.TestCase):
         _, plan = prepare(data)
         self.assertIn("Proposition pédagogique", plan["analyse"][1]["source"])
 
-    def test_scenario_vers_moteur(self):
+    def test_paratexte_et_niveau_homonymes(self):
+        data = fixture()
+        data["niveaux"][0]["nom"] = "Avant de commencer"
+        _, plan = prepare(data)
+        chapters = chapter_list(plan)
+        self.assertEqual([ch["number"] for ch in chapters], [0, 0, 1, 2])
+        self.assertEqual([ch["start"] for ch in chapters], [1, 2, 3, 7])
+
+    def test_scenario_vers_atelier(self):
         with tempfile.TemporaryDirectory() as work:
             folder = Path(work)
             src, target = folder / "essai.json", folder / "atelier"

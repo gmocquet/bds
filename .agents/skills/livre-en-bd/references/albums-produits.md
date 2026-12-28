@@ -1,19 +1,14 @@
-# Lire les deux éditions de référence avant de concevoir la suivante
+# Repères tirés des deux éditions de référence
 
 Le lecteur visé aime la BD, écoute volontiers un livre et peut perdre le fil. L’album doit l’aider à comprendre ce qui se passe en voyant une décision, un geste ou une conséquence. Vérifier ce point même quand les contrôles techniques sont au vert.
 
 ## Ce que montrent les albums du dépôt
 
-La base de comparaison est `bds/livres/le-meilleur-des-mondes/` et son sous-dossier `enfant/`. Les chiffres ci-dessous viennent des deux `album.js`. Pour comparer une nouvelle livraison, lancer depuis la racine du dépôt
+La base de comparaison est `bds/livres/le-meilleur-des-mondes/` et son sous-dossier `enfant/`. Les chiffres ci-dessous viennent des deux `album.js`. Sans ces deux fichiers, `bilan.py` mesure uniquement le candidat fourni. Pour examiner une nouvelle livraison, lancer depuis la racine du dépôt
 
 ```sh
 T="$HOME/Atelier-BD/mon-livre/adulte"
-bilan=.agents/skills/livre-en-bd/scripts/bilan.py
-base=bds/livres/le-meilleur-des-mondes
-if [ ! -f "$base/album.js" ] || [ ! -f "$base/enfant/album.js" ]; then
-  bilan=.agents/skills/bd/scripts/bilan_bd.py
-fi
-python3 "$bilan" "$T/livre-01/album/album.js" --rapport "$T/rythme-01.json"
+python3 .agents/skills/livre-en-bd/scripts/bilan.py "$T/livre-01/album/album.js" --rapport "$T/rythme-01.json"
 ```
 
 | Mesure observée | Le Meilleur des mondes | Le Cerf-volant rouge |

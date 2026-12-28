@@ -2,15 +2,11 @@
 """Construire le catalogue statique depuis bds/livres/*/fiche.json. Python 3.10+."""
 import argparse
 import json
-from pathlib import Path
 import re
 import sys
 import unicodedata
 from urllib.parse import urlsplit
 
-from moteur_livre import charger_moteur
-
-charger_moteur()
 from bd_core import ROOT, ID, list_of, require, string, write_json
 
 

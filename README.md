@@ -34,19 +34,25 @@ Les voix françaises ont été préparées avec Piper. Les préférences et la p
 | + et − | Vitesse de la narration |
 | Clic sur une case | Réécouter une réplique ou une pensée |
 
-## Trois skills pour créer une BD
+## Deux skills pour créer une BD
 
-Dans Codex, choisir le point d’entrée adapté au projet.
+- [`$livre-en-bd`](.agents/skills/livre-en-bd/SKILL.md) conserve les commandes de la V2 pour adapter une œuvre, relier chaque chapitre à sa source, produire les éditions adulte et jeunesse, préparer le pack famille et mettre à jour le catalogue.
+- [`$cours-de-sport-en-bd`](.agents/skills/cours-de-sport-en-bd/SKILL.md) transforme un référentiel en cours illustré et sonore. Chaque cours traite une seule discipline. Le premier exemple documenté est *Lizy raconte Goomie Rider*, en snowboard. Pour un enfant, demander l’âge révolu au moment du cours. Le projet retient le parcours enfants avant 13 ans et le parcours adultes dès 13 ans. Un adulte peut choisir directement son parcours. Aucun cours n’est publié.
 
-- [`$bd`](.agents/skills/bd/SKILL.md) réalise les planches, les bulles, le studio graphique, les voix Piper, la liseuse et les exports à partir d’un scénario.
-- [`$livre-en-bd`](.agents/skills/livre-en-bd/SKILL.md) prépare l’adaptation, ses repères littéraires et sa fiche de bibliothèque.
-- [`$cours-de-sport-en-bd`](.agents/skills/cours-de-sport-en-bd/SKILL.md) structure les attentes de chaque niveau, les gestes observables et les corrections. Le modèle snowboard demande l’âge avant de proposer les intitulés du parcours enfants ou adultes. Aucun cours n’est publié.
+Pour une installation minimale, copier le dossier du skill choisi sous `.agents/skills/` et [`tools/bd-common/`](tools/bd-common/) au même emplacement relatif dans le projet cible. Chaque skill fournit ses scripts, ses ressources, ses références, ses dépendances et ses tests. La génération fonctionne sans les albums publiés. Les guides de fabrication décrivent la préparation des [livres](.agents/skills/livre-en-bd/references/fabrication.md) et des [cours](.agents/skills/cours-de-sport-en-bd/references/fabrication.md).
 
-Les deux spécialités utilisent [le même scénario](.agents/skills/bd/assets/scenario.json), [le même atelier](.agents/skills/bd/references/fabrication.md) et [la même liseuse configurable](.agents/skills/bd/references/collection.md). Pour une installation ailleurs, copier le moteur `bd` et la spécialité souhaitée côte à côte dans `.agents/skills/`. Les albums de référence restent utiles pour comparer le rythme des adaptations.
+Chaque produit fait évoluer ses scénarios, planches, bulles, effets, interactions, réglages, liseuse et exports dans son propre dossier. Les copies sont volontaires. Après plusieurs albums et niveaux, réexaminer les modifications qui ont dû être apportées aux deux produits. Aujourd’hui, seuls les contrôles techniques, les fichiers, la synthèse Piper et le traitement audio sont communs.
+
+[La recette d’autonomie](.github/tests/autonomie.sh) installe le skill choisi et les utilitaires dans un projet vide, puis génère et lit les éditions d’essai. Avec les dépendances, la voix et les variables décrites dans les guides de vérification du [livre](.agents/skills/livre-en-bd/references/verification.md) ou du [cours](.agents/skills/cours-de-sport-en-bd/references/verification.md), lancer depuis la racine la commande correspondant au produit préparé.
+
+```sh
+bash .github/tests/autonomie.sh livre-en-bd
+bash .github/tests/autonomie.sh cours-de-sport-en-bd
+```
 
 ## Ajouter une œuvre
 
-Consulter [les repères tirés des albums produits](.agents/skills/livre-en-bd/references/albums-produits.md) et [les contrôles de lecture](.agents/skills/bd/references/verification.md).
+Consulter [les repères tirés des albums produits](.agents/skills/livre-en-bd/references/albums-produits.md) et [les contrôles de lecture](.agents/skills/livre-en-bd/references/verification.md).
 
 Exemple de demande
 

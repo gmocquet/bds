@@ -9,8 +9,8 @@ on:
       - 'index.html'
       - '404.html'
       - '.agents/skills/livre-en-bd/scripts/catalogue.py'
-      - '.agents/skills/livre-en-bd/scripts/moteur_livre.py'
-      - '.agents/skills/bd/scripts/bd_core.py'
+      - '.agents/skills/livre-en-bd/scripts/bd_core.py'
+      - 'tools/bd-common/**'
       - '.github/tests/bibliotheque.cjs'
       - '.github/workflows/bibliotheque.yml'
   push:
@@ -30,8 +30,9 @@ jobs:
         run: |
           set -euo pipefail
           work="$RUNNER_TEMP/exemple"
-          mkdir -p "$work"
-          cp -r .agents "$work/"
+          mkdir -p "$work/.agents/skills" "$work/tools"
+          cp -R .agents/skills/livre-en-bd "$work/.agents/skills/"
+          cp -R tools/bd-common "$work/tools/"
           cd "$work"
           outil=.agents/skills/livre-en-bd/scripts/catalogue.py
           python3 "$outil" init "L’Île mystérieuse"

@@ -1,20 +1,17 @@
 #!/usr/bin/env python3
-"""Transformer une progression sportive documentée en scénario éditable pour le skill bd."""
+"""Transformer une progression sportive documentée en scénario de cours illustré."""
 import argparse
 from copy import deepcopy
 import json
 from pathlib import Path
 import re
-import sys
 import unicodedata
 from urllib.parse import unquote
 import tempfile
 
-BASE = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(BASE.parent / "bd" / "scripts"))
 from bd_core import ROOT, ID, list_of, private, require, string, write_new
 
-
+BASE = Path(__file__).resolve().parents[1]
 AGE_ADULTES = 13  # Règle de ce projet, distincte des critères techniques de l’école.
 QUESTION = "Quel âge aura la personne au moment du cours de snowboard, en années révolues ?"
 
@@ -106,7 +103,7 @@ def check_group(course):
             uses_esf = (ref.get("source") == preset["source"]
                         or "esf" in str(ref.get("nom", "")).casefold().split()
                         or str(course.get("slug", "")).startswith("niveaux-esf-"))
-            require(not uses_esf, "Parcours ESF manquant. Reprendre init --snowboard avec l’âge à la date du cours.")
+            require(not uses_esf, "Parcours ESF manquant. Reprendre init --snowboard avec l’âge à la date du cours ou --parcours adultes.")
         return
     group = course["parcours"]
     groups = snowboard()["parcours"]
@@ -140,6 +137,8 @@ def prepare(course):
     edition = string(course, "edition")
     require(edition in ("adulte","jeunesse"),"édition inconnue")
     uid = f"sport-{course['discipline']}-{course['slug']}-{edition}"
+    # Le point sépare sans ambiguïté les identifiants qui contiennent des tirets.
+    progression = f"sport.{course['discipline']}.{course['slug']}.{edition}.place"
     roles = course.get("roles")
     require(isinstance(roles, dict), "rôles manquants — définir la narration Z et le guide G")
     for code in ("Z","G"):
@@ -158,7 +157,7 @@ def prepare(course):
     sections, pages, topics = [], [], []
     source = {"discipline":course["discipline"], "sections":sections, "traitements":["paratexte","objectif","démonstration","exercice","bilan"]}
     plan = {key:course[key] for key in ("discipline","titre","auteur","public","style","decoupage","edition","credits","roles")}
-    plan.update(id=uid,progression=uid+".place",source="source.json",police="police.ttf",
+    plan.update(id=uid,progression=progression,source="source.json",police="police.ttf",
                 rubrique="Niveaux",resume=course["objectif"],pages=pages,analyse=topics)
     plan["credits"]+="\n"+citation
     if "parcours" in course:
