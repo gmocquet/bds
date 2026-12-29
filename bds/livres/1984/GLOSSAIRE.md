@@ -2,11 +2,11 @@
 
 **George Orwell · 1949 · BD interactive et sonore en préparation**
 
-[Lire le résumé](RESUME.md#en-bref) · [Retrouver un chapitre](#les-chapitres) · [Consulter le lexique](#lexique) · [Suivre un motif](#motifs) · [Préparer une case](#les-planches)
+[Table des matières](TABLE_DES_MATIERES.md) · [Lire le résumé](RESUME.md#en-bref) · [Retrouver un chapitre](#les-chapitres) · [Consulter le lexique](#lexique) · [Suivre un motif](#motifs) · [Générer la BD](GLOSSAIRE_GENERATION.md)
 
 Ce guide sert à retrouver une scène, à comprendre ce que les personnages savent à cet instant et à préparer sa mise en images et en voix. Il accompagne le [résumé chapitre par chapitre](RESUME.md) et **révèle la fin**. Pour présenter le projet à un nouveau lecteur, reprendre uniquement [l’accroche](RESUME.md).
 
-Le dossier `bds/livres/1984/` contient les documents de travail et la fiche en brouillon. Les repères comme **II.1** indiquent la partie et le chapitre du roman. Les titres de scènes, les codes vocaux et les choix graphiques sont proposés pour l’adaptation. La pagination de la BD, les dessins et les enregistrements restent à produire.
+Le dossier `bds/livres/1984/` contient les documents de travail et la fiche en brouillon. Les repères comme **II.1** indiquent la partie et le chapitre du roman. Les titres de scènes, les codes vocaux et les choix graphiques sont proposés pour l’adaptation. Les dix planches d’essai locales de *Treize heures* illustrent le premier chapitre. Leur pagination reste provisoire et l’édition sonore reste à produire.
 
 **Premier réflexe.** Note le chapitre, le moment, le personnage qui voit ou entend, le détail à préserver et la modification souhaitée. Après composition, ajoute l’édition, la planche, le rang de la case, la bulle, le dessin, le découpage et la voix.
 
@@ -22,6 +22,7 @@ Le dossier `bds/livres/1984/` contient les documents de travail et la fiche en b
 | Déplacer une pensée, une bulle ou une zone de clic | [De la phrase à la planche](#les-planches) | Ordre des séquences dans la case, locuteur et pointe |
 | Retoucher le regard ou la lumière du dessin 13 | [Direction et placement](#dessin-13) | Cadrages, continuité et variantes d’expression |
 | Refaire un bruitage, une pause ou une prise | [Voix et sons](#le-son) | Durée, reprise et lecture silencieuse |
+| Synchroniser la case, la bulle et les mots | [Lecture guidée](#guide-audio) | [Repères de chaque voix et calque de suivi](GLOSSAIRE_GENERATION.md#suivi) |
 | Régler la navigation ou la reprise | [Liseuse et mémoire](#la-lecture) | Double page, téléphone, clavier, marque-page |
 | Ajouter une interaction ou choisir un extrait | [Analyse et révélations](#les-aides) | Ce que sait le lecteur à cet instant |
 | Distinguer les documents locaux des fichiers à distribuer | [Fichiers et copies](#les-fichiers) | Fiche du livre, archive de la BD, crédits |
@@ -184,7 +185,7 @@ Les unités `S001–S005` ouvrent le livre et la première partie. `S014–S015`
 
 Le point de départ est un lecteur qui écoute le livre audio et perd parfois le fil. Le dessin doit aider à comprendre **qui parle, ce qui vient de se passer et pourquoi cela compte**. Une voix reconnaissable, une expression lisible et un détail qui revient peuvent expliquer davantage qu’un cartouche supplémentaire.
 
-Les indications techniques qui suivent correspondent au [moteur de collection](../../../.agents/skills/livre-en-bd/references/collection.md) prévu pour cette adaptation. Les noms de fichiers du lecteur désignent les sorties futures de l’atelier. L’exemple du billet ci-dessous peut déjà servir au découpage.
+Le [glossaire de génération](GLOSSAIRE_GENERATION.md) rassemble les consignes de fabrication indépendantes du récit. Les indications techniques qui suivent correspondent au [moteur de collection](../../../.agents/skills/livre-en-bd/references/collection.md) prévu pour cette adaptation. Les noms de fichiers du lecteur désignent les sorties futures de l’atelier. L’exemple du billet ci-dessous peut déjà servir au découpage.
 
 | Mot | Sens dans la BD | Repère technique |
 |---|---|---|
@@ -291,16 +292,20 @@ Le nom **Pays Doré** est proposé pour la direction 16 de cet album. Au montage
 | Expressions | `cfg.e`, de 0 à 3 | Le doute de Winston doit être lisible même avec les effets coupés. |
 | Voix et lecture | `cfg.voices`, volumes, vitesse et transcription | Une voix différente conserve le sens, les pauses et la position de lecture. |
 
-<a id="dessin-13"></a>
-### Le télécran · dessin 13
+### Continuité et placement dans les vingt dessins
 
 **Une illustration par case.** Un retour dans le même lieu ou une nouvelle réplique du même personnage demande une nouvelle mise en scène. Faire évoluer le geste, le regard, l’expression, la distance ou le point de vue pour raconter la suite de l’action. Un miroir, un zoom, une recoloration ou des traits ajoutés à un dessin déjà utilisé comptent comme une répétition.
 
-**Continuité graphique.** Proposition pour *Le spectre* — encre noire, grain du papier, gris bleuté du béton, rouge des affiches et reflets froids des écrans. Dans la chambre, réchauffer le bois et le verre. Au ministère de l’Amour, raréfier les ombres. Garder les objets du roman, le phonoscript, les tubes, la plume, le réchaud, l’ardoise et le cadran. Un reflet électrique derrière la gravure dévoilerait la cachette du télécran trop tôt.
+**Continuité graphique.** Garder les proportions, les costumes et les traits du visage reconnaissables. Dans l’appartement, conserver la position du télécran par rapport à l’alcôve. À chaque changement de cadrage, vérifier que les cartouches, les effets et les contours des bulles laissent voir les visages et les gestes utiles.
 
 **Visages et parole.** Repérer les yeux, le contour de chaque visage et les lèvres de la personne qui prononce la réplique. Placer le texte dans un espace libre, quitte à déplacer la bulle, à recomposer les lignes ou à réserver de la place au bord de la case. Garder les yeux, le nez et la bouche entièrement visibles, y compris ceux des interlocuteurs.
 
-La pointe part du bord adapté et finit tout près du visage, à l’extérieur de son contour. Prolongée mentalement, sa dernière courbe rejoint les lèvres du bon personnage. Éviter une pointe qui s’arrête au col, vise le front ou traverse un autre visage. Une voix hors champ se dirige vers son origine hors cadre. Une pensée, un récitatif ou un silence n’attribue aucune parole à un visage.
+La pointe part du bord adapté et finit tout près du visage, à l’extérieur de son contour. Prolongée mentalement, elle rejoint les lèvres du bon personnage. Éviter une pointe qui s’arrête au col, vise le front ou traverse un autre visage. Pour le télécran, viser la grille du haut-parleur. Une voix hors champ se dirige vers son origine hors cadre. Une pensée, un récitatif ou un silence n’attribue aucune parole à un visage.
+
+<a id="dessin-13"></a>
+### Le télécran · dessin 13
+
+Pour *Le spectre*, essayer l’encre noire, le grain du papier, le gris bleuté du béton, le rouge des affiches et les reflets froids des écrans. Dans la chambre, réchauffer le bois et le verre. Au ministère de l’Amour, raréfier les ombres. Garder les objets du roman, le phonoscript, les tubes, la plume, le réchaud, l’ardoise et le cadran. Un reflet électrique derrière la gravure dévoilerait la cachette du télécran trop tôt.
 
 **Contrôle.** Revoir le premier regard d’O’Brien, le billet au bureau, la conversation à la fenêtre et les doigts levés au ministère. Le geste, le locuteur et l’ordre des révélations doivent rester lisibles en miniature comme en pleine page.
 
@@ -346,7 +351,9 @@ Un bruitage `son` peut accompagner une parole. Une onomatopée imprimée et un s
 <a id="guide-audio"></a>
 ### Lecture guidée à prévoir
 
-Distinguer trois options lors de la conception. L’éclairage de la case suit aussi un silence. Celui de la bulle distingue deux voix dans une seule image. Le karaoké suit les mots réellement prononcés. Cette dernière option demande des repères temporels par prise. Aucun minutage mot à mot n’est disponible à ce stade.
+Prévoir les [trois aides indépendantes](GLOSSAIRE_GENERATION.md#suivi) pour tous les dessins et découpages. Les activer au premier lancement, puis respecter les préférences de l’édition. L’éclairage de la case suit aussi un silence. Celui de la bulle distingue deux voix dans une seule image. Le karaoké suit les mots réellement prononcés, même si les sous-titres sont masqués.
+
+Le moteur de collection fournit actuellement la page et les zones de clic. Pour le suivi, il faudra aussi conserver les contours et les lignes après composition, puis calculer les minutages à partir de chaque prise de *1984*. L’épreuve locale est muette.
 
 Dans la scène du billet, vérifier que ni la transcription ni la mise en évidence ne livrent les trois mots avant le regard de Winston. Pour la comptine, conserver les fragments propres à chaque interlocuteur.
 
@@ -421,6 +428,8 @@ Pour l’accueil, privilégier la montée des étages, le travail aux Archives e
 | Fichier | Fonction |
 |---|---|
 | [GLOSSAIRE.md](GLOSSAIRE.md) | Lexique, continuité des personnages, carte des scènes et conventions de réalisation. |
+| [GLOSSAIRE_GENERATION.md](GLOSSAIRE_GENERATION.md) | Fabrication des planches, lettrage, voix et contrôles réutilisables pour toute BD. |
+| [TABLE_DES_MATIERES.md](TABLE_DES_MATIERES.md) | Chapitres, repères EPUB et pagination du PDF de 185 pages. |
 | [RESUME.md](RESUME.md) | Intrigue complète, appendice et interprétations fondées exclusivement sur l’EPUB français fourni. |
 | [fiche.json](fiche.json) | Métadonnées de l’œuvre. `1949` est l’année du roman. `2027` est l’horizon de la bibliothèque. La fiche reste en brouillon avec une liste d’éditions vide. |
 | `sources/index.html` | Accès local aux deux fichiers fournis et aux chapitres du PDF. Disponible sur la machine de travail. |
@@ -475,6 +484,8 @@ Pour une case, aligner son illustration, les découpages, les séquences et les 
 - [ ] Vérifier que les fichiers privés restent exclus de la distribution. Le catalogue ne doit afficher que des éditions prêtes.
 
 ### E. Recette de lecture après composition
+
+Appliquer les [contrôles de fabrication](GLOSSAIRE_GENERATION.md#controles) à chaque retouche. Comparer les captures avant et après à réglages identiques, puis reprendre les scènes suivantes.
 
 | Essai | Résultat à observer |
 |---|---|
