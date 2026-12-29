@@ -1,4 +1,5 @@
-'use strict'
+'use strict';
+/* Le Meilleur des mondes · Lecture guidée 1 */
 window.DECOR={};window.ENCRES={}
 window.PRESS=(()=>{
 const fonts=[['BD','fonts/ComicNeue-Bold.ttf'],['Choc','fonts/B.ttf'],['Intertitre','fonts/BarlowCondensed-Bold.ttf'],['Legende','fonts/Barlow-SemiBold.ttf'],['Essai','Modern.ttf'],['Mono','IBMPlexMono-Medium.ttf']]
@@ -72,6 +73,7 @@ function shot(c,obj,id,s,x,y,w,h,pan=.5,tilt=.48,zoom=1,reflect=false){
 const mk=(w,h)=>{const el=document.createElement('canvas');el.width=w;el.height=h;return el}
 function text(c,txt,x,y,font,col,align='center',max=480){
  c.fillStyle=col;c.textAlign=align;c.textBaseline='middle';c.font=font;c.fillText(txt,x,y,max)
+ if(c.guideTarget)c.guideTarget.lines.push({txt,x,y,font,color:col,align,max})
 }
 function box(c,x,y,w,h,color,r=0){c.beginPath();c.roundRect(x,y,w,h,r);c.fillStyle=color;c.fill()}
 function gradient(c,y,h,top,bottom,w=500,x=0){
@@ -99,24 +101,24 @@ function front(c,n,cfg,a,pg){
   gradient(c,506,185,ink+'00',ink);c.restore()
   c.strokeStyle=ochre;c.lineWidth=1.3;c.strokeRect(16,16,468,768)
   box(c,135,37,230,30,ink+'df',15)
-  text(c,'A L D O U S   H U X L E Y',250,53,'16px Legende',white)
+  c.guideTarget=c.guide[0];text(c,'A L D O U S   H U X L E Y',250,53,'16px Legende',white)
   c.shadowColor=ink;c.shadowBlur=15;c.shadowOffsetY=3
   text(c,'Le Meilleur',250,136,'78px Essai',white,'center',440)
   text(c,'des mondes',250,222,'79px Essai',white,'center',440)
   c.shadowBlur=0;c.shadowOffsetY=0
   text(c,'Le cerf-volant rouge',250,718,'34px Essai',white)
-  text(c,'ENFANT   /   '+EDITIONS[s-1].name.toUpperCase(),250,756,'13px Mono',ochre)
+  c.guideTarget=null;text(c,'ENFANT   /   '+EDITIONS[s-1].name.toUpperCase(),250,756,'13px Mono',ochre)
   areas.push([14,25,472,243])
  }else if(n===2){
   box(c,0,0,500,800,paper)
   shot(c,a,116,s,0,498,500,302,.5,.31)
   gradient(c,498,69,paper,paper+'00')
   text(c,'LE CERF-VOLANT ROUGE    /    7 ANS ET +',34,48,'13px Mono',ink,'left')
-  text(c,'Avant de lire',32,108,'56px Essai',ink,'left')
+  c.guideTarget=c.guide[0];text(c,'Avant de lire',32,108,'56px Essai',ink,'left')
   areas.push([29,72,434,79])
   let y=166
   pg.cues.slice(1).forEach((q,i)=>{
-   let h=fitWords(c,q.t,35,y,427,i===3?'Legende':'BD',22,ink,1.19)
+   c.guideTarget=c.guide[i+1];let h=fitWords(c,q.t,35,y,427,i===3?'Legende':'BD',22,ink,1.19)
    areas.push([29,y-4,442,h+8]);y+=h+16
   })
  }else if(n===3||n===4){
@@ -129,9 +131,9 @@ function front(c,n,cfg,a,pg){
    c.save();c.beginPath();c.roundRect(flip?284:13,y+13,202,194,[54,4,54,4]);c.clip()
    shot(c,a,id,s,flip?284:13,y+13,202,194,k===3?.24:.5,.45,k===3?1.52:1);c.restore()
    const x=flip?22:230
-   text(c,name,x,y+34,'25px Essai',paper,'left',247)
+   c.guideTarget=c.guide[j*2];text(c,name,x,y+34,'25px Essai',paper,'left',247)
    text(c,job,x,y+61,'15px Legende',ochre,'left',246)
-   fitWords(c,bio,x,y+81,244,'BD',18.4,white,1.18)
+   c.guideTarget=c.guide[j*2+1];fitWords(c,bio,x,y+81,244,'BD',18.4,white,1.18)
    areas.push([x,y+8,248,62],[x,y+80,246,129])
   }
  }
@@ -139,7 +141,7 @@ function front(c,n,cfg,a,pg){
 }
 
 function form(c,w,h,l,j){
- c.beginPath()
+ if(c.beginPath)c.beginPath()
  function poly(...p){for(let i=0;i<p.length;i+=2)c.lineTo(p[i],p[i+1])}
  const u=Math.min(w,h)*.094
  if(l===2||l===11||l===10) {
@@ -244,14 +246,15 @@ function ballon(c,q,f,cfg,j){
  const under=cap&&j%2&&h>180,wide=cfg.l===4||cfg.l===8
  let cx=f.mx,cy=y+(under?h-11-bh/2:bh/2+((wide||[9,11,2,12,20].includes(cfg.l))?Math.min(22,h*.089):10))
  const fill=thought?paper:'#fffdf3'
+ const region=c.guide[j];region.x=cx;region.y=cy
  c.save();c.translate(cx,cy);c.lineJoin='round'
  if(!sfx){
   c.shadowColor='#08051480';c.shadowBlur=6;c.shadowOffsetY=3
   const rx=bw/2,ry=bh/2
-  c.beginPath()
+  const path=region.path=new Path2D()
   if(cap){
-   c.moveTo(-rx-2,-ry);c.lineTo(rx+5,-ry);c.lineTo(rx,ry);c.lineTo(-rx-5,ry);c.closePath()
-   c.fillStyle=ink+'f2';c.fill();c.shadowBlur=0;box(c,-rx-2,-ry,3,bh,ochre)
+   path.moveTo(-rx-2,-ry);path.lineTo(rx+5,-ry);path.lineTo(rx,ry);path.lineTo(-rx-5,ry);path.closePath()
+   c.fillStyle=ink+'f2';c.fill(path);c.shadowBlur=0;box(c,-rx-2,-ry,3,bh,ochre)
   }else{
    const cnt=thought?Math.max(14,Math.floor(bw/11)):ex?23:50
    const pos=(a,rd=1)=>{
@@ -261,14 +264,14 @@ function ballon(c,q,f,cfg,j){
    for(let i=0;i<=cnt*2;i++){
     const a=i*Math.PI/cnt
     const scale=ex?(i%2?.976:1+.105*(.8+Math.sin(7*a)/2)):thought?1+.047*Math.sin(2*a*cnt/2):1+.012*Math.sin(5*a+.6)
-    if(i===0)c.moveTo(...pos(0))
+    if(i===0)path.moveTo(...pos(0))
     else if(thought){
-     const u=pos(a-Math.PI/(2*cnt));c.quadraticCurveTo(u[0]*1.085,u[1]*1.24,...pos(a,.997))
-    }else c.lineTo(...pos(a,scale))
+     const u=pos(a-Math.PI/(2*cnt));path.quadraticCurveTo(u[0]*1.085,u[1]*1.24,...pos(a,.997))
+    }else path.lineTo(...pos(a,scale))
    }
-   c.closePath();c.fillStyle=fill;c.strokeStyle=ink;c.lineWidth=1.85
+   path.closePath();c.fillStyle=fill;c.strokeStyle=ink;c.lineWidth=1.85
    if(!thought&&cfg.e&&q.t.includes('…'))c.setLineDash([5,3])
-   c.fill();c.stroke();c.setLineDash([]);c.shadowBlur=0;c.shadowColor='transparent'
+   c.fill(path);c.stroke(path);c.setLineDash([]);c.shadowBlur=0;c.shadowColor='transparent'
    const dir=cx<x+w/2?1:-1
    const xx=dir*Math.min(42,w*.125),yy=Math.min(h*.175,55)
    if(thought){
@@ -278,12 +281,12 @@ function ballon(c,q,f,cfg,j){
    }
   }
  }else{c.rotate(-.05);c.shadowColor=ink;c.shadowBlur=8}
- lines.forEach((str,i)=>{
+ c.guideTarget=c.guide[j];lines.forEach((str,i)=>{
   const dy=(i-(lines.length-1)*.5)*sz*1.11
   if(sfx){c.font=sz+'px Choc';c.lineWidth=5;c.strokeStyle=ink;c.textBaseline='middle';c.textAlign='center';c.strokeText(str,0,dy)}
   text(c,str,0,dy+.5,sz+'px '+font,sfx?ochre:cap?'#fffaf0':ink,'center',Math.min(bw,w-13))
  })
- c.restore()
+ c.guideTarget=null;c.restore()
 }
 
 async function render(n,cfg,scale=2){
@@ -292,10 +295,11 @@ async function render(n,cfg,scale=2){
  const sheet=mk(500*scale,800*scale),c=sheet.getContext('2d',{alpha:false})
  c.scale(scale,scale);c.lineJoin='round';c.lineCap='round';c.imageSmoothingQuality='high'
  const pg=BOOK.pages[n-1]
+ const guide=c.guide=pg.cues.map(()=>({lines:[]}))
  const ids=pg.cues.map((q,j)=>tile(n,j,q,cfg))
  const keys=(n===1?[101,147]:n===2?[116]:n===3?[2,3,33]:n===4?[124,39,35]:ids).map(id=>sprite(id,s)[0])
  const a=await materials(keys)
- if(n<=4)return {sheet,areas:front(c,n,cfg,a,pg)}
+ if(n<=4)return {sheet,areas:front(c,n,cfg,a,pg),guide}
  const [ink,paper,accent,ochre,cool]=EDITIONS[s-1].colors
  const light=[3,4,7,9,11,15,17,19].includes(l),back=light?paper:ink,fg=light?ink:paper
  const ch=BOOK.chapters.filter(t=>t.start<=n).pop()
@@ -312,6 +316,11 @@ async function render(n,cfg,scale=2){
   if([9,11].includes(l))c.rotate((j%2?-1:1)*(l===9?.038:.011))
   c.translate(-w/2,-h/2)
   form(c,w,h,l,j)
+  const contour=new Path2D(),matrix=c.getTransform()
+  form(contour,w,h,l,j)
+  const zone=new Path2D()
+  zone.addPath(contour,{a:matrix.a/scale,b:matrix.b/scale,c:matrix.c/scale,d:matrix.d/scale,e:matrix.e/scale,f:matrix.f/scale})
+  guide[j].panel=zone
   if([9,17,7,13,14,4,20,11,15].includes(l)){
    c.save();c.strokeStyle=l===13||l===14?cool:l===4||l===17?ochre:l===9?'#fff':fg
    if(l===9||l===13){c.shadowColor=l===9?'#13080690':accent;c.shadowBlur=15;c.shadowOffsetY=3}
@@ -346,13 +355,13 @@ async function render(n,cfg,scale=2){
   c.restore()
  }
  pg.cues.forEach((q,j)=>ballon(c,q,frames[j],cfg,j))
- return {sheet,areas:frames.map(f=>[f.x,f.y,f.w,f.h])}
+ return {sheet,areas:frames.map(f=>[f.x,f.y,f.w,f.h]),guide}
 }
 function page(n,cfg,scale=2){
  const key=[cfg.s,cfg.l,cfg.m,cfg.o,cfg.e,n,scale].join('-')
  return remember(sheets,key,15,async()=>{
-  const {sheet,areas}=await render(n,cfg,scale)
-  const src=sheet.toDataURL('image/jpeg',.927);sheet.width=0;return {src,areas}
+  const {sheet,areas,guide}=await render(n,cfg,scale)
+  const src=sheet.toDataURL('image/jpeg',.927);sheet.width=0;return {src,areas,guide}
  })
 }
 async function detail(id,cfg,w,h,tag){

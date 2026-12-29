@@ -7,8 +7,9 @@ pensées de la BD sonore V3. Les procédés médicaux du roman sont fictifs.
 Édition pour adultes. Le récit aborde la sexualité, la violence et le suicide.
 
 Dessins générés avec OpenAI pour ce projet, associés aux décors et aux scènes
-vectorielles du livre. Les portraits et certains plans reviennent au fil des
-chapitres. Composition avec Canvas et ReportLab. Bruitages réalisés avec Sound.
+vectorielles du livre. Dans Soma néon, chacune des 628 cases du récit possède
+sa propre illustration. Les autres dessins peuvent réutiliser des portraits
+ou des plans. Composition avec Canvas et ReportLab. Bruitages réalisés avec Sound.
 Les styles sont des interprétations graphiques de cette adaptation.
 Londres 2540 transpose visuellement le récit dans un monde de haute technologie.
 Les références de l’analyse sont consultables en bas de la page dédiée.
