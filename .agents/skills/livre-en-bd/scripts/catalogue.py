@@ -75,6 +75,9 @@ def validate(folder, book, keys):
         string(book, field)
     for field in ("annee", "horizon"):
         require(type(book.get(field)) is int and 0 < book[field] < 10000, f"{field} invalide")
+    if book.get("brouillon") is True:
+        require(book.get("editions") == [], "retirer le statut brouillon avant d’ajouter une édition")
+        return
     ids = set()
     for ed in list_of(book, "editions"):
         require(isinstance(ed, dict), "édition invalide")
@@ -131,7 +134,8 @@ def collect(root):
             validate(folder, book, keys)
         except (ValueError, OSError) as exc:
             raise ValueError(f"{file.relative_to(root)} — {exc}") from exc
-        books.append(book)
+        if book["editions"]:
+            books.append(book)
     require(books, "aucune fiche à publier")
     return books
 
