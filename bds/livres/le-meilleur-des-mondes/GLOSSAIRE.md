@@ -2,7 +2,9 @@
 
 Ce document accompagne la BD sonore française adaptée du roman d’Aldous Huxley (1932). Il sert à retrouver une scène, comprendre comment elle est fabriquée et savoir quels fichiers modifier ensemble. Tous les chemins partent du dossier **`bds/livres/le-meilleur-des-mondes/`**, celui qui contient ce glossaire.
 
-**Premier réflexe.** Note l’édition, le numéro de page imprimé, le rang de la case dans l’ordre de lecture, le dessin, le découpage et la voix. « Page 6, case 3 » désigne le Directeur dans le livre adulte et Bernard dans celui des enfants. Une capture de l’écran et la phrase entendue permettent de lever les dernières ambiguïtés.
+**Pour préparer une retouche**, noter l’édition, la page imprimée, la case dans l’ordre de lecture, le dessin, le découpage et la voix. Conserver la phrase entendue et, pour une modification graphique, une capture avant et après avec les mêmes réglages. Consigner dans ce document l’effet recherché, les fichiers modifiés et le contrôle effectué.
+
+> **Directive permanente · Lecture guidée.** Dans les éditions adulte et enfant du *Meilleur des mondes*, conserver les trois aides indépendantes pour tous les dessins et découpages, y compris Soma néon. Les activer par défaut au premier lancement, puis respecter les préférences propres à chaque édition. Après toute retouche du dessin, du lettrage ou des voix, [vérifier le suivi de la case, de la bulle et du texte](#guide-audio).
 
 **Exemple de demande précise**
 > Dans *Le Cerf-volant rouge*, page 6, troisième case, agrandis la bulle « Oh ! Un lacet défait ! » uniquement dans le découpage 12. Garde le dessin 7, le texte et les trois voix de Bernard. Vérifie que le contour laisse voir le lacet et que la case reste cliquable.
@@ -11,9 +13,11 @@ Ce document accompagne la BD sonore française adaptée du roman d’Aldous Huxl
 
 | Je veux changer… | Ouvrir en premier | Contrôler aussi |
 |---|---|---|
-| Une phrase, une pensée ou le narrateur | `album.js` | `geometrie.js`, voix, durées et éventuel karaoké |
-| La taille ou les retours à la ligne d’une seule bulle | `geometrie.js`, plan de la page | `compose.js` → `ballon()`, place disponible et zone de clic |
-| La forme de toutes les bulles de pensée | `compose.js` → `ballon()` | La valeur `kind`, la lisibilité et le suivi de la bulle |
+| Une case de Soma néon adulte, le regard ou la pointe d’une bulle | [Direction et placement](#soma-neon-adulte) | Numéro de page, rang de case, personnage qui parle, cadrage et découpage |
+| Une phrase, une pensée ou le narrateur | `album.js` | `geometrie.js`, voix, durées et repères du karaoké |
+| Le cadre turquoise, le contour doré ou le mot en cours | [Lecture guidée](#guide-audio) · `guide-audio.js` et `guide-audio.css` | `compose.js`, `liseuse.js`, `studio.js` et `reperes.js` de chaque édition |
+| La taille ou les retours à la ligne d’une seule bulle | `soma-neon/dessin.js` pour Soma néon adulte, `geometrie.js` pour les autres dessins | Largeur du texte, place disponible, césures et zone de clic |
+| La forme des bulles de pensée | `pensee()` pour Soma néon adulte, `ballon()` dans `compose.js` pour les autres dessins | La valeur `kind`, la lisibilité et le suivi de la bulle |
 | La silhouette d’une case, la place du dessin | `compose.js` → `form()`, `shot()`, `render()` | Coordonnées de `PLANS`, cadrage et miroir |
 | Un geste, une expression, un effet de vitesse | `compose.js` → `tile()` et `marks()` | `k`, `id` côté enfant, intensités `m`, `o` et `e` |
 | La couverture, le texte d’introduction ou les portraits | `compose.js` → `front()`, `cast.js` | `album.js`, voix, images de couverture et aperçus |
@@ -35,9 +39,9 @@ Ce document accompagne la BD sonore française adaptée du roman d’Aldous Huxl
 | | Accès direct |
 |---|---|
 | A–C | [Analyse](#les-aides) · [Atlas](#les-planches) · [Bokanovsky](#les-recits) · [Bruitages](#le-son) · [Bulle](#les-planches) · [Cadre et case](#les-planches) · [Castes](#les-recits) · [Chapitre](#les-chapitres) · [Conditionnement](#les-recits) · [Cue](#les-planches) |
-| D–L | [Découpage](#les-styles) · [Durée](#le-son) · [Édition](#les-recits) · [Expression](#les-styles) · [Gouttière](#les-planches) · [Hypnopédie](#les-recits) · [Jeux](#les-aides) · [Karaoké](#guide-audio) · [Lettrage](#les-planches) · [LocalStorage](#memoire) |
+| D–L | [Découpage](#les-styles) · [Durée](#le-son) · [Édition](#les-recits) · [Expression](#les-styles) · [Gouttière](#les-planches) · [Hypnopédie](#les-recits) · [Jeux](#les-aides) · [Karaoké](#guide-audio) · [Lecture guidée](#guide-audio) · [Lettrage](#les-planches) · [LocalStorage](#memoire) |
 | M–P | [Marque-page](#la-lecture) · [Mouvement](#les-styles) · [Non-attachement](#les-recits) · [Onomatopée](#les-planches) · [Pack famille](#les-fichiers) · [PDF](#sorties) · [Pensée](#les-planches) · [Personnage](#les-personnages) · [Piper](#le-son) · [Planche](#les-planches) · [Plein écran](#la-lecture) · [Podsnap](#les-recits) |
-| R–Z | [Réplique à retrouver](#recherche) · [Reprise](#memoire) · [Séquence](#les-planches) · [Silence](#les-planches) · [Soma](#les-recits) · [Sous-titres](#guide-audio) · [Style](#les-styles) · [Voix](#le-son) · [ZIP](#sorties) · [Zone de clic](#les-planches) |
+| R–Z | [Réplique à retrouver](#recherche) · [Reprise](#memoire) · [Séquence](#les-planches) · [Silence](#les-planches) · [Soma](#les-recits) · [Soma néon](#soma-neon-adulte) · [Sous-titres](#guide-audio) · [Style](#les-styles) · [Voix](#le-son) · [ZIP](#sorties) · [Zone de clic](#les-planches) |
 
 <a id="les-recits"></a>
 ## 1. Deux récits à préserver
@@ -71,7 +75,7 @@ L’album est une **adaptation libre en français**. Les récitatifs, dialogues,
 | Réserve, Malpaís, Shakespeare | 82–113 | John et Linda apportent une autre expérience de la famille et de l’exclusion. Shakespeare fournit à John une langue pour aimer, souffrir et juger le monde. |
 | Stabilité, liberté et droit au malheur | 181–201, notamment 189 et 199 | Menier expose le coût de la stabilité. John revendique la possibilité de se tromper. Laisser au lecteur la place de répondre. |
 
-L’édition adulte aborde aussi la violence et le suicide. L’analyse protège les révélations de fin à partir de la page 162. Garder les extraits d’accueil lisibles sans dévoiler le dénouement.
+L’édition adulte aborde aussi la violence et le suicide. Garder les extraits d’accueil lisibles sans dévoiler le dénouement et respecter le [seuil de révélation de l’analyse](#les-aides).
 
 ### Intention enfant
 
@@ -99,12 +103,12 @@ Les quatre premières pages réunissent la couverture, la préface adulte ou « 
 
 **Pour modifier une présentation**, aligner `cast.js` (`PERSOS`, nom, fonction, biographie), les deux séquences correspondantes dans `album.js`, leurs enregistrements et les identifiants dans `front()`. Pour le second portrait d’une page, les indices des séquences sont 2 et 3. Vérifier également la fiche sous `people4` chez l’adulte.
 
-**Autres codes.** `Z` désigne la narration, `D` le Directeur, `F` Fanny, `H` Henry Foster. `K` est John enfant dans le récit adulte. `N` est Linda. Ne pas déduire le locuteur de l’initiale du prénom ou du visage à l’écran. `BOOK.roles` donne la distribution de chaque édition. `R` correspond au reporter chez l’adulte et au photographe chez l’enfant.
+**Autres codes.** `Z` désigne la narration, `D` le Directeur, `F` Fanny, `H` Henry Foster. `K` est John enfant dans le récit adulte. Ne pas déduire le locuteur de l’initiale du prénom ou du visage à l’écran. `BOOK.roles` donne la distribution de chaque édition. `R` correspond au reporter chez l’adulte et au photographe chez l’enfant.
 
 <a id="les-chapitres"></a>
 ## 3. Carte des chapitres
 
-Les deux colonnes donnent les numéros imprimés dans chaque BD. Les intrigues divergent, même quand les numéros de chapitre coïncident. Les pages 1 à 4 font partie du total. La page 5 adulte est un titre illustré, la page 5 enfant est déjà une planche découpée.
+Les numéros imprimés incluent les quatre pages d’ouverture. Les chapitres des deux récits portent les mêmes numéros, mais les intrigues divergent.
 
 | Nº | Adulte | Pages | Enfant | Pages |
 |---|---|---|---|---|
@@ -132,7 +136,7 @@ Les deux colonnes donnent les numéros imprimés dans chaque BD. Les intrigues d
 <a id="les-planches"></a>
 ## 4. De la phrase à la planche
 
-Une planche est une page composée par le navigateur dans un **Canvas**, une surface de dessin. Les cases, les bulles et les lettres sont peintes dans l’image. Les boutons transparents placés par-dessus servent à écouter un passage. Changer la police du site en CSS ne change donc pas les lettres imprimées dans une bulle.
+Le navigateur peint les cases, les bulles et les lettres dans un **Canvas**. Changer la police du site en CSS ne change donc pas les lettres imprimées dans la bulle.
 
 | Mot | Sens dans cette BD | Repère technique |
 |---|---|---|
@@ -140,16 +144,17 @@ Une planche est une page composée par le navigateur dans un **Canvas**, une sur
 | Feuillet ou double page | Deux pages successives, avec le numéro impair à gauche. Page 6 visible avec la 5 | `base()`, `display()`, `drawPage()` dans `liseuse.js` |
 | Séquence ou `cue` | Un temps de lecture. Parole, pensée, narration, effet ou silence | `BOOK.pages[n-1].cues[j]` |
 | Case | Le cadre contenant le dessin. Sur une page ordinaire, une case par séquence, dans le même ordre | `PLANS[l-1][n-1][j]`, puis `form()` |
-| Bulle ou phylactère | Enveloppe du texte parlé, généralement munie d’une queue pointant vers le locuteur | `ballon()`, `kind = "parole"` |
+| Bulle ou phylactère | Enveloppe du texte parlé, munie d’une pointe dirigée vers la bouche du locuteur ou la source du son | `kind = "parole"` · `lettres()` pour Soma néon adulte, `ballon()` pour les autres dessins |
 | Pensée | Monologue intérieur, nuage et petites bulles. La voix reste audible | `kind = "pensée"` avec accent |
 | Cartouche ou récitatif | Texte de narration, généralement sur fond sombre avec filet coloré | `kind = "narration"` |
 | Onomatopée | Mot dessiné comme un bruit, par exemple la sonnerie page 29 adulte | `kind = "effet"`. Le son associé dépend de `fx` |
-| Silence | Case sans texte gardant une durée dans la piste. Exemple adulte page 26, cinquième case | `kind = "silence"`, texte vide, durée conservée |
+| Silence | Case sans texte qui garde sa durée dans la piste | `kind = "silence"` |
 | Gouttière | Espace entre les cases. Sert à séparer les actions et à ménager une pause | Écarts entre les rectangles de `PLANS` |
-| Zone de clic | Rectangle superposé au dessin pour rejouer la séquence | `q.area` actualisé par `getArt()`, bouton `cue-n-j` |
+| Zone de clic | Bouton transparent superposé au dessin pour rejouer la séquence | `q.area` actualisé par `getArt()`, bouton `cue-n-j` |
 | Atlas | Grande image contenant plusieurs portraits ou scènes à découper | `atlas()` charge la planche source, `sprite()` retrouve la vignette |
 | Décor | Image associée à une case donnée quand le rendu adulte ne prend pas de vignette | `DECOR`, index par style, numéro de page et rang de case |
 
+<a id="indices"></a>
 ### Comment lire les indices
 
 Dans le livre et les adresses, la page `n`, le dessin `s` et le découpage `l` commencent à **1**. Dans les tableaux JavaScript, la première séquence `j` et la première voix `v` valent **0**. Le numéro de page de `SON` reste celui imprimé sur la planche.
@@ -157,11 +162,12 @@ Dans le livre et les adresses, la page `n`, le dessin `s` et le découpage `l` c
 | Objet | Formule | Page 6, troisième case, découpage 12, première voix |
 |---|---|---|
 | Texte et intention | `BOOK.pages[n-1].cues[j]` | `BOOK.pages[5].cues[2]` |
-| Dessin de la case et lettrage | `PLANS[l-1][n-1][j]` | `PLANS[11][5][2]` |
+| Cadre de la case | `PLANS[l-1][n-1][j]` | `PLANS[11][5][2]` |
+| Illustration et repères de Soma néon adulte | `pages[n][j]` dans `soma-neon/cases.js` | `pages[6][2]` |
 | Durée du son en secondes | `q.d[v]` | `BOOK.pages[5].cues[2].d[0]` |
 | Extrait audio après chargement | `SON[n][j][v]` | `SON[6][2][0]` |
 | Bouton invisible dans le livre | `cue-n-j` | `#cue-6-2` |
-| Temps des mots, si l’option est installée | `marks[n-1][j][v]`, interne à `guideAudio` | `marks[5][2][0]` |
+| Temps des mots | `REPERES[n-1][j][v]` dans le fichier `reperes.js` de l’édition | `REPERES[5][2][0]` |
 
 ### Les champs d’une séquence
 
@@ -174,9 +180,9 @@ Dans le livre et les adresses, la page `n`, le dessin `s` et le découpage `l` c
 
 `x` et `y` placent le coin supérieur gauche à partir du bord de la page. `w` et `h` donnent la largeur et la hauteur de la case. `mx` règle le centre horizontal du texte. `bw` et `bh` règlent la largeur et la hauteur de la bulle. `sz` règle le corps des lettres, `font` la police et `lines` les lignes déjà coupées. La position verticale dépend aussi de `ballon()`, du rang et du type de texte.
 
-**La phrase existe à deux endroits.** Sur une planche ordinaire, `t` porte la phrase et `lines` contient les mots effectivement peints. Changer uniquement `t` peut laisser l’ancienne phrase dans le dessin. Une correction de contenu doit se retrouver dans les vingt découpages. Une correction de cadrage peut rester limitée à un seul plan.
+**Texte et découpage.** [Soma néon adulte](#soma-neon-adulte) reprend le cadre du plan et compose les lignes directement à partir de `q.t`. Les autres dessins utilisent les lignes enregistrées dans `lines`. Un recadrage peut se limiter à un seul plan. Pour changer la phrase, suivre la [procédure de retouche](#retoucher-une-replique).
 
-**Pages spéciales.** L’adulte utilise `front()` pour les pages 1 à 5. L’enfant l’utilise pour les pages 1 à 4. Ces pages ont des plans vides (`null`) et des zones propres. Une partie du texte est écrite directement dans `compose.js`, notamment les titres et la devise adulte. Les pages ordinaires ont de 2 à 6 cases adultes et de 2 à 3 cases enfant dans les fichiers examinés.
+**Pages spéciales.** `front()` compose les pages 1 à 4 des deux éditions et le titre illustré de la page 5 adulte. Ces pages ont des plans vides (`null`) et des zones propres. La page 5 enfant est déjà découpée en cases. Une partie du texte est écrite directement dans `compose.js`, notamment les titres et la devise adulte. Les pages ordinaires ont de 2 à 6 cases adultes et de 2 à 3 cases enfant dans les fichiers examinés.
 
 <a id="recherche"></a>
 ### Retrouver une réplique quand on ignore sa page
@@ -221,7 +227,7 @@ Le lecteur entend Bernard et voit la chaussure. Dans `enfant/geometrie.js`, le p
 <a id="les-styles"></a>
 ## 5. Dessin, découpage et expressivité
 
-Le dessin détermine la palette et les images. Le découpage détermine la forme des cadres, les proportions et la distribution du texte. Les 20 associations proposées produisent **400 couples possibles** si l’on dissocie les choix. Les données visuelles et les plans sont préparés à l’avance, puis le navigateur compose les pages demandées. Le nombre de cases et l’ordre des dialogues restent les mêmes quand on change de découpage.
+Le navigateur combine 20 dessins et 20 découpages, soit **400 possibilités**. Chaque combinaison conserve le nombre de cases et l’ordre des dialogues.
 
 | Nº | Dessin | Découpage conseillé | Repère visuel |
 |---|---|---|---|
@@ -235,41 +241,69 @@ Le dessin détermine la palette et les images. Le découpage détermine la forme
 | 8 | Fusain bleu | Dans l’œil | Fusain, craie et bleu outremer |
 | 9 | Papier rare | Le montage | Photomontage sur papier kraft |
 | 10 | Ressac pop | L’onde de choc | Trames pop, corail et turquoise |
-| 11 | Grand geste | La cavalcade | Pinceau franco-belge, gestes amples |
-| 12 | Impact | L’éclat | Comics, encrage contrasté, éclats rouges |
-| 13 | Soma néon (adulte) / Londres néon (enfant) | Le spectre | Rose et violet, ambiance cyberpunk sans ajout technologique |
+| 11 | Grand geste | La cavalcade | Aventure franco-belge, gestes amples au pinceau |
+| 12 | Impact | L’éclat | Comics américains, encrage contrasté, éclats rouges |
+| 13 | Soma néon (adulte) / Londres néon (enfant) | Le spectre | Trait réaliste hachuré, magenta, aubergine et reflets cyan chez l’adulte. Rose et violet chez l’enfant |
 | 14 | Londres 2540 | Le réseau | Transposition futuriste, implants et écrans |
-| 15 | Noir d’État | Le dossier | Londres, vert ardoise et rouge sur noir |
-| 16 | Terres rouges | L’horizon | Réserve, cuivre et poussière |
+| 15 | Noir d’État | Le dossier | Londres historique, vert ardoise et rouge sur noir |
+| 16 | Terres rouges | L’horizon | Réserve historique, cuivre et poussière |
 | 17 | Jardin de verre | Les médaillons | Art nouveau et motifs végétaux |
 | 18 | Dernière séance | La pellicule | Polar des années 1970, reflets ambrés |
 | 19 | Mer d’indigo | Le paravent | Estampe japonaise et indigo |
 | 20 | Prisme | Les facettes | Vitrail, rubis, or et cobalt |
-
-Les styles 7, 11 et 12 répondent aux trois envies de ligne claire, d’aventure franco-belge très expressive et de comics américains. Le 13 met la couleur néon au service de l’univers de Huxley. Le 14 assume des technologies futuristes. Les 15 et 16 conservent les ambiances historiques de Londres et de la Réserve.
 
 ### Ce que fait chaque réglage
 
 | Commande | Donnée | Effet |
 |---|---|---|
 | Thèmes | `setTheme(s)` dans `studio.js` | Applique ensemble le dessin, le découpage du même numéro, les trois intensités et le choix de narration `Z` |
-| Dessin | `cfg.s`, de 1 à 20 | Change le dessin en gardant le découpage choisi dans les réglages |
-| Découpage | `cfg.l`, de 1 à 20 | Change la composition en gardant le dessin |
+| Dessin | `cfg.s`, de 1 à 20 | Change les images et la palette en gardant le découpage |
+| Découpage | `cfg.l`, de 1 à 20 | Change les cadres, leurs proportions et la distribution du texte en gardant le dessin |
 | Gestes des personnages | `cfg.m`, de 0 à 3 | Sans traits, discrets, marqués ou très vifs |
 | Mouvement des objets | `cfg.o`, de 0 à 3 | Même échelle, réglable séparément |
 | Expressions | `cfg.e`, de 0 à 3 | Retenues, naturelles, expressives ou intenses |
 | Voix et sons | `cfg.voices` et niveaux sonores | Choix par rôle, écoute d’essai, volumes et bruitages |
-| Lecture | `single`, `auto`, `subtitles`, `speed` | Affichage, enchaînement, transcription et vitesse |
+| Lecture | [Préférences de lecture](#memoire) | Affichage, enchaînement, transcription, vitesse et [suivi audio](#guide-audio) |
 
 `catalog.js` expose `EDITIONS`. Chaque entrée a un nom, un nom de découpage, des textes de présentation `art` et `pace`, une palette `colors` et un préréglage `preset`. Les cinq couleurs sont utilisées dans l’ordre **encre, papier, accent, ocre, teinte froide**. Le préréglage `z` choisit la variante du narrateur. Au premier lancement, `PRESS.defaults` fixe les intensités à 2. Sélectionner à nouveau un thème peut les changer.
 
-### Modifier le dessin avec précision
+<a id="soma-neon-adulte"></a>
+### Soma néon adulte · dessin 13
+
+Ces règles valent pour les vingt découpages du dessin adulte 13. L’édition enfant garde sa propre direction graphique.
+
+**Une illustration par case.** Les 628 cases du récit exigent autant de dessins distincts. Seules la couverture et les pages d’ouverture (1 à 5) sont exemptées. Un retour dans le même lieu ou une nouvelle réplique du même personnage demande une nouvelle mise en scène. Faire évoluer le geste, le regard, l’expression, la distance ou le point de vue pour raconter la suite de l’action. Un miroir, un zoom, une recoloration ou des traits ajoutés à un dessin déjà utilisé comptent comme une répétition. Une phrase peut revenir dans le récit.
+
+**Continuité graphique.** Garder les traits du visage, les proportions et les costumes reconnaissables. Dessiner dans le même registre les personnages, les foules, les objets, les vues au microscope et les décors. Le trait noir fin, les hachures, le grain du papier et les ombres aubergine modèlent les volumes. Les carnations restent chaudes, avec une lumière magenta et des reflets cyan. Londres garde son architecture rétrofuturiste des années trente. La Réserve peut prendre des tons de terre en gardant cet encrage et ces lumières. Éviter les pictogrammes et les aplats de schéma au milieu d’une scène dessinée.
+
+**Visages et parole.** Repérer les yeux, le contour de chaque visage et les lèvres de la personne qui prononce la réplique. Placer le texte dans un espace libre, quitte à déplacer la bulle, à recomposer les lignes ou à réserver de la place au bord de la case. Garder les yeux, le nez et la bouche entièrement visibles, y compris ceux des interlocuteurs. Vérifier aussi les cartouches, les effets et le contour de chaque bulle.
+
+La pointe part du bord adapté et finit tout près du visage, à l’extérieur de son contour. Prolongée mentalement, sa dernière courbe rejoint les lèvres du bon personnage. Éviter une pointe qui s’arrête au col, vise le front ou traverse un autre visage. Après tout changement de cadrage, reporter les repères du dessin dans la case avant de tracer la pointe. Une voix hors champ se dirige vers son origine hors cadre. Une pensée, un récitatif ou un silence n’attribue aucune parole à un visage.
+
+#### Retoucher une case de Soma néon sur le site
+
+`compose.js` charge `soma-neon/dessin.js` uniquement pour le dessin adulte 13. Les aperçus, le livre, le JPEG et le PDF du site utilisent cette même composition. Les vignettes de présentation et de réglage restent dans `apercus/13-*.jpg`.
+
+| Repère | Où intervenir |
+|---|---|
+| Dessin | `soma-neon/001.webp` à `216.webp`, une image par page. Les dessins sans texte y sont rangés verticalement. Les cinq premières pages contiennent dix illustrations pour `front()`. |
+| Case | Dans `soma-neon/cases.js`, retrouver la case par ses [indices](#indices). Le rectangle `rect` donne la gauche, le haut, la largeur et la hauteur en pixels dans le WebP. |
+| Repères | `point` donne deux coordonnées de cadrage en pourcentage du rectangle. Pour une parole, les deux premières coordonnées repèrent les lèvres, les deux suivantes le bout de la pointe. Un haut-parleur peut être la source du son. Les codes `g` et `d` indiquent une voix hors champ à gauche ou à droite. |
+| Cadrage et texte | `disposer()` réserve la place du texte et `cadrer()` préserve le sujet. `espaceTexte` et `planLarge` protègent en particulier les scènes de groupe. Pour les pages 6 à 25 en découpage 13, `spectre` précise le cadrage, le lettrage et les courbes. `cesures` compte les groupes de mots par ligne, séparés par des espaces ordinaires. Les espaces insécables restent attachées à la ponctuation. |
+| Tracé | `projeter()` reporte les repères après recadrage. `ancrer()` et `tracerQueue()` orientent la pointe. `lettres()` distingue répliques, pensées et narration. `accents()` module les effets autour du dessin propre à la case. |
+
+Après remplacement d’une illustration, vérifier les rectangles suivants de la même page, puis ajuster `point` et, si elle existe, la composition `spectre`. Terminer par les [contrôles visuels](#recette).
+
+<a id="autres-dessins"></a>
+### Modifier les autres dessins avec précision
 
 1. **Choisir la vignette.** `tile(n,j,q,cfg)` tient compte de la scène et de l’émotion. Chez l’adulte, certaines pages ont des choix spécifiques, en particulier 68 à 74. Inspecter ces exceptions avant de toucher à une règle appliquée à tout le livre.
 2. **Trouver l’original.** `sprite(id,s)` renvoie un atlas, un indice et une grille. Chez l’adulte, les vignettes 1 à 16 proviennent d’une grille 4 × 4 par style. Les autres familles emploient notamment `a`, `m` ou `c` en tête de nom. Quand `tile()` renvoie 0, regarder `decor/<style>/<page>.js` et le rang de la case dans le décor.
-3. **Vérifier l’édition enfant.** Les portraits utilisent `apercus/<style>-<id>.jpg` sur le site. Les scènes 101 à 116, 117 à 132 et 133 à 148 sont respectivement dans `art/ville.png`, `art/voyage.png` et `art/retour.png` sous `enfant/`. Chacune forme une grille de 16 scènes. Le pack emploie des fichiers JavaScript embarqués. Un visuel partagé peut apparaître à plusieurs endroits.
-4. **Cadrer et dessiner.** `shot()` gère le recadrage, le zoom et, selon la scène, le miroir. `form()` trace les bords. `marks()` ajoute traits, sueur, symboles et accents de mouvement. `ballon()` pose le texte après le dessin. Vérifier les mains, le regard et le sens des traits derrière le mouvement.
-5. **Contrôler la ponctuation.** Une réplique courte finissant par `!` peut produire une bulle en éclat quand `e ≥ 2` et que le texte fait moins de 84 caractères. Le caractère `…` peut déclencher un contour en pointillé. Une pensée conserve son traitement en nuage.
+3. **Vérifier l’édition enfant.** Les portraits utilisent `apercus/<style>-<id>.jpg` sur le site. Les scènes 101 à 116, 117 à 132 et 133 à 148 sont respectivement dans `art/ville.png`, `art/voyage.png` et `art/retour.png` sous `enfant/`. Chacune forme une grille de 16 scènes. Le pack emploie des fichiers JavaScript embarqués.
+4. **Vérifier les réemplois.** Repérer toutes les scènes qui utilisent le même visuel. Pour modifier un seul passage, créer une vignette et la sélectionner uniquement à cet endroit.
+5. **Cadrer et dessiner.** `shot()` gère le recadrage, le zoom et, selon la scène, le miroir. `form()` trace les bords. `marks()` ajoute traits, sueur, symboles et accents de mouvement. `ballon()` pose le texte après le dessin. Vérifier les mains, le regard et le sens des traits derrière le mouvement.
+6. **Contrôler la ponctuation.** Une réplique courte finissant par `!` peut produire une bulle en éclat quand `e ≥ 2` et que le texte fait moins de 84 caractères. Le caractère `…` peut déclencher un contour en pointillé. Une pensée conserve son traitement en nuage.
+7. **Comparer les cadrages.** Vérifier la continuité avec la case voisine aux intensités 0 et 3, dans des cadres rectangulaires, arrondis et inclinés.
 
 Pour le lettrage, `BD` correspond à Comic Neue Bold, `Choc` à Bangers, `Intertitre` à Barlow Condensed, `Legende` à Barlow SemiBold, `Essai` à la police de titre et `Mono` à IBM Plex Mono. Si une police change, contrôler la largeur de toutes les lignes concernées et la position des mots surlignés. `nuit.svg` fournit le fond étoilé de l’interface.
 
@@ -304,21 +338,25 @@ Le nombre de variantes parlées atteint 1 880 côté adulte et 619 côté enfant
 **Bruitages.** Le registre `fxFiles` de `liseuse.js` utilise `sfx/paper.wav`, `glass.wav`, `bell.wav`, `lock.wav`, `wave.wav`, `heart.wav` et `boom.wav` dans le même dossier. Un `fx` peut accompagner une parole. Une onomatopée imprimée et un son déclenché sont deux choix indépendants. Pour ajouter un son, vérifier le fichier, le registre, son volume de base, son déclenchement et son inclusion dans les éditions à distribuer.
 
 <a id="guide-audio"></a>
-### Reconnaître la lecture guidée
+### Lecture guidée · options et vérification
 
-Une mise à jour distincte a été conçue pour les deux éditions du **Pack-famille local**. Les trois options ne sont pas présentes dans la copie web examinée. Pour connaître l’état de sa propre copie, rechercher `guideAudio` dans `liseuse.js` et le commentaire `Le Meilleur des mondes · Lecture guidée 1` dans `compose.js`, `liseuse.js` et `studio.js`, puis refaire le contrôle dans `enfant/`.
+Ouvrir **Settings → Lecture** chez l’adulte ou **Réglages → Lecture** chez l’enfant. Dans **Suivi de la lecture**, l’aperçu réagit à chaque interrupteur. Le karaoké reste visible sur la planche même si la transcription séparée est masquée.
 
 | Interrupteur sous Lecture | Résultat visible | Clé locale sans préfixe |
 |---|---|---|
-| Éclairer la case entière | Contour turquoise autour du dessin, reste de la planche atténué. Suit aussi les cases muettes. | `guide.case` |
-| Éclairer la bulle en cours | Contour doré autour de la bulle, de la pensée ou du cartouche | `guide.bulle` |
-| Karaoké mot à mot | Le mot prononcé passe en jaune et les mots déjà lus sont soulignés | `guide.karaoke` |
+| Éclairer la case entière | Un cadre turquoise entoure toute l’illustration, y compris dans une case muette. Les autres cases s’assombrissent. | `guide.case` |
+| Éclairer la bulle en cours | Un contour doré suit la forme de la bulle, de la pensée ou du cartouche. | `guide.bulle` |
+| Karaoké mot à mot | Le mot prononcé se détache sur fond jaune dans le dessin. Les mots déjà lus sont soulignés. | `guide.karaoke` |
 
-Les trois choix sont indépendants et activés par défaut dans cette mise à jour. Le karaoké apparaît sur le dessin même si la transcription séparée est masquée. `compose.js` conserve les tracés et positions du texte. `liseuse.js` superpose un canevas transparent à la page et au zoom. `studio.js` affiche l’aperçu et les interrupteurs. Garder ces trois fichiers compatibles dans chaque édition.
+La réinitialisation remet les trois aides de l’édition ouverte en service. Si le navigateur empêche l’enregistrement, les réglages restent utilisables pour la session. Voir la [mémoire locale](#memoire) pour les préfixes des clés.
+
+**Conserver la correspondance avec le dessin.** Dans chaque édition, `compose.js` renvoie les contours et les lignes réellement dessinées dans `guide[j]`, à côté des zones de clic `areas`. Pour Soma néon, `soma-neon/dessin.js` fournit le tracé et le lettrage après cadrage. Conserver les transformations, la police, l’alignement et la largeur du texte. Les aides restent sur un calque transparent dans la liseuse et le zoom. Elles laissent les cases cliquables et ne figurent pas dans les exports fixes.
+
+**Suivre la voix.** `studio.js` gère les interrupteurs. `liseuse.js` associe la réplique à la piste et transmet son avancement à `guideAudio`. Les fichiers communs `guide-audio.js` et `guide-audio.css` dessinent le suivi. `reperes.js` et `enfant/reperes.js` contiennent les minutages respectifs, dans l’ordre page, réplique, variante de voix. Conserver ces dépendances dans toutes les entrées HTML de lecture.
 
 Les repères ont été calculés pour chaque voix à partir des pistes, avec reconnaissance vocale locale par Vosk et estimation entre les mots retrouvés. Ce sont des **centièmes de seconde relatifs au début de la réplique**. Le dernier nombre indique la fin. Pour le lacet, première voix de Bernard, `[24, 75, 93, 138, 181]` donne « lacet » entre 0,93 et 1,38 s. Refaire ces repères si l’on remplace le son ou si l’on change la découpe des mots. Vérifier les apostrophes, traits d’union et espaces insécables.
 
-En cas de décalage après un clic, vérifier que le navigateur connaît les métadonnées de la nouvelle piste avant de fixer `currentTime`. Sur la même page, la mise à jour réutilise la piste déjà prête. Un repère de mot exact ne compensera pas un son qui redémarre au début de la page.
+En cas de décalage après un clic, vérifier que le navigateur connaît les métadonnées de la nouvelle piste avant de fixer `currentTime`. Sur la même page, la liseuse réutilise la piste déjà prête. Un repère de mot exact ne compensera pas un son qui redémarre au début de la page.
 
 <a id="la-lecture"></a>
 ## 7. Liseuse, famille et mémoire
@@ -349,7 +387,7 @@ En double page, l’audio passe de gauche à droite avant de tourner la feuille.
 <a id="memoire"></a>
 ### Mémoire locale
 
-Les valeurs sont conservées dans le navigateur, sous réserve de ses autorisations. L’adulte utilise le préfixe `mondes4.` et l’enfant `mondes4.enfant.`. Le chiffre fait partie des clés déjà enregistrées. Le renommer ferait perdre l’accès aux préférences existantes sans migration.
+Le navigateur conserve les valeurs dans `localStorage` si ses autorisations le permettent. L’adulte utilise le préfixe `mondes4.` et l’enfant `mondes4.enfant.`. Le chiffre fait partie des clés déjà enregistrées. Le renommer ferait perdre l’accès aux préférences existantes sans migration.
 
 | Clé ou suffixe | Valeur |
 |---|---|
@@ -360,7 +398,7 @@ Les valeurs sont conservées dans le navigateur, sous réserve de ses autorisati
 | `single`, `auto`, `subtitles`, `speed` | Page simple, enchaînement, transcription et vitesse |
 | `fx`, `fxLevel`, `voiceLevel` | Activation et niveau des sons, niveau des voix |
 | `jeux` | Indices des bonnes réponses obtenues côté enfant |
-| `guide.case`, `guide.bulle`, `guide.karaoke` | Préférences supplémentaires, uniquement si la lecture guidée est installée |
+| `guide.*` | Trois booléens pour les [aides à la lecture](#guide-audio) |
 
 Les données d’un site, d’un serveur local et d’un fichier ouvert par double-clic peuvent être isolées. Les navigateurs traitent les adresses `file:` différemment. Tester une reprise depuis le même navigateur et la même entrée. Une adresse avec `page=` repart volontairement au début de cette page. Pour un diagnostic, inspecter d’abord `mondes4.place4` et `mondes4.enfant.place4` sans effacer le stockage du navigateur.
 
@@ -398,7 +436,7 @@ Les extraits adultes actuels sont les pages 6, 14, 34, 46, 69 et 70. Les extrait
 
 | Copie | D’où viennent les médias ? | Ce qui change lors d’une retouche |
 |---|---|---|
-| Site adulte | `medias.js` indexe les entrées. `lire-medias.js` lit à la demande les blocs de `pack-famille/blocs/`. | Les textes, plans et scripts du site sont directs. Un changement d’enregistrement ou d’illustration indexée demande aussi d’actualiser le pack et son index. |
+| Site adulte | `soma-neon/` fournit directement les dessins du style 13. `medias.js` et `lire-medias.js` chargent les voix et les dessins des autres styles dans `pack-famille/blocs/`. | Le texte, les plans, les scripts et les dessins de Soma néon sont directs. Une modification des médias indexés demande aussi d’actualiser le pack et son index. |
 | Site enfant | `enfant/audio/`, `enfant/art/`, `enfant/apercus/` et `enfant/sfx/` | Modifier les ressources de cette édition. Revoir séparément les copies téléchargeables. |
 | Pack-famille décompressé | `art/`, `decor/`, `audio/`, `sfx/`, `embedded.js` et le sous-dossier `enfant/` | Ouvrir `index.html` après décompression complète. Une modification dans ce dossier ne change pas le site. |
 | Enfant seul | `enfant/Enfant.zip` sur le site | Contrôler le contenu après extraction et l’absence de bascule vers le livre adulte. |
@@ -420,6 +458,7 @@ python3 -m http.server 8000 --bind 127.0.0.1
 
 Ouvrir ensuite l’une de ces adresses. Arrêter le serveur avec Ctrl+C. Pour essayer les liens qui remontent à l’accueil général, servir la racine du site et ajouter `/bds/livres/le-meilleur-des-mondes/` avant le nom du fichier. Ouvrir directement les HTML du site par double-clic ne reproduit pas le chargement HTTP des blocs.
 
+- [Adulte, Soma néon avec Le spectre, page 6](http://127.0.0.1:8000/Adulte.html?livre=1&style=13&rythme=13&page=6&traits=2&objets=2&emotion=2)
 - [Adulte, planche 6, dessin 13 et découpage 12](http://127.0.0.1:8000/Adulte.html?livre=1&page=6&style=13&rythme=12&traits=2&objets=2&emotion=3)
 - [Enfant, planche 6, dessin 7 et découpage 12](http://127.0.0.1:8000/enfant/index.html?livre=1&page=6&style=7&rythme=12&traits=2&objets=2&emotion=3)
 - [Analyse du livre adulte](http://127.0.0.1:8000/Adulte.html?vue=analyse) · [Jeux de l’enfant](http://127.0.0.1:8000/enfant/index.html?vue=analyse)
@@ -429,7 +468,7 @@ Ouvrir ensuite l’une de ces adresses. Arrêter le serveur avec Ctrl+C. Pour es
 <a id="sorties"></a>
 ### PDF, image et archive
 
-- **PDF du site.** `export-pdf.js` est commun aux deux éditions du livre. `enfant/` le charge par `../export-pdf.js`. Il recompose chaque page avec `PRESS.render()` et les choix `s, l, m, o, e`. Le résultat est une suite d’images fixes sans son, interactions ni suivi dynamique.
+- **PDF du site.** `export-pdf.js` est commun aux deux éditions du livre. `enfant/` le charge par `../export-pdf.js`. Il recompose chaque page avec `PRESS.render()` et les choix `s, l, m, o, e`. Le résultat est une suite d’images fixes sans son ni interaction.
 - **Double page en JPEG.** `saveSpread` dans `liseuse.js` assemble les deux pages à partir du numéro impair. Vérifier la marge centrale et les bords. Si le nombre de pages devient impair, contrôler le traitement de la dernière page seule.
 - **Restaurer le ZIP existant.** Depuis le dossier du livre sur le site, avec Python 3.11 ou plus récent et les blocs disponibles, exécuter `python3 outils/restaurer.py "$HOME/Downloads/Pack-famille-restaure.zip"`. Le nom de destination doit être libre. Le script contrôle les empreintes et reconstitue exactement l’archive d’origine. Les retouches faites dans les fichiers du site ne sont pas incorporées par cette commande.
 - **Réindexer un ZIP modifié.** Sur une copie de travail sauvegardée, `python3 outils/indexer_pack.py "/chemin/vers/Pack-famille.zip"` écrit les blocs, `pack-famille/manifest.js` et `medias.js`. Remplacer le chemin d’exemple. Dans le ZIP, `art/`, `decor/`, `audio/` et `enfant/` doivent être à la racine, sans dossier parent supplémentaire. Les entrées indexées utilisent la compression ZIP Deflate. L’outil travaille sur un ZIP déjà préparé. Il ne fabrique ni les voix ni les dessins.
@@ -440,34 +479,36 @@ Ouvrir ensuite l’une de ces adresses. Arrêter le serveur avec Ctrl+C. Pour es
 <a id="les-controles"></a>
 ## 10. Procédures de modification et contrôles
 
+<a id="retoucher-une-replique"></a>
 ### A. Retoucher une réplique
 
-1. Identifier la bonne édition et relever `n` et `j`. Noter le texte actuel, le rôle et la page voisine.
-2. Corriger `q.t` et, pour une page ordinaire, les vingt jeux de `lines`. Respecter les accents et l’espace insécable avant la ponctuation. Revoir `bw`, `bh`, `sz` et `mx` si la nouvelle phrase est plus longue.
-3. Si la prononciation ou le rythme change, refaire les enregistrements du rôle pour cette séquence, mettre à jour `d`, puis réécouter la fin de la réplique précédente et le début de la suivante. Vérifier les repères du karaoké s’il est installé.
+1. Retrouver la réplique par ses [indices](#indices) ou [quelques mots](#recherche). Vérifier le rôle et le contexte sur la page voisine.
+2. Corriger `q.t` et, pour une page ordinaire, les vingt jeux de `lines`. Respecter les accents et l’espace insécable avant la ponctuation. Revoir `bw`, `bh`, `sz` et `mx` si la nouvelle phrase est plus longue. Pour Soma néon adulte, vérifier aussi les césures de `spectre` quand elles sont présentes.
+3. Si la prononciation ou le rythme change, refaire les enregistrements du rôle pour cette séquence, mettre à jour `d`, puis réécouter la fin de la réplique précédente et le début de la suivante. Actualiser les [repères du karaoké](#guide-audio) de chaque voix modifiée.
 4. Si le texte apparaît également dans un portrait, un jeu, une note ou un extrait, le corriger à cet endroit. Vérifier la page sur le site et dans les copies que l’on veut distribuer.
 
 ### B. Modifier seulement l’illustration
 
-Retrouver `tile()` et la vignette choisie. Vérifier si d’autres scènes réutilisent cette image. Pour modifier un seul passage, préférer une nouvelle vignette et un choix ciblé plutôt que le remplacement de tous les portraits identiques. Préserver le regard, l’emplacement de la bulle et la place du personnage dans la case d’à côté. Tester les intensités 0 et 3, puis les découpages rectangulaires, arrondis et inclinés.
+Choisir la procédure adaptée au [dessin adulte Soma néon](#soma-neon-adulte) ou aux [autres dessins](#autres-dessins).
 
 ### C. Ajouter une page ou une case
 
-C’est l’intervention qui entraîne le plus de dépendances. Pour une nouvelle case, aligner la séquence, les vingt plans de la page, l’ordre des sons et les éventuels décors indexés par rang. Pour une page entière, vérifier aussi les points suivants.
+C’est l’intervention qui entraîne le plus de dépendances. Pour une nouvelle case, aligner la séquence, les vingt plans de la page, l’ordre des sons et les éventuels décors indexés par rang. Pour une nouvelle séquence parlée, ajouter les repères de chaque voix dans `reperes.js`. Pour Soma néon, ajouter le dessin inédit et ses coordonnées dans les fichiers de la page. Pour une page entière, vérifier aussi les points suivants.
 
 - Numéros de toutes les pages qui suivent, paires gauche/droite et ordre des chapitres.
 - Noms de fichiers audio, indices `SON`, identifiants de décors, repères par mot et règles particulières de `tile()`.
 - Renvois de l’analyse ou des jeux, seuil de fin masquée, extraits d’essai vocaux, couverture, fiche et aperçus.
 - Totaux écrits dans les textes de présentation, aide, crédits et téléchargements. Tester la reprise d’une ancienne progression et d’un signet.
 
-### D. Vérifier automatiquement les textes et les vingt découpages
+### D. Vérifier les textes, les découpages et les repères de voix
 
-Le contrôle ci-dessous est en lecture seule. Lancer le bloc dans un Terminal situé dans le dossier du livre, avec Python 3, sur la copie du site ou sur le dossier famille décompressé. Il compare le texte lu aux lignes dessinées en neutralisant les différences d’espacement. Il contrôle aussi le nombre de cases et les durées déclarées. Les pages spéciales restent à examiner visuellement.
+Le contrôle ci-dessous est en lecture seule. Lancer le bloc dans un Terminal situé dans le dossier du livre, avec Python 3, sur la copie du site ou sur le dossier famille décompressé. Il compare les lignes aux répliques, compte les cases et contrôle les durées. Sur le site, il vérifie aussi le nombre et l’ordre des repères de chaque voix. Les archives plus anciennes peuvent incorporer les repères directement dans la liseuse.
 
 ```sh
 python3 - <<'PY'
 from pathlib import Path
 import json
+import re
 
 def donnees(fichier, symbole):
     texte = fichier.read_text(encoding="utf-8")
@@ -483,10 +524,30 @@ for dossier, ouverture in [(Path("."), 5), (Path("enfant"), 4)]:
     pages = livre["pages"]
     assert len(plans) == 20, (dossier, "découpages", len(plans))
     total = 0
+    fichier = dossier / "reperes.js"
+    reperes = None
+    if fichier.exists():
+        reperes = json.loads(fichier.read_text(encoding="utf-8").split("const REPERES =", 1)[1])
+        assert len(reperes) == len(pages), dossier
     for numero, page in enumerate(pages, 1):
+        if reperes is not None:
+            assert len(reperes[numero - 1]) == len(page["cues"]), (dossier, numero)
         for rang, replique in enumerate(page["cues"], 1):
             durees = replique["d"]
             assert durees and all(d > 0 for d in durees), (dossier, numero, rang)
+            if reperes is None:
+                continue
+            voix = reperes[numero - 1][rang - 1]
+            assert len(voix) == len(durees), (dossier, numero, rang)
+            mots = re.findall(r"[^\W_]+(?:['’\-][^\W_]+)*", replique["t"])
+            for v, temps in enumerate(voix):
+                cle = (dossier, numero, rang, v)
+                if replique["kind"] in ("silence", "effet"):
+                    assert not temps, cle
+                    continue
+                assert len(temps) == len(mots) + 1, cle
+                assert 0 <= temps[0] and temps[-1] <= durees[v] * 100, cle
+                assert all(a < b for a, b in zip(temps, temps[1:])), cle
     for decoupage, plan in enumerate(plans, 1):
         assert len(plan) == len(pages), (dossier, decoupage, "pagination")
         for numero, page in enumerate(pages, 1):
@@ -500,23 +561,28 @@ for dossier, ouverture in [(Path("."), 5), (Path("enfant"), 4)]:
                 if normaliser(dessine) != normaliser(replique["t"]):
                     raise ValueError((dossier, decoupage, numero, rang, dessine, replique["t"]))
                 total += 1
-    print(dossier, len(pages), "pages,", total, "cases contrôlées")
+    etat = "repères vérifiés" if reperes is not None else "repères à vérifier séparément"
+    print(dossier, len(pages), "pages,", total, "cases contrôlées,", etat)
 PY
 ```
 
 À pagination et découpage inchangés, le résultat attendu est **12 560 cases contrôlées** pour les 216 pages adultes et **3 800** pour les 76 pages enfant, tous les plans réunis. Un contrôle réussi ne détecte ni une lettre coupée à l’écran, ni une erreur de prononciation, ni une mauvaise illustration.
 
+Pour **Soma néon adulte**, ce contrôle porte sur les plans communs. Vérifier séparément le résultat de `disposer()` pour chaque case. Les lignes doivent restituer `q.t` et rester à l’intérieur du contour dessiné par `form()`.
+
+<a id="recette"></a>
 ### E. Recette de lecture
 
 | Essai | Résultat à observer |
 |---|---|
 | Couverture, préface, portraits, début du chapitre I | Pages 1 à 5 dans les deux éditions, titres lisibles et bons portraits associés aux voix |
-| Page 6, troisième case des deux éditions | Le clic joue le bon rôle. La bulle reste lisible sur une case irrégulière, par exemple le découpage 12. |
+| Page 6, troisième case de chaque édition, découpage 12 | Cliquer sur la réplique. Vérifier le rôle et la lisibilité dans le cadre irrégulier. En pause, à la reprise, à vitesse accélérée et en zoom, le cadre suit le dessin, le contour suit la bulle et le mot reste calé sur la voix. |
+| Soma néon, Le spectre, p. 6 case 3, p. 7 cases 2 et 3, p. 16 dernière case | Vérifier les [règles de placement](#soma-neon-adulte) en page simple, en double page et dans les scènes de groupe. Comparer les dessins entre chapitres pour repérer les réemplois. |
 | Adulte p. 26, cinquième case puis suivante | Le silence garde sa durée. La voix revient au bon moment. Si le suivi est actif, seul le dessin est éclairé pendant le silence. |
 | Pensées p. 43 adulte et p. 8 enfant | Nuage, voix intérieure et transcription concordent. |
 | Adulte p. 69–74 | Silence, baiser, soma, intimité et dialogue du lendemain restent dans cet ordre. Les liens depuis l’analyse ouvrent les bonnes pages. |
-| Pause, changement de voix, retour au livre | Même passage entendu malgré la nouvelle durée. Essayer aussi le zoom, le plein écran et la vitesse accélérée. |
-| Lecture guidée installée | Essayer les huit combinaisons des trois interrupteurs, puis recharger. Les réglages de l’enfant restent indépendants de ceux de l’adulte. |
+| Changement de voix puis retour au livre | Reprendre à la même fraction de la réplique malgré la nouvelle durée. Essayer aussi le plein écran. |
+| Lecture guidée des deux éditions | Essayer les huit combinaisons des trois interrupteurs, puis recharger. Les réglages de l’enfant restent indépendants de ceux de l’adulte. |
 | Enfant → Adulte → Enfant | Changement direct, arrêt du son précédent et conservation des deux progressions |
 | Dernières pages 216 et 76 | Fin correcte, aucune page fantôme, possibilité de recommencer |
 | Sorties distribuées | Vérifier le PDF, une double page, le pack décompressé sans réseau et l’édition enfant seule selon les livrables modifiés. |
@@ -525,7 +591,7 @@ PY
 
 | Symptôme | Premier point à examiner |
 |---|---|
-| Le sous-titre est juste mais la bulle est ancienne | `lines` dans le plan en cours, puis les dix-neuf autres |
+| Le sous-titre est juste mais la bulle est ancienne | Pour Soma néon, recharger le rendu de `q.t` et vérifier les césures. Pour les autres dessins, contrôler `lines` dans le plan en cours puis les dix-neuf autres. |
 | La bulle est juste mais l’ancienne voix continue | Variante `SON[n][j][v]`, copie du pack utilisée et piste mise en mémoire |
 | Le mot en jaune se décale au fil de la page | Durées `d` des séquences précédentes, variante choisie, temps relatifs en centièmes |
 | L’image est juste en aperçu mais change dans le lecteur | L’aperçu utilise les réglages initiaux. Comparer `s`, `l` et `e` de la session. |
@@ -533,5 +599,3 @@ PY
 | Le site adulte affiche « Média indisponible » | Vérifier HTTP, `medias.js`, le bloc demandé et la cohérence du manifeste. |
 | La page 6 ouvre le chapitre VI | Ajouter `livre=1` au lien d’essai adulte avec `style`. |
 | Le retour adulte échoue | Ouvrir `Adulte.html`, vérifier le dossier complet, `data-solo`, le choix mémorisé et les fichiers de démarrage. |
-
-**Pour la prochaine retouche**, noter dans ce document l’édition concernée, la page, l’effet recherché, les fichiers réellement changés et le test qui permet de constater le résultat. Une capture avant/après de la même page avec les mêmes réglages est particulièrement utile pour le dessin.
