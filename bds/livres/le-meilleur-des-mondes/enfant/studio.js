@@ -1,4 +1,5 @@
-'use strict'
+'use strict';
+/* Le Meilleur des mondes · Lecture guidée 1 */
 const hub=$('hub'),studio=$('studio'),sample=$('sample')
 const levels=['Sans traits','Discrets','Marqués','Très vifs']
 const expr=['Retenues','Naturelles','Expressives','Intenses']
@@ -140,7 +141,7 @@ function showTab(){
   body+='<div class="stack">'+switcher('effects',effects,'Bruitages')+slider('fx',fxLevel,'Volume des effets')+'<div class="fxlist">'+[['paper','Page'],['wave','Mer'],['heart','Cœur'],['glass','Verre'],['boom','Choc']].map(([k,v])=>'<span><button class="listen" data-fx="'+k+'" aria-label="Écouter '+v+'">'+icon('play')+'</button>'+v+'</span>').join('')+'</div>'+slider('voice',voiceLevel,'Volume des voix')+'</div><h3 class="castTitle">Voix principales</h3>'+voiceRows(principals)+'<details><summary>Les deux autres rôles</summary>'+voiceRows(speaking.slice(principals.length))+'</details><button class="textLink" data-original>Rétablir les voix de départ</button>'
  }else{
   body=heading('Lecture et affichage','En plein écran, déplace la souris ou touche la page pour retrouver les commandes.')
-  body+='<div class="stack">'+switcher('auto',autoplay,'Tourner les pages automatiquement')+switcher('subtitles',subtitles,'Transcrire la bulle en cours')+'<h3>Affichage</h3>'+segmented('display',['Deux pages','Une page'],Number(single))+'<h3>Vitesse de lecture</h3><div class="speeds"><button data-rate="-1">−</button><strong>'+String(speed).replace('.',',')+'×</strong><button data-rate="1">+</button><button data-rate="0">Vitesse normale</button></div><button data-expand class="outline">'+(isFull()?'Quitter le plein écran':'Plein écran')+' · F</button></div><div class="stack"><h3>Raccourcis</h3><p>Espace pour lire ou faire une pause, flèches pour feuilleter, M pour les gestes, F pour le plein écran, + et − pour la vitesse. Clique sur une bulle pour la réécouter.</p>'+favLabel()+'<button data-dl class="outline">Télécharger le livre</button></div>'
+  body+='<div class="stack">'+guideAudio.sample()+switcher('auto',autoplay,'Tourner les pages automatiquement')+switcher('subtitles',subtitles,'Transcrire la bulle en cours')+'<h3>Affichage</h3>'+segmented('display',['Deux pages','Une page'],Number(single))+'<h3>Vitesse de lecture</h3><div class="speeds"><button data-rate="-1">−</button><strong>'+String(speed).replace('.',',')+'×</strong><button data-rate="1">+</button><button data-rate="0">Vitesse normale</button></div><button data-expand class="outline">'+(isFull()?'Quitter le plein écran':'Plein écran')+' · F</button></div><div class="stack"><h3>Raccourcis</h3><p>Espace pour lire ou faire une pause, flèches pour feuilleter, M pour les gestes, F pour le plein écran, + et − pour la vitesse. Clique sur une bulle pour la réécouter.</p>'+favLabel()+'<button data-dl class="outline">Télécharger le livre</button></div>'
  }
  opt.innerHTML=body;preview()
 }
@@ -203,6 +204,7 @@ studio.addEventListener('click',ev=>{
   statusMsg();showTab();return
  }
  if('toggle'in d){
+  if(d.toggle==='guidePanel'||d.toggle==='guideBubble'||d.toggle==='guideWords'){guideAudio.change(d.toggle,b);return}
   if(d.toggle==='effects'){effects=!effects;write('fx',effects);stopFX()}
   if(d.toggle==='auto'){autoplay=!autoplay;write('auto',autoplay)}
   if(d.toggle==='subtitles'){subtitles=!subtitles;write('subtitles',subtitles)}
@@ -210,6 +212,7 @@ studio.addEventListener('click',ev=>{
  }
  if('rate'in d){setSpeed(+d.rate?speed+.1*(+d.rate):1);showTab();return}
  if('reset'in d){
+  guideAudio.reset()
   Object.assign(cfg,PRESS.defaults,{voices:{}})
   single=phone.matches;effects=autoplay=true;speed=voiceLevel=1;fxLevel=.66;subtitles=false
   for(const [key,val] of Object.entries({speed,single,fx:effects,auto:autoplay,subtitles,voiceLevel,fxLevel}))write(key,val)

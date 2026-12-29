@@ -243,7 +243,7 @@ window.EDITIONS=[
   "id": 13,
   "name": "Soma néon",
   "layout": "Le spectre",
-  "art": "Cyberpunk sans technologie ajoutée. Les ombres violettes et la lumière rose sur la peau enveloppent le Londres de Huxley.",
+  "art": "Trait noir, hachures fines et reflets cyan. Une lumière magenta traverse le Londres rétrofuturiste de Huxley. Chaque case du récit a son propre dessin.",
   "pace": "Les cadres se décalent par paliers, comme les couleurs après une dose de soma.",
   "colors": [
    "#160f31",

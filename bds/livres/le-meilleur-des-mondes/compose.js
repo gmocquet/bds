@@ -91,6 +91,7 @@ function shot(c,obj,id,s,x,y,w,h,pan=.5,tilt=.48,zoom=1,reflect=false){
 const mk=(w,h)=>{const el=document.createElement('canvas');el.width=w;el.height=h;return el}
 function text(c,txt,x,y,font,col,align='center',max=480){
  c.fillStyle=col;c.textAlign=align;c.textBaseline='middle';c.font=font;c.fillText(txt,x,y,max)
+ if(c.guideTarget)c.guideTarget.lines.push({txt,x,y,font,color:col,align,max})
 }
 function box(c,x,y,w,h,color,r=0){c.beginPath();c.roundRect(x,y,w,h,r);c.fillStyle=color;c.fill()}
 function gradient(c,y,h,top,bottom,w=500,x=0){
@@ -105,36 +106,40 @@ function fitWords(c,txt,x,y,w,f,sz,clr,lead=1.22){
  lines.forEach((t,i)=>text(c,t,x,y+(i+.5)*sz*lead,sz+'px '+f,clr,'left',w))
  return lines.length*sz*lead
 }
-function front(c,n,cfg,a,pg){
+function front(c,n,cfg,a,pg,illustrer=shot){
  const {s}=cfg,[ink,paper,accent,ochre,cool]=EDITIONS[s-1].colors
  const areas=[],white='#fff7e6'
  box(c,0,0,500,800,ink)
  if(n===1){
-  shot(c,a,1,s,0,0,500,800)
+  illustrer(c,a,1,s,0,0,500,800)
   gradient(c,0,355,ink,ink+'15');gradient(c,320,480,ink+'00',ink)
   const py=282
   c.save();c.beginPath();c.moveTo(0,py+58);c.lineTo(500,py);c.lineTo(500,636);c.lineTo(0,692);c.closePath();c.clip()
-  shot(c,a,11,s,0,py,500,410,.5,.42)
+  illustrer(c,a,11,s,0,py,500,410,.5,.42)
   gradient(c,506,185,ink+'00',ink);c.restore()
   c.strokeStyle=ochre;c.lineWidth=1.3;c.strokeRect(16,16,468,768)
   box(c,135,37,230,30,ink+'df',15)
+  c.guideTarget=c.guide[0]
   text(c,'A L D O U S   H U X L E Y',250,53,'16px Legende',white)
   c.shadowColor=ink;c.shadowBlur=15;c.shadowOffsetY=3
   text(c,'Le Meilleur',250,136,'78px Essai',white,'center',440)
   text(c,'des mondes',250,222,'79px Essai',white,'center',440)
   c.shadowBlur=0;c.shadowOffsetY=0
+  c.guideTarget=null
   text(c,'R O M A N   G R A P H I Q U E   S O N O R E',250,726,'13px Mono',white)
   text(c,EDITIONS[s-1].name.toUpperCase(),250,756,'13px Mono',ochre)
   areas.push([14,25,472,243])
  }else if(n===2){
   box(c,0,0,500,800,paper)
-  shot(c,a,5,s,0,565,500,235,.5,.4)
+  illustrer(c,a,5,s,0,565,500,235,.5,.4)
   gradient(c,565,80,paper,paper+'00')
   text(c,'AVANT LA LECTURE    /    1932',34,48,'13px Mono',ink,'left')
+  c.guideTarget=c.guide[0]
   text(c,'Préface',32,108,'56px Essai',ink,'left')
   areas.push([29,72,434,79])
   let y=166
   pg.cues.slice(1).forEach((q,i)=>{
+   c.guideTarget=c.guide[i+1]
    let h=fitWords(c,q.t,35,y,427,i===3?'Legende':'BD',19.7,i===3?ink:ink,1.19)
    areas.push([29,y-4,442,h+8]);y+=h+16
   })
@@ -146,18 +151,22 @@ function front(c,n,cfg,a,pg){
    let flip=k%2, y=92+j*230
    box(c,18,y-5,464,1,ochre+'70')
    c.save();c.beginPath();c.roundRect(flip?284:13,y+13,202,194,[54,4,54,4]);c.clip()
-   shot(c,a,id,s,flip?284:13,y+13,202,194);c.restore()
+   illustrer(c,a,id,s,flip?284:13,y+13,202,194);c.restore()
    const x=flip?22:230
+   c.guideTarget=c.guide[j*2]
    text(c,name,x,y+34,'25px Essai',paper,'left',247)
    text(c,job,x,y+61,'15px Legende',ochre,'left',246)
+   c.guideTarget=c.guide[j*2+1]
    fitWords(c,bio,x,y+81,244,'BD',16.65,white,1.18)
    areas.push([x,y+8,248,62],[x,y+80,246,129])
   }
  }else{
-  shot(c,a,43,s,0,0,500,800);gradient(c,0,300,ink,ink+'00');gradient(c,370,430,ink+'00',ink)
+  illustrer(c,a,43,s,0,0,500,800);gradient(c,0,300,ink,ink+'00');gradient(c,370,430,ink+'00',ink)
+  c.guideTarget=c.guide[0]
   text(c,'I',250,93,'76px Essai',paper)
   text(c,'L’État des corps',250,165,'52px Essai',white,'center',448)
   const motto=['COMMUNAUTÉ','IDENTITÉ','STABILITÉ']
+  c.guideTarget=c.guide[1]
   motto.forEach((t,j)=>text(c,t,250,595+j*57,'45px Intertitre',j===1?ochre:white))
   areas.push([20,33,460,201],[55,559,390,193])
  }
@@ -165,7 +174,6 @@ function front(c,n,cfg,a,pg){
 }
 
 function form(c,w,h,l,j){
- c.beginPath()
  function poly(...p){for(let i=0;i<p.length;i+=2)c.lineTo(p[i],p[i+1])}
  const u=Math.min(w,h)*.094
  if(l===2||l===11||l===10) {
@@ -270,14 +278,15 @@ function ballon(c,q,f,cfg,j){
  const under=cap&&j%2&&h>180,wide=cfg.l===4||cfg.l===8
  let cx=f.mx,cy=y+(under?h-11-bh/2:bh/2+((wide||[9,11,2,12,20].includes(cfg.l))?Math.min(22,h*.089):10))
  const fill=thought?paper:'#fffdf3'
+ const region=c.guide[j];region.x=cx;region.y=cy
  c.save();c.translate(cx,cy);c.lineJoin='round'
  if(!sfx){
   c.shadowColor='#08051480';c.shadowBlur=6;c.shadowOffsetY=3
   const rx=bw/2,ry=bh/2
-  c.beginPath()
+  const path=region.path=new Path2D()
   if(cap){
-   c.moveTo(-rx-2,-ry);c.lineTo(rx+5,-ry);c.lineTo(rx,ry);c.lineTo(-rx-5,ry);c.closePath()
-   c.fillStyle=ink+'f2';c.fill();c.shadowBlur=0;box(c,-rx-2,-ry,3,bh,ochre)
+   path.moveTo(-rx-2,-ry);path.lineTo(rx+5,-ry);path.lineTo(rx,ry);path.lineTo(-rx-5,ry);path.closePath()
+   c.fillStyle=ink+'f2';c.fill(path);c.shadowBlur=0;box(c,-rx-2,-ry,3,bh,ochre)
   }else{
    const cnt=thought?Math.max(14,Math.floor(bw/11)):ex?23:50
    const pos=(a,rd=1)=>{
@@ -287,14 +296,14 @@ function ballon(c,q,f,cfg,j){
    for(let i=0;i<=cnt*2;i++){
     const a=i*Math.PI/cnt
     const scale=ex?(i%2?.976:1+.105*(.8+Math.sin(7*a)/2)):thought?1+.047*Math.sin(2*a*cnt/2):1+.012*Math.sin(5*a+.6)
-    if(i===0)c.moveTo(...pos(0))
+    if(i===0)path.moveTo(...pos(0))
     else if(thought){
-     const u=pos(a-Math.PI/(2*cnt));c.quadraticCurveTo(u[0]*1.085,u[1]*1.24,...pos(a,.997))
-    }else c.lineTo(...pos(a,scale))
+     const u=pos(a-Math.PI/(2*cnt));path.quadraticCurveTo(u[0]*1.085,u[1]*1.24,...pos(a,.997))
+    }else path.lineTo(...pos(a,scale))
    }
-   c.closePath();c.fillStyle=fill;c.strokeStyle=ink;c.lineWidth=1.85
+   path.closePath();c.fillStyle=fill;c.strokeStyle=ink;c.lineWidth=1.85
    if(!thought&&cfg.e&&q.t.includes('…'))c.setLineDash([5,3])
-   c.fill();c.stroke();c.setLineDash([]);c.shadowBlur=0;c.shadowColor='transparent'
+   c.fill(path);c.stroke(path);c.setLineDash([]);c.shadowBlur=0;c.shadowColor='transparent'
    const dir=cx<x+w/2?1:-1
    const xx=dir*Math.min(42,w*.125),yy=Math.min(h*.175,55)
    if(thought){
@@ -303,13 +312,14 @@ function ballon(c,q,f,cfg,j){
     c.beginPath();c.moveTo(-dir*7,ry-.8);c.quadraticCurveTo(xx*.63,ry+yy*.3,xx,ry+yy);c.quadraticCurveTo(xx*.62,ry+yy*.2,dir*12,ry-.8);c.fill();c.stroke()
    }
   }
- }else{c.rotate(-.05);c.shadowColor=ink;c.shadowBlur=8}
+ }else{region.rotation={x:0,y:0,angle:-.05};c.rotate(region.rotation.angle);c.shadowColor=ink;c.shadowBlur=8}
+ c.guideTarget=region
  lines.forEach((str,i)=>{
   const dy=(i-(lines.length-1)*.5)*sz*1.11
   if(sfx){c.font=sz+'px Choc';c.lineWidth=5;c.strokeStyle=ink;c.textBaseline='middle';c.textAlign='center';c.strokeText(str,0,dy)}
   text(c,str,0,dy+.5,sz+'px '+font,sfx?ochre:cap?'#fffaf0':ink,'center',Math.min(bw,w-13))
  })
- c.restore()
+ c.guideTarget=null;c.restore()
 }
 
 async function render(n,cfg,scale=2){
@@ -318,7 +328,12 @@ async function render(n,cfg,scale=2){
  const sheet=mk(500*scale,800*scale),c=sheet.getContext('2d',{alpha:false})
  c.scale(scale,scale);c.lineJoin='round';c.lineCap='round';c.imageSmoothingQuality='high'
  const pg=BOOK.pages[n-1]
- const ids=pg.cues.map((q,j)=>tile(n,j,q,cfg))
+ const guide=c.guide=pg.cues.map(()=>({lines:[]}))
+ // Le dessin adulte 13 possède ses propres illustrations, indépendantes du pack audio.
+ const soma=s===13?await import('./soma-neon/dessin.js'):null
+ const planche=soma?await remember(assets,'soma-'+n,10,()=>img(soma.url(n))):null
+ if(soma&&n<=5)return {sheet,areas:front(c,n,cfg,planche,pg,soma.ouverture(n)),guide}
+ const ids=soma?[]:pg.cues.map((q,j)=>tile(n,j,q,cfg))
  const keys=(n===1?[1,11]:n===2?[5]:n===3?[2,3,31]:n===4?[38,39,35]:n===5?[43]:ids.filter(Boolean)).map(id=>sprite(id,s)[0])
  const dep=s+'-'+n
  let decor={}
@@ -330,7 +345,7 @@ async function render(n,cfg,scale=2){
   }))
  }
  const [a]=await Promise.all([materials(keys),props()])
- if(n<6)return {sheet,areas:front(c,n,cfg,a,pg)}
+ if(n<6)return {sheet,areas:front(c,n,cfg,a,pg),guide}
  const [ink,paper,accent,ochre,cool]=EDITIONS[s-1].colors
  const light=[3,4,7,9,11,15,17,19].includes(l),back=light?paper:ink,fg=light?ink:paper
  const ch=BOOK.chapters.filter(t=>t.start<=n).pop()
@@ -346,13 +361,25 @@ async function render(n,cfg,scale=2){
   c.save();c.translate(x+w/2,y+h/2)
   if([9,11].includes(l))c.rotate((j%2?-1:1)*(l===9?.038:.011))
   c.translate(-w/2,-h/2)
-  form(c,w,h,l,j)
+  const contour=new Path2D()
+  form(contour,w,h,l,j)
+  const m=c.getTransform()
+  const matrix={a:m.a/scale,b:m.b/scale,c:m.c/scale,d:m.d/scale,e:m.e/scale,f:m.f/scale}
+  const zone=guide[j].panel=new Path2D()
+  zone.addPath(contour,matrix)
   if([9,17,7,13,14,4,20,11,15].includes(l)){
    c.save();c.strokeStyle=l===13||l===14?cool:l===4||l===17?ochre:l===9?'#fff':fg
    if(l===9||l===13){c.shadowColor=l===9?'#13080690':accent;c.shadowBlur=15;c.shadowOffsetY=3}
-   c.lineWidth=l===9?10:l===13?3:l===17?6:3;c.stroke();c.restore()
+   c.lineWidth=l===9?10:l===13?3:l===17?6:3;c.stroke(contour);c.restore()
   }
-  c.clip()
+  c.clip(contour)
+  if(soma){
+   // Le lettrage Soma est peint dans le repère local de la case, rotation comprise.
+   guide[j].matrix=[matrix.a,matrix.b,matrix.c,matrix.d,matrix.e,matrix.f]
+   soma.dessiner(c,planche,n,j,q,f,cfg,guide[j])
+   c.restore()
+   continue
+  }
   const cap=q.kind==='narration',bottom=cap&&j%2&&h>180
   const head=!bottom&&f.bh?Math.min(h*.395,(f.bh+11)*.87):0
   const base=bottom&&f.bh?Math.min(h*.34,f.bh*.78):0
@@ -395,14 +422,14 @@ async function render(n,cfg,scale=2){
   c.save();c.translate(0,head);marks(c,w,ht,id,q,cfg);c.restore()
   c.restore()
  }
- pg.cues.forEach((q,j)=>ballon(c,q,frames[j],cfg,j))
- return {sheet,areas:frames.map(f=>[f.x,f.y,f.w,f.h])}
+ if(!soma)pg.cues.forEach((q,j)=>ballon(c,q,frames[j],cfg,j))
+ return {sheet,areas:frames.map(f=>[f.x,f.y,f.w,f.h]),guide}
 }
 function page(n,cfg,scale=2){
  const key=[cfg.s,cfg.l,cfg.m,cfg.o,cfg.e,n,scale].join('-')
  return remember(sheets,key,15,async()=>{
-  const {sheet,areas}=await render(n,cfg,scale)
-  const src=sheet.toDataURL('image/jpeg',.927);sheet.width=0;return {src,areas}
+  const {sheet,areas,guide}=await render(n,cfg,scale)
+  const src=sheet.toDataURL('image/jpeg',.927);sheet.width=0;return {src,areas,guide}
  })
 }
 async function detail(id,cfg,w,h,tag){

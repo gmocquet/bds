@@ -29,6 +29,11 @@ def read(path):
 
 def core():
     js=read(BASE/"liseuse.js")
+    # Le compositeur de collection ne fournit ni repères de mots ni tracés des bulles.
+    for hook in ("const guideAudio=creerGuideAudio(REPERES)", " guideAudio.update(i)", " guideAudio.clear()"):
+        js=replace(js,hook+"\n","")
+    js=replace(js,";q.guide=data.guide[j]","")
+    js=replace(js,"guideAudio.zoomWrap","$('detail')")
     js=section(js,"const read=(k,d)","const bound=",r"""
 const profilId=BOOK.jeune?'jeunesse':'adulte'
 const memKey=k=>k==='place4'?BOOK.progression:BOOK.progression+'.'+k
@@ -76,6 +81,10 @@ voice.addEventListener('playing',()=>{
 
 def studio():
     js=read(BASE/"studio.js")
+    js=js.replace("/* Le Meilleur des mondes · Lecture guidée 1 */\n","")
+    js=replace(js,"guideAudio.sample()+","")
+    js=section(js,"  if(d.toggle==='guidePanel'","  if(d.toggle==='effects'","")
+    js=replace(js,"  guideAudio.reset()\n","")
     js=section(js,"const themes=","const labels=",r"""const themes=EDITIONS.map(t=>t.id).sort((a,b)=>(b===PRESS.defaults.s)-(a===PRESS.defaults.s))
 """)
     js=section(js,"const artAt=","let resumeInfo=",read(UI/"interface.js")+"\n")
@@ -106,7 +115,7 @@ def shell(book):
     src=read(BASE/"index.html")
     src=section(src,"<script>","<meta name=\"viewport\"","")
     src=src.replace(" data-child>"," >")
-    src=re.sub(r'^.*(?:Enfant\.zip|family\.css|family\.js|cast\.js|geometrie\.js|analyse\.js|id="versions").*\n','',src,flags=re.M)
+    src=re.sub(r'^.*(?:Enfant\.zip|family\.css|family\.js|cast\.js|geometrie\.js|analyse\.js|guide-audio\.(?:css|js)|reperes\.js|id="versions").*\n','',src,flags=re.M)
     src=replace(src,"../export-pdf.js","export-pdf.js")
     src=replace(src,'<script defer src="liseuse.js">','<script defer src="preferences.js"></script>\n<script defer src="liseuse.js">')
     src=replace(src,'class="online format" id="pdfStyle"','class="format" id="pdfStyle"')
